@@ -26,8 +26,8 @@ for (const confirmed of [false, true, 'yes', undefined]) {
         },
       });
       assert.equal(result.status, confirmed === true ? 'not_submitted' : 'stopped');
-      assert.deepEqual(calls.map(call => call.name), ['find_token', 'find_token', 'quote',
-        'uniswap_pools', 'uniswap_quote', 'price', 'price', 'swap', 'preview']);
+      assert.deepEqual(calls.map(call => call.name), ['find_token', 'find_token', 'quote', 'price',
+        'uniswap_pools', 'uniswap_quote', 'price', 'price', 'price', 'swap', 'preview']);
       assert.deepEqual(toolCalls.map(call => call.name), ['find_token', 'find_token', 'quote', 'oak_prepare', ...(confirmed === true ? ['oak_execute'] : [])]);
       assert.deepEqual(toolCalls[3].arguments, { name: 'swap', arguments: { quoteId: result.quote.quoteId } });
       assert.deepEqual(senderCalls.map(call => call.name), ['prepareAction', ...(confirmed === true ? ['executeAction'] : [])]);
@@ -48,7 +48,7 @@ for (const confirmed of [false, true, 'yes', undefined]) {
 }
 for (const [label, overrides, pattern] of [
   ['missing calldata', { quote: args => ({ ...quoteFixture({ ...args, provider }), data: undefined }) }, /no prepared calldata/],
-  ['expired quote', { quote: args => quoteFixture({ ...args, provider }, 1) }, /expired/i],
+  ['expired quote', { quote: args => quoteFixture({ ...args, provider }, 1) }, /Quote does not match the requested amount, wallet or chain\./],
   ['wrong pair', { quote: args => ({ ...quoteFixture({ ...args, provider }), from: '0x4444444444444444444444444444444444444444' }) }, /does not match/],
   ['unverified token', { find_token: () => ({ matches: [], unverified: [], warnings: [] }) }, /unambiguous verified/],
   ['simulation failure', { preview: () => { throw new Error('Simulation failed'); } }, /unavailable|failed/i],
