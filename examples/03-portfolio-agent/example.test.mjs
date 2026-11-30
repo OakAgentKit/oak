@@ -4,8 +4,13 @@ import assert from 'node:assert/strict';
 import { ECOSYSTEM_TOKENS } from '@oakagentkit/core/tokens';
 import { fixtureConnection } from '../shared/fixtures.mjs';
 import { portfolio } from './index.mjs';
-// This fixture has no UP contract reader; 0.4.4 preserves that gap as unknown holdings.
+// This fixture has no UP contract reader; Oak keeps that gap as unknown holdings.
+// 0.4.6 appends the cause to the warning, and the cause is an engine error message that can change,
+// so these tests compare the stable prefix only.
 const upUnavailable = 'UP positions could not be read; missing holdings are unknown.';
+const isUpWarning = text => typeof text === 'string' && text.startsWith(upUnavailable);
+// Replaces each UP warning (prefix plus any cause) with the stable prefix, so exact lists can still be compared.
+const withUpPrefix = warnings => warnings.map(text => (isUpWarning(text) ? upUnavailable : text));
 test('balances and cross-project positions use two hosted reads plus local partner balance and FOBO escrow reads', async () => {
   const calls = [], rpcCalls = [], signingCalls = [];
   const connection = await fixtureConnection({ calls, rpcCalls, signingCalls });
@@ -15,12 +20,13 @@ test('balances and cross-project positions use two hosted reads plus local partn
     assert.equal(result.balances[0].amount, '25000000');
     assert.equal(result.balances[0].humanAmount, '25');
     assert.deepEqual(result.positions.map(item => item.module), ['steakhouse', 'morpho', 'uniswap']);
-    assert.deepEqual(result.warnings, [upUnavailable]);
+    assert.deepEqual(withUpPrefix(result.warnings), [upUnavailable]);
     assert.deepEqual(result.coverage.incomplete, ['up']);
     assert.deepEqual(result.coverage.notIndexed, []);
     assert.deepEqual(result.coverage.programs.at(-1), { program: 'fobo', status: 'complete' });
-    assert.deepEqual(result.coverage.programs.find(item => item.program === 'up'),
-      { program: 'up', status: 'incomplete', reason: upUnavailable });
+    const up = result.coverage.programs.find(item => item.program === 'up');
+    assert.deepEqual({ ...up, reason: undefined }, { program: 'up', status: 'incomplete', reason: undefined });
+    assert(isUpWarning(up.reason), `UP coverage reason starts with the stable prefix: ${up.reason}`);
     assert.equal(rpcCalls[0]?.name, 'getChainId');
     assert.deepEqual(rpcCalls.map(call => call.name).sort(), ['getBlock', 'getBlock', 'getChainId', 'getChainId', 'readContract', 'readContract', 'readContract']);
     const contractReads = rpcCalls.filter(call => call.name === 'readContract').map(call => call.args[0].functionName);
@@ -39,7 +45,7 @@ test('partial module failures remain visible, not zero balances', async () => {
     programs: [{ program: 'morpho', status: 'incomplete', reason: 'morpho: unavailable' }], positions: [
     { module: 'morpho', id: 'error', chainId: 4663, assets: [], description: 'morpho: unavailable' },
   ] }) } });
-  try { assert.deepEqual((await portfolio(connection.client)).warnings, ['morpho: unavailable', upUnavailable]); }
+  try { assert.deepEqual(withUpPrefix((await portfolio(connection.client)).warnings), ['morpho: unavailable', upUnavailable]); }
   finally { await connection.close(); }
 });
 
@@ -51,7 +57,7 @@ test('coverage gaps without error rows remain visible', async () => {
   try {
     const result = await portfolio(connection.client);
     assert.deepEqual(result.positions, []);
-    assert.deepEqual(result.warnings, ['morpho: reader unavailable', upUnavailable, 'steakhouse: incomplete', 'uniswap: not indexed']);
+    assert.deepEqual(withUpPrefix(result.warnings), ['morpho: reader unavailable', upUnavailable, 'steakhouse: incomplete', 'uniswap: not indexed']);
     assert.deepEqual(result.coverage.notIndexed, ['uniswap']);
   } finally { await connection.close(); }
 });

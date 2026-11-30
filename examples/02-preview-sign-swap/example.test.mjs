@@ -48,7 +48,7 @@ for (const confirmed of [false, true, 'yes', undefined]) {
 }
 for (const [label, overrides, pattern] of [
   ['missing calldata', { quote: args => ({ ...quoteFixture({ ...args, provider }), data: undefined }) }, /no prepared calldata/],
-  ['expired quote', { quote: args => quoteFixture({ ...args, provider }, 1) }, /Quote does not match the requested amount, wallet or chain\./],
+  ['expired quote', { quote: args => quoteFixture({ ...args, provider }, 1) }, /Quote expired or has an invalid expiry; request a fresh quote/],
   ['wrong pair', { quote: args => ({ ...quoteFixture({ ...args, provider }), from: '0x4444444444444444444444444444444444444444' }) }, /does not match/],
   ['unverified token', { find_token: () => ({ matches: [], unverified: [], warnings: [] }) }, /unambiguous verified/],
   ['simulation failure', { preview: () => { throw new Error('Simulation failed'); } }, /unavailable|failed/i],
