@@ -5,7 +5,7 @@ symbol, decimals, chain ID and base-unit amount, and display human amounts using
 integer arithmetic. An `unavailable` balance stays `unavailable`, with its token
 metadata and any explanation preserved; it is never displayed as zero.
 Positions retain their project/module and any error rows.
-Oak 0.4.6's MCP `structuredContent` exposes balances under `items`; the example
+Oak 0.4.8's MCP `structuredContent` exposes balances under `items`; the example
 also accepts the older array text form. Setup next steps and funding summaries
 remain visible when the balance response includes them.
 
@@ -22,9 +22,16 @@ npm run portfolio
 node --test 03-portfolio-agent/example.test.mjs
 ```
 
-Expected fixture output: 25 USDG (`25000000` base units), an `unavailable` HOOKR
-balance, positions labelled `steakhouse`, `morpho` and `uniswap`, and an empty
-warnings array. The tests also
+Measured 0.4.8 fixture output: 25 USDG (`25000000` base units), positions
+labelled `steakhouse`, `morpho` and `uniswap`, and a warning that UP holdings
+could not be read. The fixture seeds HOOKR as a known-held token, but 0.4.8
+reports its failed balance read in the balance response’s `discoveryNotice`
+and omits the HOOKR row. The example preserves that notice verbatim:
+`1 balance could not be read; try again.` Tests check the notice and omitted row.
+This fixture's RPC also lacks transfer-log support, so the notice includes
+`This RPC connection cannot read token transfer logs; discovered holdings may be incomplete.`
+Synthetic unavailable-row coverage remains for responses that supply such rows.
+The tests also
 serve explicit zero ZENI and FOBO wallet balances (omitted by Oak), a failed
 HOOKR balance read, and an unavailable project whose warning survives.
 Coverage fields
@@ -39,3 +46,9 @@ This example stays read-only. To act on a portfolio, use the separate
 read its plain summary, ask the person for yes or no, and only after yes call
 `oak_execute` with the exact prepared `actionId`. Reading a portfolio does not
 give permission to rebalance it.
+
+With 0.4.8, the local holdings scan and FOBO reads make three `getBlock`,
+three `getChainId` and six `readContract` calls in this fixture. Four contract
+reads are batched holdings probes; the others are FOBO `orderCount` and
+`getOrder`. Quote state uses a disposable fixture HOME; holdings checkpoints
+stay in memory, and fixture close removes its own temporary directory.

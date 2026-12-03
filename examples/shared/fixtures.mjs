@@ -5,6 +5,9 @@ import { ECOSYSTEM_TOKENS } from '@oakagentkit/core/tokens';
 import { OAK_SWAP_FEE, oakSwapFeeAmount } from '@oakagentkit/core/oak-fee';
 import { buildSwapFromQuote, normalizeQuote, computeMinAmountOut, encodeKyberSwapData, encodeVeloraSwapData, formatVenueFeeDisclosure, veloraCalldataMinimum } from '@oakagentkit/core/swap';
 import { connect, disabled, publicAddress } from './client.mjs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 export const usdg = { address: ADDRESSES[4663].tokens.USDG.address, symbol: 'USDG', decimals: 6, chainId: 4663 };
 export const weth = { address: ADDRESSES[4663].tokens.WETH.address, symbol: 'WETH', decimals: 18, chainId: 4663 };
@@ -52,6 +55,22 @@ export const previewFixture = {
 };
 export async function fixtureConnection({ overrides = {}, calls = [], responses = [], toolCalls = [], senderCalls = [], signingCalls = [],
   rpcCalls = [], rpcOverrides = {}, now = () => Math.floor(Date.now() / 1000) } = {}) {
+  // Each bridge captures its quote directory synchronously during construction.
+  // Restore HOME before yielding so concurrent fixtures cannot inherit this state.
+  const home = await mkdtemp(join(tmpdir(), 'oak-example-fixture-'));
+  const isolatedConnect = options => {
+    const previousHome = process.env.HOME;
+    try { process.env.HOME = home; return connect(options); }
+    finally {
+      if (previousHome === undefined) delete process.env.HOME;
+      else process.env.HOME = previousHome;
+    }
+  };
+  let checkpoint = {
+    version: 1, chainId: 4663, wallet: publicAddress, scanStart: 0,
+    scannedTo: null, scannedToHash: `0x${'0'.repeat(64)}`, pageBlocks: 10000,
+    tokens: [ECOSYSTEM_TOKENS.find(token => token.symbol === 'HOOKR').address], updatedAt: 0,
+  };
   let quoted;
   let simulated;
   let sequence = 0;
@@ -84,7 +103,7 @@ export async function fixtureConnection({ overrides = {}, calls = [], responses 
     balances: () => balances, positions: () => ({ positions, incomplete: [], notIndexed: [],
       programs: positions.map(({ module }) => ({ program: module, status: 'complete' })) }), ...overrides,
   };
-  const connection = await connect({
+  const connection = await isolatedConnect({
     signer: { address: publicAddress, signMessage: signingTrap('signMessage'),
       signTransaction: signingTrap('signTransaction'), signTypedData: signingTrap('signTypedData') },
     // Verified only inside this synthetic bridge; no identity or wallet is loaded.
@@ -120,6 +139,11 @@ export async function fixtureConnection({ overrides = {}, calls = [], responses 
       },
     },
     fixtureOptions: {
+      holdingsStore: {
+        load: async () => structuredClone(checkpoint),
+        save: async value => { checkpoint = structuredClone(value); },
+      },
+      holdingsDirectory: join(home, '.oak'),
       now, wormhole: { payerMode: 'off' }, wormholeFetch: async () => Response.json({}),
       // Partner balances and FOBO escrow are read locally; HOOKR deliberately fails.
       moduleClientFor: chainId => {
@@ -167,7 +191,15 @@ export async function fixtureConnection({ overrides = {}, calls = [], responses 
       if (name === 'preview') simulated = data;
       return new Response(JSON.stringify({ ok: true, data }), { status: 200 });
     },
+  }).catch(async error => {
+    await rm(home, { recursive: true, force: true });
+    throw error;
   });
+  const close = connection.close;
+  connection.close = async () => {
+    try { await close(); }
+    finally { await rm(home, { recursive: true, force: true }); }
+  };
   const callTool = connection.client.callTool.bind(connection.client);
   connection.client.callTool = async (...args) => {
     toolCalls.push(structuredClone(args[0]));

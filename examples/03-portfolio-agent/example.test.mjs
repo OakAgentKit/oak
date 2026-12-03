@@ -28,15 +28,19 @@ test('balances and cross-project positions use two hosted reads plus local partn
     assert.deepEqual({ ...up, reason: undefined }, { program: 'up', status: 'incomplete', reason: undefined });
     assert(isUpWarning(up.reason), `UP coverage reason starts with the stable prefix: ${up.reason}`);
     assert.equal(rpcCalls[0]?.name, 'getChainId');
-    assert.deepEqual(rpcCalls.map(call => call.name).sort(), ['getBlock', 'getBlock', 'getChainId', 'getChainId', 'readContract', 'readContract', 'readContract']);
+    // 0.4.8 adds local holdings discovery and known-held failed balance reads.
+    assert.deepEqual(rpcCalls.map(call => call.name).sort(), ['getBlock', 'getBlock', 'getBlock', 'getChainId', 'getChainId', 'getChainId', 'readContract', 'readContract', 'readContract', 'readContract', 'readContract', 'readContract']);
     const contractReads = rpcCalls.filter(call => call.name === 'readContract').map(call => call.args[0].functionName);
-    assert.deepEqual([...contractReads].sort(), ['aggregate3', 'getOrder', 'orderCount']);
-    // FOBO derives the getOrder IDs from orderCount; partner aggregate3 is independent.
+    assert.deepEqual([...contractReads].sort(), ['aggregate3', 'aggregate3', 'aggregate3', 'aggregate3', 'getOrder', 'orderCount']);
+    // FOBO derives the getOrder IDs from orderCount; holdings batches are independent.
     assert(contractReads.indexOf('orderCount') < contractReads.indexOf('getOrder'));
-    const partnerRead = rpcCalls.find(call => call.args[0]?.functionName === 'aggregate3');
-    assert.deepEqual(partnerRead.args[0].args[0].map(call => call.target), ECOSYSTEM_TOKENS.map(token => token.address));
+    const holdingsTargets = rpcCalls.filter(call => call.args[0]?.functionName === 'aggregate3')
+      .flatMap(call => call.args[0].args[0].map(item => item.target.toLowerCase()));
+    for (const token of ECOSYSTEM_TOKENS) assert(holdingsTargets.includes(token.address.toLowerCase()));
     assert.deepEqual(result.balances.map(item => [item.token.symbol, item.amount, item.humanAmount]),
-      [['USDG', '25000000', '25'], ['HOOKR', 'unavailable', 'unavailable']]);
+      [['USDG', '25000000', '25']]);
+    assert.match(result.discoveryNotice, /(?:^| )1 balance could not be read; try again\.$/);
+    assert.match(result.discoveryNotice, /This RPC connection cannot read token transfer logs; discovered holdings may be incomplete\./);
     assert.deepEqual(signingCalls, []);
   } finally { await connection.close(); }
 });
