@@ -22,6 +22,7 @@ export async function portfolio(client) {
       ? 'unavailable' : formatAmount(item.amount, item.token.decimals) })),
     positions, warnings: [...warnings],
     coverage: { incomplete: positionStatus.incomplete, notIndexed: positionStatus.notIndexed, programs: positionStatus.programs },
+    ...(balanceStatus.discoveryNotice ? { discoveryNotice: balanceStatus.discoveryNotice } : {}),
     ...(balanceStatus.summary ? { balanceSummary: balanceStatus.summary } : {}),
     ...(balanceStatus.nextStep ? { nextStep: balanceStatus.nextStep } : {}),
   };

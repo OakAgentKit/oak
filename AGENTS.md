@@ -23,7 +23,7 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 - **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.4.6 bundles 58 playbooks; playbook support adds no tool-backed project to the 39-project catalog.
+Version 0.4.8 bundles 59 playbooks; playbook support adds no tool-backed project to the 39-project catalog.
 
 ## Working in this repository
 
