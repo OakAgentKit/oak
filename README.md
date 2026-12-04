@@ -15,16 +15,20 @@ Oak is independent and is not affiliated with Robinhood Chain or its operator.
 [![npm](https://img.shields.io/npm/v/@oakagentkit/addon?label=%40oakagentkit%2Faddon&color=062F27)](https://www.npmjs.com/package/@oakagentkit/addon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-062F27)](LICENSE)
 
-**Version 0.4.8 is published on npm** for `@oakagentkit/core` and
+**Version 0.4.9 is published on npm** for `@oakagentkit/core` and
 `@oakagentkit/addon`, plus the optional `@oakagentkit/gloam` engine. See the [changelog](CHANGELOG.md) for the fixes in this release.
-This release adds Pons v3 launches, creator-fee claims and trades, expands Season 1 counting, and improves balance notices and KyberSwap trade summaries. It also includes all 0.4.7 improvements described below and in the changelog.
+Carried forward from 0.4.8: Pons v3 launches, creator-fee claims and trades, expanded Season 1 counting, and improved balance notices and KyberSwap trade summaries. It also includes all 0.4.7 improvements described below and in the changelog.
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Mainnet uses the [deployed contracts](contracts/deployments/README.md).
 
 [Website](https://oakagentkit.org) · [Setup guides](docs/client-setup/README.md) ·
 [Tool reference](docs/mcp-tools-reference.md) · [Security](docs/security.md) ·
 [Access and fees](docs/access-and-pricing.md)
 
-## Oak 0.4.8 — available now
+## Oak 0.4.9 — available now
+
+New in 0.4.9: consistent money inputs with old field names still accepted, clearer tool search and a read-only wallet public-key visibility check. See the changelog for the full release details.
+
+### Carried forward from 0.4.8
 
 Launch, claim creator fees and trade Pons v3 coins, with every action checked against Pons’s own v3 contracts before signing. Pons v2 coins keep working. Season 1 also counts prepared plans and skills and tool use on the day you register. Balance notices now flag only unreadable tokens you hold, and KyberSwap summaries name verified tokens and official stocks plainly.
 
@@ -36,7 +40,7 @@ Balances group holdings as Verified and Unverified and resume a scan across toke
 
 Season 1 launched with 0.4.7 and ends January 15, 2027 at 23:59 UTC. Ask "What are my Oak points?" for your signed-in wallet's points, own rank and end date; `oak_points` takes no arguments and is found through tool search. Points and the public [top 10](https://oakagentkit.org/season) refresh hourly after transactions become final. The counting formula stays private. Campaign records contain wallet-linked preparations, matching landed transactions and daily tool-call counts; they store no prompts, arguments, signatures or IP addresses.
 
-The catalog has 797 callable tools across 39 projects, 28 listed tools and 59 bundled playbooks. Testnet has 46 callable tools, with 18 listed.
+The catalog has 798 callable tools across 39 projects, 28 listed tools and 59 bundled playbooks. Testnet has 47 callable tools, with 18 listed.
 
 ## Install
 
@@ -44,11 +48,11 @@ You need Node.js **22.12.0 or newer**, npm and an MCP client.
 Run these commands in your terminal:
 
 ```sh
-npm install -g @oakagentkit/addon@0.4.8
+npm install -g @oakagentkit/addon@0.4.9
 oak --version
 ```
 
-Version 0.4.8 is available.
+Version 0.4.9 is available.
 Run `oak --version` to check your installed version.
 
 ## Connect your agent
@@ -76,7 +80,7 @@ Alternatively, use the [Claude Code plugin](docs/client-setup/claude-code.md):
 /plugin install oak@oak-agent-kit
 ```
 
-The plugin runs `npx -y @oakagentkit/addon@0.4.8 mcp`; it does not need a global
+The plugin runs `npx -y @oakagentkit/addon@0.4.9 mcp`; it does not need a global
 Oak install. Restart Claude Code and check `/mcp` for `plugin:oak:oak`.
 
 ### Codex
@@ -105,9 +109,9 @@ configuration in `.cursor/mcp.json`:
 }
 ```
 
-[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjQuOCIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.4.8%2522%252C%2522mcp%2522%255D%257D)
+[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjQuOSIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.4.9%2522%252C%2522mcp%2522%255D%257D)
 
-These shortcuts run the pinned 0.4.8 package through `npx`.
+These shortcuts run the pinned 0.4.9 package through `npx`.
 [Cursor guide](docs/client-setup/cursor.md) ·
 [Claude Desktop](docs/client-setup/claude-desktop.md) ·
 [Other clients](docs/client-setup/generic-mcp.md)
@@ -164,9 +168,9 @@ It is excluded from the project count.
 
 The mainnet add-on module manifest has 771 tools: 731 shared hosted tools, 17 local FOBO tools, 3 local Texel tools, 12 local UP tools and 8 local Tokyo IT desk tools. The server has 732 tools including the server-only `oak_keyed_read` transport. The add-on has 42 module factories and 39 projects with tools, excluding Oak’s own comparison, Roots Report and Acorn Audits helpers; the server has 38 factories and 35 projects because FOBO, Texel, UP and the Tokyo IT desk run locally. Bitget Wallet and Mancer swap quotes join the generic `quote` and `swap` comparison; Bitget Wallet has no tools of its own, so it is not counted as a project. Mancer also has no tools of its own, so neither route is counted as a project.
 
-The catalog has **797 mainnet tools** and **46 testnet tools**. On mainnet, 28 tools are listed and **769 more are reachable by name**. Your agent sees
+The catalog has **798 mainnet tools** and **47 testnet tools**. On mainnet, 28 tools are listed and **770 more are reachable by name**. Your agent sees
 28 core tools on mainnet, or 18 on testnet, in `tools/list`, plus installed recipes. It can find and
-run the rest through `find_tool`, `run_read_tool`, and `run_tool`.
+run the rest through `find_tool`, `run_read_tool`, and `run_tool` — including `oak_quantum_check` (an unlisted read-only check of whether a wallet's `secp256k1` public key is already visible on Robinhood Chain, with blind spots and plain next steps; spending on Robinhood Chain still uses standard Ethereum signatures) and the four unlisted multi-step skills (`take_out`, `stock_basket`, `safety_net`, and `push_floor`).
 The [tool reference](docs/mcp-tools-reference.md) lists every tool and its inputs.
 The [project guide](docs/robinhood-chain-projects.md) explains each integration.
 
@@ -178,7 +182,7 @@ validated end to end.
 
 Mainnet is chain **4663**. Testnet **46630** has basic and identity tools, without
 swap routes or the other ecosystem modules. Token amounts use decimal base-unit
-strings: `"10000000"` is 10 USDG with 6 decimals.
+strings: `"10000000"` is 10 USDG with 6 decimals (`amountIn` on `quote`, `swap`, `lend`, `withdraw`, `borrow`, `repay` and `park_cash`, `amount` on `send` and `bridge`, `"all"` for supported full exits, and default `slippageBps` `50`, with previous field names still accepted; human-dollar exceptions such as Raeto `amount_usd` and `uniswap_add`/`safety_net` `usd` are labelled `human dollars, not base units`).
 
 Merkl tools: Powered by Merkl, [app.merkl.xyz](https://app.merkl.xyz).
 HeyResearch reads run on request and retain attribution and citations.
@@ -200,7 +204,7 @@ Tokyo Futuro is an official Oak partner. Tokyo Futuro's own team runs its produc
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.4.8 bundles **59 playbooks**. The catalog has **39 projects** and **797 callable tools / 28 listed / 769 reachable by name**, including Roots Report and Acorn Audits.
+Version 0.4.9 bundles **59 playbooks**. The catalog has **39 projects** and **798 callable tools / 28 listed / 770 reachable by name**, including Roots Report and Acorn Audits.
 
 ## Access and fees
 
@@ -276,7 +280,7 @@ The [offline examples](examples/README.md) run with fixture data.
 Gloam is opt-in. Install its optional engine beside the add-on to use private USDG payments:
 
 ```sh
-npx -y -p @oakagentkit/addon@0.4.8 -p @oakagentkit/gloam@0.4.8 oak mcp
+npx -y -p @oakagentkit/addon@0.4.9 -p @oakagentkit/gloam@0.4.9 oak mcp
 ```
 
 The default MCP command keeps the add-on alone. Gloam tools remain discoverable without the engine and give this install command when called. Only shield deposits sign wallet transactions. Pay, claim and cash-out make proofs locally for Gloam's relay; every action requires human confirmation, including free claims. Never paste a note or key into an agent. Back up Gloam notes with `oak export` in your own terminal; backups cover only the notes present when made.
