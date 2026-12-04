@@ -31,10 +31,10 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 - [Contributing](../CONTRIBUTING.md): docs, examples, contracts and declarative recipes.
 - [Changelog](../CHANGELOG.md): release history.
 
-Core and add-on 0.4.8 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
+Core and add-on 0.4.9 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
 
 ## Playbook-supported projects
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.4.8 bundles 59 playbooks. The catalog has 39 tool-backed projects and 797 callable tools / 28 listed / 769 reachable by name, including Roots Report and Acorn Audits.
+Version 0.4.9 bundles 59 playbooks. The catalog has 39 tool-backed projects and 798 callable tools / 28 listed / 770 reachable by name, including Roots Report and Acorn Audits.

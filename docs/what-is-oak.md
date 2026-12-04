@@ -20,9 +20,9 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 If you use an AI app, Oak lets that app work with blockchain tools through a local
 connection called MCP — an agent tool connection. You still decide which actions to approve.
-If you build agents, the same connection gives you 797 mainnet tools in version 0.4.8 with consistent inputs
+If you build agents, the same connection gives you 798 mainnet tools in version 0.4.9 with consistent inputs
 and one local wallet. You can build your own agent workflows; every action still needs approval in chat.
-Version 0.4.8 shows your agent a short list of everyday tools; it finds and runs
+Version 0.4.9 shows your agent a short list of everyday tools; it finds and runs
 any other tool with `find_tool` and `run_tool`.
 
 The tree's roots connect the village in our artwork. Oak plays that connecting role
@@ -33,7 +33,7 @@ research, names and agent identities. When you ask to launch a coin, Oak offers 
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.4.8 bundles **59 playbooks**. The catalog has **39 tool-backed projects** and **797 callable tools / 28 listed / 769 reachable by name**, including Roots Report and Acorn Audits.
+Version 0.4.9 bundles **59 playbooks**. The catalog has **39 tool-backed projects** and **798 callable tools / 28 listed / 770 reachable by name**, including Roots Report and Acorn Audits.
 
 ## Your first five minutes
 
@@ -44,7 +44,7 @@ Version 0.4.8 bundles **59 playbooks**. The catalog has **39 tool-backed project
 3. **Learn before funding.** Check the network and address. Explore the [offline examples](../examples/README.md).
    Send a little ETH for network fees when you want on-chain actions.
 
-**Release status:** Oak 0.4.8 is available on npm. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
+**Release status:** Oak 0.4.9 is published on npm. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
 $OAK has graduated on Pons. Most reads need no identity; Roots Report requires a registered Oak agent; actions need a
 verified ERC-8004 identity (except the free `gloam_claim` action). Call `account` to check your
 wallet address, network, and ERC-8004 identity status. See [access and pricing](access-and-pricing.md).

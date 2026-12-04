@@ -1,5 +1,7 @@
 # Security
 
+Version 0.4.9 is published on npm. The support table below describes published releases.
+
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/OakAgentKit/oak/security/advisories/new).
@@ -17,11 +19,11 @@ safe harbor in [docs/security.md](docs/security.md#1-reporting-a-vulnerability),
 
 | Version | Supported |
 | --- | --- |
-| 0.4.8 | Yes |
-| 0.3.0–0.4.7 | Upgrade to 0.4.8 for current fixes |
-| 0.2.x | Upgrade to 0.4.8 for current fixes |
-| 0.1.x | Upgrade to 0.4.8 for current fixes |
-| Earlier versions | Upgrade to 0.4.8 for current fixes |
+| 0.4.9 | Yes |
+| 0.3.0–0.4.8 | Upgrade to 0.4.9 for current fixes |
+| 0.2.x | Upgrade to 0.4.9 for current fixes |
+| 0.1.x | Upgrade to 0.4.9 for current fixes |
+| Earlier versions | Upgrade to 0.4.9 for current fixes |
 
 The [security policy](docs/security.md) also covers local custody, confirmation and transaction checks,
 and contract authority.
