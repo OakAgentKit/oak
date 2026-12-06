@@ -5,7 +5,7 @@ symbol, decimals, chain ID and base-unit amount, and display human amounts using
 integer arithmetic. An `unavailable` balance stays `unavailable`, with its token
 metadata and any explanation preserved; it is never displayed as zero.
 Positions retain their project/module and any error rows.
-Oak 0.4.9's MCP `structuredContent` exposes balances under `items`; the example
+Oak 0.5.0's MCP `structuredContent` exposes balances under `items`; the example
 also accepts the older array text form. Setup next steps and funding summaries
 remain visible when the balance response includes them.
 
@@ -22,9 +22,9 @@ npm run portfolio
 node --test 03-portfolio-agent/example.test.mjs
 ```
 
-Measured 0.4.9 fixture output: 25 USDG (`25000000` base units), positions
+Measured 0.5.0 fixture output: 25 USDG (`25000000` base units), positions
 labelled `steakhouse`, `morpho` and `uniswap`, and a warning that UP holdings
-could not be read. The fixture seeds HOOKR as a known-held token, but 0.4.9
+could not be read. The fixture seeds HOOKR as a known-held token, but 0.5.0
 reports its failed balance read in the balance response’s `discoveryNotice`
 and omits the HOOKR row. The example preserves that notice verbatim:
 `1 balance could not be read; try again.` Tests check the notice and omitted row.
@@ -47,7 +47,7 @@ read its plain summary, ask the person for yes or no, and only after yes call
 `oak_execute` with the exact prepared `actionId`. Reading a portfolio does not
 give permission to rebalance it.
 
-With 0.4.9, the local holdings scan and FOBO reads make three `getBlock`,
+With 0.5.0, the local holdings scan and FOBO reads make three `getBlock`,
 three `getChainId` and six `readContract` calls in this fixture. Four contract
 reads are batched holdings probes; the others are FOBO `orderCount` and
 `getOrder`. Quote state uses a disposable fixture HOME; holdings checkpoints

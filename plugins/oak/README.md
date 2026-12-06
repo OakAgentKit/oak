@@ -2,7 +2,7 @@
 
 Connect a local Oak MCP server with tools for 39 projects on Robinhood Chain.
 Requires Node.js 22.12.0 or newer (`>=22.12.0`) and npm on your PATH. The plugin runs
-`npx -y @oakagentkit/addon@0.4.9 mcp`; a global Oak install is optional.
+`npx -y @oakagentkit/addon@0.5.0 mcp`; a global Oak install is optional.
 
 In Claude Code:
 
@@ -19,7 +19,7 @@ public address and network. On first run, the agent asks once whether you want a
 daily spending limit in USD (`oak_spending_limit`). Fund ETH for network fees when ready.
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Most reads need no identity; Roots Report requires a registered Oak agent, and actions require a verified
 ERC-8004 identity (except the free `gloam_claim` action). Identity registration
-and transactions require your yes in chat before local signing. Never run `oak init`
+and, outside auto mode, transactions require your yes in chat before local signing. Never run `oak init`
 or `oak export` through an agent, or paste a key into chat. Oak cannot recover a
 lost key. Oak is not affiliated with Robinhood Chain or its operator; availability varies by region.
 
