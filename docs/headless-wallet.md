@@ -28,12 +28,14 @@ Use the [client setup prerequisites](client-setup/README.md) before connecting a
 
 ## Signing confirmations and daily spending limit
 
-Headless wallet creation does not skip chat confirmation.
-Every action is prepared first with a listed common action tool or `oak_prepare`.
+Outside auto mode, headless wallet creation does not skip chat confirmation.
+Outside auto mode, every action is prepared first with a listed common action tool or `oak_prepare`.
 The agent shows the six-part summary, `actionId`, and UTC expiry in chat
 and asks for a yes or no. After you say yes, it calls `oak_execute` with
 `{"actionId": "<the exact actionId>"}`. Oak re-simulates, checks that terms
 have not worsened, checks your optional daily spending limit in USD, and
 signs locally with the [local transaction guards](security.md).
-You can set, change or clear the optional daily spending limit in chat
+You can set, change or clear the optional daily spending limit in chat (raising or removing it requires your confirmation)
 with `oak_spending_limit`. Skipping the first-run question leaves no limit.
+
+Auto mode in 0.5.0 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-050).

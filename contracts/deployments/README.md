@@ -41,9 +41,9 @@ See the [vesting tests](../test/OakTeamVesting.t.sol) and [custody disclosures](
 
 ## Current access
 
-The published core and add-on packages are **0.4.9**. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
+The published core and add-on packages are **0.5.0**. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
 Most reads need no identity; Roots Report requires a registered Oak agent; actions require a verified ERC-8004 identity, except the
-free `gloam_claim` action. Every action requires a yes in chat before signing.
+free `gloam_claim` action. Outside auto mode, every action requires a yes in chat before signing. Sends and off-list actions still ask in chat when auto mode is on.
 The legacy `OakSubscription` (v2) billing contract (`0x5e0d93D4bad53388839Ac5A53dB716b70d8606A8`) remains deployed and is unused (`0xF1C5d40997e1151B125a41e822C4278b153c4610` has no code on chain: never deployed or not at that address).
 Oak takes a 0.25% fee on swaps, bridges, sends, and Morpho bundles, plus an optional 10% Clanker LP reward share and partner referral fees.
 25% of Oak's income buys back and burns `$OAK`, by hand: Oak buys `$OAK` and sends it to the dead address; holding `$OAK` has no access perks.
