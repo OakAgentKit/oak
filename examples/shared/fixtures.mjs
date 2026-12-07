@@ -177,7 +177,12 @@ export async function fixtureConnection({ overrides = {}, calls = [], responses 
       foboClient: () => { throw new Error('Unexpected fixture FOBO HTTP.'); },
       signatureJournal: { openSummary: async () => undefined },
       balanceJournal: { receivedTokens: async () => [] },
-      autoDailyBudget: { status: async () => ({ capAnswered: 'skipped', capUsd: null }) },
+      autoDailyBudget: {
+        // This manual-only fixture has no saved settings and never enables auto mode.
+        hasSavedSettings: () => false,
+        autoStatus: async () => ({ autoMode: false, capAnswered: 'skipped', capUsd: null }),
+        status: async () => ({ capAnswered: 'skipped', capUsd: null }),
+      },
       receiptLog: { decision: async () => {} },
     },
     fetch: async (url, options) => {

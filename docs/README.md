@@ -14,7 +14,7 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 - [Connect your AI app](client-setup/README.md): install Oak, create the wallet automatically, and choose a client.
 - [Examples](../examples/README.md): three runnable examples with offline fixtures by default.
-- [39 configured projects](robinhood-chain-projects.md): capabilities grouped by use.
+- [40 configured projects](robinhood-chain-projects.md): capabilities grouped by use.
 - [Tool reference](mcp-tools-reference.md): names, inputs, network scope and which tools `tools/list` shows. Find any other tool with `find_tool` and run it with `run_tool`.
 
 ## Understand access and custody
@@ -31,12 +31,22 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 - [Contributing](../CONTRIBUTING.md): docs, examples, contracts and declarative recipes.
 - [Changelog](../CHANGELOG.md): release history.
 
-Core and add-on 0.5.0 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
+Core and add-on 0.5.1 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
 
 ## Playbook-supported projects
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.5.0 bundles 61 playbooks. The catalog has 39 tool-backed projects and 800 callable tools / 28 listed / 772 reachable by name, including Roots Report and Acorn Audits.
+Version 0.5.1 bundles 62 playbooks. The catalog has 40 tool-backed projects and 807 callable tools / 28 listed / 779 reachable by name, including Roots Report and Acorn Audits.
 
-Auto mode in 0.5.0 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read the [auto mode limits and responsibility notice](security.md#auto-mode-in-050) and the [0.5.0 release details](../README.md#oak-050--available-now).
+Auto mode in 0.5.1 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read the [auto mode limits and responsibility notice](security.md#auto-mode-in-051) and the [0.5.1 release details](../README.md#oak-051).
+
+## Oak 0.5.1 updates
+
+With auto mode on, a plain buy or sell runs automatically inside your daily spending limit. Oak explains when the confirmation box closes without an answer and auto mode stays unchanged, and when an automatic trade expires before it is sent with nothing signed. Existing eligibility and sale checks still apply. Keep your agent's session open until the receipt is final.
+
+QHooks adds six read tools and swaps through Oak's own checks, with exact approvals and your yes in chat. QHooks charges a 1 percent trading fee; Oak adds no fee and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them.
+
+Prices stamped up to 15 seconds ahead of your computer's clock are accepted. Season holding points include NVDA, TSLA, GOOGL and SNDK bought through Oak, from the first holding round after the 0.5.1 server update, capped at the net amount bought through Oak. Pons coins do not count yet. Points do not promise rewards or money.
+
+The catalog has 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks. Testnet has 47 callable tools, with 18 listed.
