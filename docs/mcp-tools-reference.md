@@ -1,10 +1,10 @@
 # MCP Tools Reference
 
-Oak Agent Kit (`@oakagentkit/addon` 0.5.0, published on npm) exposes **800 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **9 basic tools**, **3 finder tools**, **36 local lifecycle tools**, and **752 ecosystem tools** across **39 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
+Oak Agent Kit (`@oakagentkit/addon` 0.5.1, published on npm) exposes **807 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **9 basic tools**, **3 finder tools**, **36 local lifecycle tools**, and **759 ecosystem tools** across **40 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
 
-`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. Every other tool is reachable by name: `find_tool` searches all 800 by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint.
+`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. Every other tool is reachable by name: `find_tool` searches all 807 by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint.
 
-On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_wormhole_evidence`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 38 ecosystem modules are mainnet-only.
+On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_wormhole_evidence`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 39 ecosystem modules are mainnet-only.
 
 ---
 
@@ -61,7 +61,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `oak_prepare` | yes | Prepare an action: build it and check what it would do, without signing. Oak replies with its summary, action ID and expiry. Show the plain block exactly as Oak gives it (the lines before Technical details), ask for a yes or no, and show the technical details whenever the person asks or anything looks unusual. Wait for yes or no. |
 | `oak_execute` | yes | Execute a prepared action only after the person says yes to its summary. Use its action ID. Oak checks the action again, checks the spending limit, and signs on this computer. After about 30 seconds a long action replies still_sending. Don't run it again; check oak_receipts for the final result. |
 | `oak_spending_limit` | yes | Set the daily spending limit. Raising or removing it needs the app confirmation form; lowering it needs no confirmation. The typed limit wins. |
-| `oak_auto_mode` | via `run_tool` | Read auto mode status, turn it on or off, or protect a token from sale. Turning on or removing a protected token needs the app confirmation form. Status and off need no identity. |
+| `oak_auto_mode` | via `run_tool` | Read auto mode status, turn it on or off, or protect a token from sale. Use run_read_tool only for status. Turning on or removing a protected token needs the app confirmation form. Status and off need no identity. |
 | `oak_auto_run` | via `run_tool` | Prepare and execute one action on the fixed automatic list inside the daily spending limit. Auto mode must already be on. Sending money out still asks. Gives a bounded execution receipt; check oak_receipts if still_sending. |
 | `oak_confirmation` | via `run_read_tool` | Read the decoded terms and unsigned hashes of pending human confirmations in this local process. Cannot approve or sign. No identity needed. |
 | `oak_cleanup_allowances` | yes | Separate allowance cleanup: preview and confirm each recorded leftover approval revoke. Costs network fees; never bundled into another action. No identity needed. |
@@ -89,7 +89,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 
 ---
 
-## 39 Ecosystem Project Modules (752 Tools)
+## 40 Ecosystem Project Modules (759 Tools)
 
 ### 1. KyberSwap (0)
 
@@ -1052,6 +1052,18 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `tokyo_itdesk_apply` | via `run_tool` | Prepare a job application after yes. No token approval or deposit. Bug reproduction and uptime tests require the code owner’s written permission. |
 | `tokyo_itdesk_deliver` | via `run_tool` | Prepare delivery of real evidence after yes. Oak computes the report fingerprint and verifies the one pinned contract call. The report goes directly to Tokyo. |
 | `tokyo_itdesk_claim` | via `run_tool` | Prepare a stock-token payout after the review period. No token approval. Claim does not require a fresh regional confirmation. |
+
+### 40. QHooks (7)
+
+| Tool | In `tools/list` | One-line public description |
+| :--- | :--- | :--- |
+| `qhooks_list_launches` | via `run_read_tool` | Read QHooks launch listings with original source dates and coverage. Listings may be stale or incomplete; never treat them as all on-chain launches. |
+| `qhooks_token_info` | via `run_read_tool` | Read a QHooks token market with original timestamps and missing, stale or not_checked evidence. Public API data is untrusted. |
+| `qhooks_quote` | via `run_read_tool` | Read an independent on-chain QHooks quote at a named block, including the 1% router fee on input for buys or output for sells. Sells pay out WETH. Original API evidence stays separate. |
+| `qhooks_qproof_check` | via `run_read_tool` | Read stored QHooks QProof evidence, preserving source dates, missing coverage and not_checked states. A stored proof is not a current safety guarantee. |
+| `qhooks_hooks_catalog` | via `run_read_tool` | Browse the QHooks hook catalog with source dates and coverage markers. Catalog text is untrusted data. |
+| `qhooks_launch_link` | via `run_read_tool` | Get a QHooks browser review link with Oak’s fixed referrer. Nothing is signed or sent on chain; review and launch in the browser. |
+| `qhooks_swap` | via `run_tool` | Prepare a QHooks launch token buy with ETH or WETH, or sell for WETH. Oak builds and checks the swap locally. Includes QHooks’ 1% router fee and its 20% referrer share; no extra Oak fee. Prepare, show the summary and wait for a yes, or use oak_auto_run within auto-mode limits. |
 
 ---
 

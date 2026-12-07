@@ -10,7 +10,7 @@
     {
       "name": "oak",
       "source": "./plugins/oak",
-      "description": "Connect a local Oak wallet and tools for 39 Robinhood Chain projects."
+      "description": "Connect a local Oak wallet and tools for 40 Robinhood Chain projects."
     }
   ]
 }
