@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@oakagentkit/addon@0.5.1",
+        "@oakagentkit/addon@0.5.2",
         "mcp"
       ]
     }

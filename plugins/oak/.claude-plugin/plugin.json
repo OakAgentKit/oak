@@ -1,6 +1,6 @@
 {
   "name": "oak",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Oak MCP for Robinhood Chain: connect a local Oak wallet and tools for 40 Robinhood Chain projects. Requires Node.js >=22.12.0.",
   "author": {
     "name": "Oak Agent Kit"

@@ -15,7 +15,7 @@ Oak is independent and is not affiliated with Robinhood Chain or its operator.
 [![npm](https://img.shields.io/npm/v/@oakagentkit/addon?label=%40oakagentkit%2Faddon&color=062F27)](https://www.npmjs.com/package/@oakagentkit/addon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-062F27)](LICENSE)
 
-**Version 0.5.1 is published on npm** for `@oakagentkit/core` and
+**Version 0.5.2 is published on npm** for `@oakagentkit/core` and
 `@oakagentkit/addon`, plus the optional `@oakagentkit/gloam` engine. See the [changelog](CHANGELOG.md) for the fixes in this release.
 Carried forward from 0.4.8: Pons v3 launches, creator-fee claims and trades, expanded Season 1 counting, and improved balance notices and KyberSwap trade summaries. It also includes all 0.4.7 improvements described below and in the changelog.
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Mainnet uses the [deployed contracts](contracts/deployments/README.md).
@@ -23,6 +23,10 @@ Oak has no subscription; reads are free, and some actions carry an Oak fee, alwa
 [Website](https://oakagentkit.org) · [Setup guides](docs/client-setup/README.md) ·
 [Tool reference](docs/mcp-tools-reference.md) · [Security](docs/security.md) ·
 [Access and fees](docs/access-and-pricing.md)
+
+## Oak 0.5.2
+
+Staking a concentrated UP LP that holds a stock token, such as ANT, now works when the position has fees waiting.
 
 ## Oak 0.5.1
 
@@ -64,11 +68,11 @@ You need Node.js **22.12.0 or newer**, npm and an MCP client.
 Run these commands in your terminal:
 
 ```sh
-npm install -g @oakagentkit/addon@0.5.1
+npm install -g @oakagentkit/addon@0.5.2
 oak --version
 ```
 
-Version 0.5.1 is available.
+Version 0.5.2 is published on npm.
 Run `oak --version` to check your installed version.
 
 ## Connect your agent
@@ -96,7 +100,7 @@ Alternatively, use the [Claude Code plugin](docs/client-setup/claude-code.md):
 /plugin install oak@oak-agent-kit
 ```
 
-The plugin runs `npx -y @oakagentkit/addon@0.5.1 mcp`; it does not need a global
+The plugin runs `npx -y @oakagentkit/addon@0.5.2 mcp`; it does not need a global
 Oak install. Restart Claude Code and check `/mcp` for `plugin:oak:oak`.
 
 ### Codex
@@ -125,9 +129,9 @@ configuration in `.cursor/mcp.json`:
 }
 ```
 
-[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjUuMSIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.5.1%2522%252C%2522mcp%2522%255D%257D)
+[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjUuMiIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.5.2%2522%252C%2522mcp%2522%255D%257D)
 
-These shortcuts run the pinned 0.5.1 package through `npx`.
+These shortcuts run the pinned 0.5.2 package through `npx`.
 [Cursor guide](docs/client-setup/cursor.md) ·
 [Claude Desktop](docs/client-setup/claude-desktop.md) ·
 [Other clients](docs/client-setup/generic-mcp.md)
@@ -224,7 +228,7 @@ QHooks adds six read tools and swaps through Oak's own checks, with exact approv
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.5.1 bundles **62 playbooks**. The catalog has **40 projects** and **807 callable tools / 28 listed / 779 reachable by name**, including Roots Report and Acorn Audits.
+Version 0.5.2 bundles **62 playbooks**. The catalog has **40 projects** and **807 callable tools / 28 listed / 779 reachable by name**, including Roots Report and Acorn Audits.
 
 ## Access and fees
 
@@ -300,7 +304,7 @@ The [offline examples](examples/README.md) run with fixture data.
 Gloam is opt-in. Install its optional engine beside the add-on to use private USDG payments:
 
 ```sh
-npx -y -p @oakagentkit/addon@0.5.1 -p @oakagentkit/gloam@0.5.1 oak mcp
+npx -y -p @oakagentkit/addon@0.5.2 -p @oakagentkit/gloam@0.5.2 oak mcp
 ```
 
 The default MCP command keeps the add-on alone. Gloam tools remain discoverable without the engine and give this install command when called. Only shield deposits sign wallet transactions. Pay, claim and cash-out make proofs locally for Gloam's relay; every action requires human confirmation, including free claims. Never paste a note or key into an agent. Back up Gloam notes with `oak export` in your own terminal; backups cover only the notes present when made.
