@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 — 2026-12-07
+
+- [Fixed] Staking a concentrated UP LP that holds a stock token, such as ANT, now works when the position has fees waiting.
+
 ## 0.5.1 — 2026-12-07
 
 - [Changed] With auto mode on, a plain buy or sell runs automatically inside your daily spending limit, subject to Oak's existing eligibility and sale checks. When the confirmation box closes without an answer, Oak says auto mode was not changed. When an automatic trade expires before it is sent, Oak says nothing was signed and asks for a fresh quote.

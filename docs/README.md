@@ -31,15 +31,15 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 - [Contributing](../CONTRIBUTING.md): docs, examples, contracts and declarative recipes.
 - [Changelog](../CHANGELOG.md): release history.
 
-Core and add-on 0.5.1 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
+Core and add-on 0.5.2 are published on npm; Oak has no subscription, reads are free, and hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action). See the [live deployments and team vesting lock](../contracts/deployments/README.md).
 
 ## Playbook-supported projects
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.5.1 bundles 62 playbooks. The catalog has 40 tool-backed projects and 807 callable tools / 28 listed / 779 reachable by name, including Roots Report and Acorn Audits.
+Version 0.5.2 bundles 62 playbooks. The catalog has 40 tool-backed projects and 807 callable tools / 28 listed / 779 reachable by name, including Roots Report and Acorn Audits.
 
-Auto mode in 0.5.1 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read the [auto mode limits and responsibility notice](security.md#auto-mode-in-051) and the [0.5.1 release details](../README.md#oak-051).
+Auto mode in 0.5.2 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read the [auto mode limits and responsibility notice](security.md#auto-mode-in-052) and the [0.5.1 release details](../README.md#oak-051).
 
 ## Oak 0.5.1 updates
 
