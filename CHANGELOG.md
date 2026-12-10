@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.5 — 2026-12-10
+
+- [Improved] OffRouter tools explain their inputs more clearly.
+- [Improved] Move receipts show the amount of ANT left in the wallet in readable units.
+
 ## 0.5.4 — 2026-12-10
 
 - [Added] OffRouter in Oak adds ten free reads for model lists, service status, and Locksley crypto and stock research. For a paid `offrouter_ask`, Oak shows the maximum USDG spend and waits for your yes in chat, even in auto mode. Oak sends your prompt after your yes and refuses any price above the ceiling. OffRouter is an official Oak partner. OffRouter's own team runs its product and contracts; Oak didn't build them and doesn't run them. Inference runs inside attested GPU enclaves. Oak has not verified this request's attestation. Your agent pays per call from its own wallet.
@@ -200,10 +205,10 @@
 - [Fixed] Newly listed official stocks, including ANT, can show live prices once verified.
 - [Fixed] Pending rewards no longer blank an agent's total value.
 
-## Unreleased
+## Historical contract review
 
 - [Fixed] Contract fixes from an external review: validate oracle pool token order and PoolManager readability; tighten burner swap floors, per-call spending and sweep limits; require 18-decimal OAK.
-- [Changed] The deployed contracts were built from the reviewed source. These source changes are not deployed yet.
+- [Changed] The deployed contracts were built from the reviewed source. The source changes were never deployed before the oracle and burner were retired.
 - [Changed] Clarify that burner and legacy holder signup burns reduce `totalSupply`, burns depend on operator-only server price notes, and the owner address can pause note-based actions by setting the price signer on `OakOracle` to zero.
 
 ## 0.3.10 — 2026-11-16 (published)
