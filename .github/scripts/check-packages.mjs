@@ -1,5 +1,5 @@
 /* global AbortSignal */
-// Only exact-version npm 404s are a prelaunch skip. Outages/auth errors fail.
+// Only exact-version npm 404s skip the install. Outages/auth errors fail.
 import { readFileSync, appendFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync(new URL('../../examples/package.json', import.meta.url)));
 const registry = process.env.OAK_CI_REGISTRY ?? 'https://registry.npmjs.org';
@@ -16,7 +16,7 @@ for (const name of ['@oakagentkit/core', '@oakagentkit/addon']) {
   }
 }
 if (missing.length) {
-  const notice = `Examples skipped: unpublished npm versions: ${missing.join(', ')}. Set repository variable OAK_EXAMPLES_REQUIRE_PUBLISHED=true to make this a failure at launch.`;
+  const notice = `Examples skipped: unpublished npm versions: ${missing.join(', ')}. Set repository variable OAK_EXAMPLES_REQUIRE_PUBLISHED=true to require these packages.`;
   console.log(`::notice::${notice}`);
   if (process.env.OAK_EXAMPLES_REQUIRE_PUBLISHED === 'true') throw new Error(notice);
 } else console.log('Exact Oak npm versions are published; install and test examples.');

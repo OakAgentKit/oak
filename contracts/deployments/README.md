@@ -6,7 +6,7 @@ The [mainnet deployment record](4663.json) contains addresses and transaction ha
 The [testnet record](46630.json) remains a placeholder; it is not mainnet configuration.
 Verify chain ID, contract code and current state before use.
 
-The deployed contracts were built from the reviewed source. On 27 November 2026 Oak retired the oracle and burner instead of deploying the source changes described in [Unreleased](../../CHANGELOG.md#unreleased): they were built to burn subscription income, which Oak no longer takes. Both stay on chain at the addresses below, and the retired burner still holds 5.33 USDG from early subscriptions. The [contract invariants](../../docs/INVARIANTS.md) describe the revised source, which was never deployed; the addresses and receipts below remain historical deployment records.
+The deployed contracts were built from the reviewed source. On 27 November 2026 Oak retired the oracle and burner instead of deploying the source changes described in [Historical contract review](../../CHANGELOG.md#historical-contract-review): they were built to burn subscription income, which Oak no longer takes. Both stay on chain at the addresses below, and the retired burner still holds 5.33 USDG from early subscriptions. The [contract invariants](../../docs/INVARIANTS.md) describe the revised source, which was never deployed; the addresses and receipts below remain historical deployment records.
 
 `OakSubscription` is retired too: Oak has had no subscription since version 0.3.0 and no longer uses the contract, which stays on chain at the address below. `OakPricing` is a library compiled into `OakSubscription` and `OakBurner`, with no address of its own; it is retired with them.
 
@@ -41,7 +41,7 @@ See the [vesting tests](../test/OakTeamVesting.t.sol) and [custody disclosures](
 
 ## Current access
 
-The published core and add-on packages are **0.5.4**. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
+The published core and add-on packages are **0.5.5**. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
 Most reads need no identity; Roots Report requires a registered Oak agent; actions require a verified ERC-8004 identity, except the
 free `gloam_claim` action. Outside auto mode, every action requires a yes in chat before signing. Sends and off-list actions still ask in chat when auto mode is on.
 The legacy `OakSubscription` (v2) billing contract (`0x5e0d93D4bad53388839Ac5A53dB716b70d8606A8`) remains deployed and is unused (`0xF1C5d40997e1151B125a41e822C4278b153c4610` has no code on chain: never deployed or not at that address).
