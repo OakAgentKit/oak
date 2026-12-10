@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.3 — 2026-12-09
+
+- [Added] Fables on Robinhood Chain. Use `fables_markets` and `fables_position` to read markets and positions, then `fables_deposit`, `fables_withdraw` or `fables_claim_fees` to add liquidity in a range, withdraw or claim fees. Oak charges no fee on these actions. Fables' trading and claim fees apply.
+- [Added] Pass `tokenId` to `up_add_liquidity` to add to a wallet-held concentrated position at its existing range. For a staked position, use `up_unstake`, add with `tokenId`, then use `up_stake`, with a yes for each step.
+- [Fixed] The agent check now reads Raeto's verdict and delivery record before payments to other agents. It shows the record next to the amount or says when the record is absent or unavailable. The check never blocks a payment.
+- [Added] Raeto agent search and jobs through `raeto_find_agents`, `raeto_pays_for_itself`, `raeto_find_jobs`, `raeto_post_job`, `raeto_offer_job`. Hiring through Oak is disabled in this release. Oak charges no fee for the job board.
+- [Fixed] QHooks shows a fresher Robinhood Chain launch list by reading a recent global page and filtering for Robinhood Chain before applying the requested limit.
+- [Changed] Season 1 holding points cover more stock tokens bought through Oak, up to the net amount bought through Oak. Oak uses Chainlink prices for 36 stock tokens and time-weighted Uniswap pool prices for 24 more, using the same hourly median method as `CHOP`. The expansion starts with the first holding round after the 0.5.3 server update. Points do not promise rewards or money.
+- [Added] Run `oak recover` in your terminal when an earlier transaction needs recovery. Oak names the stuck transaction's nonce and asks you to review the old transaction and network fee before you confirm. Prepare your action again after recovery.
+- [Changed] The fee wording explains how Oak applies its 0.25% fee on the loan-token amount in atomic Morpho bundle actions (deducted from gross supplied loan-token assets on supply and from post-penalty withdrawn or borrowed loan assets on withdraw and borrow, and added on top of repaid or migrated principal on repay and debt migration). Direct Morpho market actions, vault actions and collateral-only steps carry no Oak fee.
+- [Changed] 818 callable tools on mainnet (28 listed) and 47 on testnet (18 listed), with 738 hosted tools, 41 projects and 63 bundled playbooks.
+
 ## 0.5.2 — 2026-12-07
 
 - [Fixed] Staking a concentrated UP LP that holds a stock token, such as ANT, now works when the position has fees waiting.

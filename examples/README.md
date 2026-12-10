@@ -1,6 +1,6 @@
 # Oak examples (MIT)
 
-Core and add-on 0.5.2 are published on npm. The manifest and lockfile pin 0.5.2; the lockfile was regenerated from accepted public registry metadata and its Oak archive integrity values were verified against build 1.
+Core and add-on 0.5.3 are published on npm. The manifest and lockfile pin 0.5.3; the lockfile pins the matching npm archive integrity values.
 
 Three small Node.js 22 examples using only exported npm package APIs:
 
@@ -11,18 +11,18 @@ Three small Node.js 22 examples using only exported npm package APIs:
 ## Install and test packed packages
 
 Prerequisites: Node.js **22.12+ / 22.x**, npm, and the two release `.tgz` files.
-The examples target core and add-on **0.5.2**. Use
+The examples target core and add-on **0.5.3**. Use
 matching release archives for checks; no private repository source is needed.
 From this directory, one command installs both tarballs into a fresh local
 sandbox and runs every offline test:
 
 ```sh
-npm run test:packed -- /path/to/oakagentkit-core-0.5.2.tgz /path/to/oakagentkit-addon-0.5.2.tgz
+npm run test:packed -- /path/to/oakagentkit-core-0.5.3.tgz /path/to/oakagentkit-addon-0.5.3.tgz
 ```
 
 These archives must be a matching reviewed release pair. The packed test installs
 the archives explicitly with `--package-lock=false`; it does not rely on the
-checked-in lockfile or workspace links. This is the supported 0.5.2 check here.
+checked-in lockfile or workspace links. This is the supported 0.5.3 check here.
 
 It prints the installed sandbox path. `cd` there and run `npm run quickstart`,
 `npm run preview`, or `npm run portfolio`. Each defaults to labelled fixture
@@ -59,7 +59,7 @@ The examples are mainnet-only (`4663`); testnet has no swap routes or portfolio
 coverage across projects. Results depend on configured project readers;
 module error rows and incomplete or unindexed coverage remain visible.
 
-## Approval flow in 0.5.2
+## Approval flow in 0.5.3
 
 1. Call `oak_prepare {name: "swap", arguments: {quoteId}}` (or the listed `swap`
    action tool). This builds and simulates without signing.
@@ -97,13 +97,13 @@ Version 0.1.2 historically listed 102 CLI tools and 100 through the read-only ex
 
 ## Direct installation from npm
 
-The manifest and reviewed lockfile pin **0.5.2** packages from the public npm registry. To install the locked dependencies without running lifecycle scripts:
+The manifest and reviewed lockfile pin **0.5.3** packages from the public npm registry. To install the locked dependencies without running lifecycle scripts:
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org
 ```
 
-The checked-in lockfile has been reviewed against accepted 0.5.2 registry metadata and exact archive integrity.
+The checked-in lockfile pins the exact Oak archives by SHA-512 integrity.
 Use the matching packed-package check above to check the matching release.
 The lockfile pins the public npm registry archives and their published integrity
 values. With Node.js 22.12+ / 22.x, run:
