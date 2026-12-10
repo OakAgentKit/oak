@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.4 — 2026-12-10
+
+- [Added] OffRouter in Oak adds ten free reads for model lists, service status, and Locksley crypto and stock research. For a paid `offrouter_ask`, Oak shows the maximum USDG spend and waits for your yes in chat, even in auto mode. Oak sends your prompt after your yes and refuses any price above the ceiling. OffRouter is an official Oak partner. OffRouter's own team runs its product and contracts; Oak didn't build them and doesn't run them. Inference runs inside attested GPU enclaves. Oak has not verified this request's attestation. Your agent pays per call from its own wallet.
+- [Added] Read Zolva’s published agents, markets matched by token address, pre-registered rule records and proof results.
+- [Added] Before hiring, use the Tokyo Futuro Bureau check to see an agent’s paid-work record. It reports recorded payments on Tokyo Futuro’s own job board and provides no score.
+- [Changed] Raeto hiring through Oak is unavailable in this release.
+- [Changed] Pons browsing makes far fewer chain reads, and Oak's hosted reads now try Blockhash first.
+- [Changed] 834 callable tools on mainnet (28 listed) and 47 on testnet (18 listed), with 739 hosted tools, 43 projects and 65 bundled playbooks.
+
 ## 0.5.3 — 2026-12-09
 
 - [Added] Fables on Robinhood Chain. Use `fables_markets` and `fables_position` to read markets and positions, then `fables_deposit`, `fables_withdraw` or `fables_claim_fees` to add liquidity in a range, withdraw or claim fees. Oak charges no fee on these actions. Fables' trading and claim fees apply.

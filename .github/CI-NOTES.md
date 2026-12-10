@@ -12,7 +12,7 @@ Examples check the exact versions in examples/package.json against npm. Only
 Network errors, HTTP 5xx/auth failures and malformed JSON/metadata fail; none
 are treated as an unpublished-version skip. Set the repository Actions
 variable OAK_EXAMPLES_REQUIRE_PUBLISHED=true to require published versions.
-The example manifest and lockfile pin 0.5.3 and the exact registry archives.
+The example manifest and lockfile pin 0.5.4 and the exact registry archives.
 Local packed-package testing remains documented in examples/README.md.
 
 Contracts compile only from the authoritative contracts/foundry.toml project.
