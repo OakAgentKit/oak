@@ -1,10 +1,10 @@
 # MCP Tools Reference
 
-Oak Agent Kit (`@oakagentkit/addon` 0.5.5, published on npm) exposes **834 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **9 basic tools**, **3 finder tools**, **36 local lifecycle tools**, and **786 ecosystem tools** across **43 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
+Oak Agent Kit (`@oakagentkit/addon`, version 0.5.6) exposes **843 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **38 local lifecycle tools**, and **790 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
 
-`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. Every other tool is reachable by name: `find_tool` searches all 834 by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint.
+`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. Every other tool is reachable by name: `find_tool` searches all 843 by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint.
 
-On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_wormhole_evidence`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 42 ecosystem modules are mainnet-only.
+On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_checks`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 44 ecosystem modules are mainnet-only.
 
 ---
 
@@ -12,7 +12,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 
 - **Decimal base-unit strings and common money inputs:** Token amounts in tool inputs and outputs are decimal base-unit strings (for example, `"9000000"` for `9 USDG` with 6 decimals; `"1000000000000000000"` for `1 ETH` or `1 OAK` with 18 decimals; human-dollar exceptions such as Raeto `amount_usd` and `uniswap_add`/`safety_net` `usd` are labelled `human dollars, not base units`, and `"1.5 USDG"` is refused with the exact base-unit string to send). Never pass floating-point numbers. On `quote`, `swap`, `lend`, `withdraw`, `borrow`, `repay` and `park_cash`, `amountIn` is the common input field (`send` and `bridge` keep `amount`), `"all"` requests a supported full exit, `slippageBps` defaults to `50` where supported, and previous field names (`amount`, `assets`, `principal`, `maxDue`, `shares`, `"max"`, `withdrawAll`, `repayAll`) continue to work.
 - **Token metadata:** Tool outputs identify the EIP-55 checksummed token `address` (`0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee` for native ETH), `symbol`, `decimals`, and `chainId` (`4663` or `46630`).
-- **Reads vs. actions:** Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Read tools work without an ERC-8004 identity. Action tools require a verified ERC-8004 identity on `IdentityRegistry` (`0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`) and, outside auto mode, your yes in chat before execution. With auto mode on, `oak_auto_run` runs only Oak's fixed list of 22 tools to your own wallet, inside your daily spending limit, without asking each time; sends and everything off that list still ask. Gloam claim needs no identity but still requires chat confirmation. A fresh wallet may also run `relay_bridge_in` to itself for ETH or USDG on Robinhood Chain (no swap) before it has an identity, so funds on another chain can reach it; that bridge still previews, passes the local guard and asks for confirmation. `find_tool` reports each tool as read or action by this same rule.
+- **Reads vs. actions:** Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Read tools work without an ERC-8004 identity. Action tools require a verified ERC-8004 identity on `IdentityRegistry` (`0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`) and, outside auto mode, your yes in chat before execution. With auto mode on, `oak_auto_run` runs only Oak's fixed list of 23 tools to your own wallet, inside your daily spending limit, without asking each time; sends and everything off that list still ask. Gloam claim needs no identity but still requires chat confirmation. A fresh wallet may also run `relay_bridge_in` to itself for ETH or USDG on Robinhood Chain (no swap) before it has an identity, so funds on another chain can reach it; that bridge still previews, passes the local guard and asks for confirmation. `find_tool` reports each tool as read or action by this same rule.
 - **Hosted access and budgets:** Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Reads work for anyone. Outside auto mode, actions are prepared and summarised, then executed only after the person says yes in chat through `oak_execute`. Hosted extras run under daily budgets. Call `account` to see setup status.
 - **Hosted preview vs. local simulations:** Transaction builders run a hosted `preview` (`eth_simulateV1` with `traceTransfers: true`). The bridge may reuse an identical same-block hosted preview for up to 12 seconds, but this does not remove the sender's local ordered simulation, exact-transaction simulation, or fresh post-confirmation simulation. Transfer changes are estimates, exclude gas, and cannot prove inclusion, sellability, or external settlement.
 - **Finite approvals:** Swaps approve the quoted input. Bounded-price flows may approve a finite capped maximum and request cleanup afterward. Unlimited grants are refused, but Oak makes no unconditional promise that every successful flow leaves zero residual allowance.
@@ -20,7 +20,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 
 ---
 
-## Basic Tools (9)
+## Basic Tools (12)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -28,11 +28,14 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `balances` | yes | Read holdings grouped Verified and Unverified from a resumable full-history scan. Unverified rows are folded, unpriced and never acted on automatically. Relay discoveryNotice. Rows show sourced USD estimates or price unavailable. Estimates are not quotes and never approve, cap or size actions. |
 | `price` | yes | Read token USD price, token metadata and staleness. |
 | `quote` | yes | Quote: exact input base units and slippage. No Oak fee on FOBO, Pons, Hookr, UP or Bitget Wallet routes; other routes add 0.25%. On Mancer, Oak takes 0.25% of input; Mancer’s fee is shown separately. Mancer admits only issuer-verified TSLA, SPY and AAPL stock tokens; other stocks stay refused. Hides KyberSwap, Velora, UP, Mancer and Bitget Wallet routes without transaction tracing, and directs OAK swaps to pons_buy or pons_sell. |
-| `swap` | yes | Prepare a swap: from, to, amountIn (input base units), optional slippageBps, or saved quoteId. On Mancer, Oak takes 0.25% of input; Mancer’s fee is shown separately. Quotes and checks internally; show summary, then oak_execute after yes. |
+| `swap` | yes | Prepare a swap: from, to, amountIn (input base units), optional slippageBps, or saved quoteId. On Mancer, Oak takes 0.25% of input; Mancer’s fee is shown separately. Quotes and checks internally. Show the summary; oak_execute after the person's yes. |
 | `preview` | via `run_read_tool` | Simulate an unsigned transaction sequence and estimate token/native transfer changes (gas and external settlement excluded). |
-| `history` | yes | Read recent wallet events (logs/indexers can lag; swaps are partial). Pass transactionHash for a direct eth_getTransactionReceipt check on the configured Oak chain, then check balances or status. |
+| `history` | yes | Read wallet history and see which source answered. On Oak’s connection, pass nextCursor back unchanged as cursor for older pages. A configured RPC reads a recent window. Pass transactionHash for a direct eth_getTransactionReceipt check. |
 | `positions` | yes | Read wallet positions (10s/program, 25s with deepScan), per-program status and incomplete names. Incomplete never means zero holdings; relay oakNotice. Rows show sourced USD estimates or price unavailable. Estimates are not quotes and never approve, cap or size actions. |
-| `account` | yes | Read free access (some actions carry an Oak fee), wallet details, identity status and whether actions are unlocked. |
+| `account` | yes | Read wallet details, identity status, setup nextStep and whether actions are unlocked. Reads are free; some actions carry an Oak fee. |
+| `stock_market` | via `run_read_tool` | Read the US stock market clock, issuer tokens, recent trade prices, splits, copycat counts and Ondo pause status from Oak’s hosted data. |
+| `token_holders` | via `run_read_tool` | Read a token’s holder count, top holder shares and large recent transfers from Oak’s hosted explorer read. |
+| `wallet_xray` | via `run_read_tool` | Read any public address’s balances, stock shares and recent moves from Oak’s hosted data. |
 
 ---
 
@@ -41,55 +44,57 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `find_tool` | yes | Search all Oak tools by task, program or exact name: descriptions, read/action, required inputs, call path (direct, run_read_tool or run_tool). Exact names add full schemas and a local guide. |
-| `run_tool` | yes | Run any Oak tool by name (including unlisted find_tool results). Reads are free; actions keep access checks, local guards, preview, exact approvals and human confirmation. |
+| `run_tool` | yes | Run any Oak tool by name. Reads are free. Actions keep access checks, local guards, preview and exact approvals. For prepared actions: Show the summary; oak_execute after the person's yes. |
 | `run_read_tool` | yes | Call any Oak read tool by name, including unlisted find_tool results. Refuses actions (use run_tool). Free; no identity needed. |
 
 ---
 
-## Local Lifecycle Tools (36)
+## Local Lifecycle Tools (38)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
-| `oak_setup` | via `run_tool` | Register an ERC-8004 ID (name fills Oak's default profile) or link one; registration publishes mandatory oak.registrar=oak. External-owner signing stays in the owner terminal. |
+| `oak_setup` | via `run_tool` | Prepare a public ERC-8004 ID registration (name fills Oak's default profile). Registration publishes mandatory oak.registrar=oak. Show the summary; oak_execute after the person's yes. Or link an owned ID. External owners sign in their terminal. |
 | `oak_identity_unlink` | via `run_tool` | Revoke the linked identity without gas; owner revocation requires owner-terminal signing. |
-| `send` | yes | Prepare a send: ETH or verified tokens by symbol/address (mainnet USDe, UP, stocks and integration tokens; +0.25%, except dust/treasury). Other mainnet ERC-20s need an exact address: untrusted metadata, no Oak fee. Requires tracing and chat yes. |
-| `lend` | yes | Prepare a deposit or lend from amountIn (old amount/assets still work) in token base units and optional venue. Without a venue, uses the USDG spot with the highest measured take-home (earn_options); a named venue keeps its selectors. On Pendle, lending buys a fixed-term PT position. Show the summary; oak_execute after yes. |
-| `withdraw` | yes | Prepare a withdrawal from the named venue, amountIn in token or share base units (old fields still work) and its position selectors. Show the checked summary; oak_execute after yes. |
-| `borrow` | yes | Prepare borrowing on the named venue with amountIn in token base units (old amount/assets/principal still work) and its market or agent selectors. Needs existing collateral or credit; on Morpho, a verified marketId with collateralAssets (wrapNative: true for ETH) supplies it in the same yes. Omit assets to borrow a quarter of the allowance; 0 supplies collateral only. Show the summary; oak_execute after yes. |
-| `repay` | yes | Prepare repayment on the named venue using its market or loan selectors and base-unit limits. Show the summary; oak_execute after yes. |
-| `bridge` | yes | Prepare a Relay bridge from chain IDs, token addresses and amount in origin token base units. Direction is inferred, or venue is in or out. Show the summary; oak_execute after yes. |
+| `send` | yes | Prepare a send: ETH or verified tokens by symbol/address (mainnet USDe, UP, stocks and integration tokens; +0.25%, except dust/treasury). Other mainnet ERC-20s need an exact address: untrusted metadata, no Oak fee. Requires tracing. Show the summary; oak_execute after the person's yes. |
+| `oak_recover` | via `run_tool` | Prepare recovery of a stuck transaction. Show the summary; oak_execute after the person's yes. Use the recovery action ID. |
+| `oak_checks` | via `run_tool` | Read or change Oak’s free, optional warnings, or run one token, readable approval, text or Kept check on request, even while checks are off. |
+| `lend` | yes | Prepare a deposit or lend from amountIn (old amount/assets still work) in token base units and optional venue. Without a venue, uses the USDG spot with the highest measured take-home (earn_options); a named venue keeps its selectors. On Pendle, lending buys a fixed-term PT position. Show the summary; oak_execute after the person's yes. |
+| `withdraw` | yes | Prepare a withdrawal from the named venue, amountIn in token or share base units (old fields still work) and its position selectors. Show the summary; oak_execute after the person's yes. |
+| `borrow` | yes | Prepare borrowing on the named venue with amountIn in token base units (old amount/assets/principal still work) and its market or agent selectors. Needs existing collateral or credit; on Morpho, a verified marketId with collateralAssets (wrapNative: true for ETH) supplies it in the same yes. Omit assets to borrow a quarter of the allowance; 0 supplies collateral only. Show the summary; oak_execute after the person's yes. |
+| `repay` | yes | Prepare repayment on the named venue using its market or loan selectors and base-unit limits. Show the summary; oak_execute after the person's yes. |
+| `bridge` | yes | Prepare a Relay bridge from chain IDs, token addresses and amount in origin token base units. Direction is inferred, or venue is in or out. Show the summary; oak_execute after the person's yes. |
 | `oak_prepare` | yes | Prepare an action: build it and check what it would do, without signing. Oak replies with its summary, action ID and expiry. Show the plain block exactly as Oak gives it (the lines before Technical details), ask for a yes or no, and show the technical details whenever the person asks or anything looks unusual. Wait for yes or no. |
 | `oak_execute` | yes | Execute a prepared action only after the person says yes to its summary. Use its action ID. Oak checks the action again, checks the spending limit, and signs on this computer. After about 30 seconds a long action replies still_sending. Don't run it again; check oak_receipts for the final result. |
 | `oak_spending_limit` | yes | Set the daily spending limit. Raising or removing it needs the app confirmation form; lowering it needs no confirmation. The typed limit wins. |
 | `oak_auto_mode` | via `run_tool` | Read auto mode status, turn it on or off, or protect a token from sale. Use run_read_tool only for status. Turning on or removing a protected token needs the app confirmation form. Status and off need no identity. |
 | `oak_auto_run` | via `run_tool` | Prepare and execute one action on the fixed automatic list inside the daily spending limit. Auto mode must already be on. Sending money out still asks. Gives a bounded execution receipt; check oak_receipts if still_sending. |
 | `oak_confirmation` | via `run_read_tool` | Read the decoded terms and unsigned hashes of pending human confirmations in this local process. Cannot approve or sign. No identity needed. |
-| `oak_cleanup_allowances` | yes | Separate allowance cleanup: preview and confirm each recorded leftover approval revoke. Costs network fees; never bundled into another action. No identity needed. |
+| `oak_cleanup_allowances` | yes | Prepare cleanup of leftover approvals. Get one yes for all revokes shown. Costs network fees. Never bundled with another action. No identity needed. Show the summary; oak_execute after the person's yes. |
 | `oak_allowances` | via `run_read_tool` | Read current ERC-20 and Permit2 allowances from the local wallet to known Oak spenders at one block. Optional tokens array; defaults include pinned tokens and Beefy wants/shares. Flags token-level default Permit2 approvals separately from wallet permissions; defaults are not wallet-made grants and should not be advised for revocation. Unavailable reads remain unknown. No identity, signing or cleanup. |
 | `oak_approval_census_status` | via `run_read_tool` | Read local approval-history catch-up progress and estimated time. Uniswap and reads remain available during catch-up. |
 | `oak_receipts` | yes | After still_sending, a timeout or a lost execute reply, read local plan states (running, done or stopped), sent links and remaining counts. Includes the latest 10 receipt summaries; follow more.before for older entries. For what the agent did on a day, read skill/daily-report first. Export JSON or CSV (view accounting), or verify the approval hash chain. |
 | `oak_playbook` | yes | Read a local Oak playbook by name (e.g. reads, pendle) without MCP resources. Omit name to list; pass nextOffset back as offset for long playbooks. Read-only. |
-| `oak_wormhole_evidence` | via `run_read_tool` | Read the full Wormhole text-check evidence block behind an evidenceBlockId from this session's results. Local and read-only; the store keeps the latest 1,000 blocks and clears on restart. |
 | `oak_dry_run` | via `run_read_tool` | Test 1 to 8 actions, 16 transactions max, unsigned. checks.simulation reports the pass; wouldWork stays empty when Oak cannot promise it. A real run rechecks. |
-| `oak_doctor` | via `run_read_tool` | Check what works here: approval pop-ups, connection, prices, identity and local limits. Read-only; changes no settings. |
+| `oak_doctor` | via `run_read_tool` | Check what works here: the app's confirmation form, key protection, RPC tracing, prices, identity and the daily spending limit. Read-only; changes no settings. |
 | `oak_quantum_check` | via `run_read_tool` | Check whether a wallet's public key is visible on Robinhood Chain, with blind spots and next steps. Reads only; sends and signs nothing. |
 | `oak_whois` | via `run_read_tool` | Identify an address on Robinhood Chain using Oak’s pinned address book and a live code comparison. Read-only; unknown code is not an endorsement. |
-| `oak_plan_run` | via `run_tool` | Run 1 to 8 actions with at most 16 transactions under one human approval listing every transaction and limit. Checks again before each signature; stops on a failure or changed terms. |
+| `oak_plan_run` | via `run_tool` | Prepare 1 to 8 eligible actions with at most 16 transactions under one yes. Lists every transaction and limit. Oak checks again before each signature and stops on failure or changed terms. Show the summary; oak_execute after the person's yes. |
 | `oak_portfolio` | via `run_read_tool` | Read holdings, positions and rewards with USD estimates and coverage gaps. Cost basis and P&L stay unknown; this financial view enters the chat. |
 | `oak_claimable` | via `run_read_tool` | Read rewards, prices, unreadable programs and oak_plan_run steps; no transactions. StonkBrokers needs up to 16 stonkbrokersTargets; omitted means not checked, never zero. |
-| `collect_earnings` | yes | Prepare claims worth more than gas in one plan; names skipped claims and why. reinvest (default false) swaps claims to USDG and parks it. For a manual call, show summary; oak_execute after yes. With auto mode on, oak_auto_run can collect and reinvest to this wallet. |
-| `park_cash` | yes | Prepare one plan to put cash to work or take it back. amountIn is in base units of the named token (default USDG); others swap to USDG first (slippageBps, default 50). Oak picks the best-ranked spot after exit costs, or set venue (market for Pendle: two yeses). For a manual call, show the summary; oak_execute after yes. With auto mode on, oak_auto_run can park cash; withdrawals and Pendle still need a yes. |
-| `move_pool` | yes | Prepare a move as one plan. from: uniswap:v4:<id>, up:concentrated:<tokenId>, stonkbrokers:<V1 vault> or pendle:<matured market>; no to = read-only range check (in_range or out_of_range). Staked UP and Pendle take two yeses; the second uses the mined amount, never a guess. 1% price limit default, 5% max. oak_execute after yes. |
-| `pay_many` | yes | Prepare up to 8 payments in one plan; each may override the default token. Lists all recipients, tokens, amounts and lookalike warnings. Show summary; oak_execute after yes. |
-| `take_out` | via `run_tool` | Prepare taking your money out of savings and pools and turning it into USDG, in one plan with one yes. Reads positions, then names every spot it could not include with a next step: exits with no checked minimum (Borro, Longbow, Beefy, Pendle, Priors), debt, providers it could not read, and anything past the plan limits. slippageBps 0 to 500, default 100. Show the summary; oak_execute after yes. |
+| `collect_earnings` | yes | Prepare claims worth more than gas in one plan; names skipped claims and why. reinvest (default false) swaps claims to USDG and parks it. Manual calls: Show the summary; oak_execute after the person's yes. With auto mode on, oak_auto_run can collect and reinvest to this wallet. |
+| `park_cash` | yes | Prepare to park or withdraw cash. Use amountIn in base units of the named token (default USDG). Other tokens swap to USDG first (slippageBps default 50). Oak picks the best-ranked spot after exit costs, or set venue. Set market for Pendle. It takes two yeses only if a swap must land first. Manual calls: Show the summary; oak_execute after the person's yes. With auto mode on, oak_auto_run can park cash. Withdrawals and Pendle still ask. |
+| `move_pool` | yes | Prepare a move from uniswap:v3:<id>, uniswap:v4:<id>, up:concentrated:<tokenId>, stonkbrokers:<V1 vault> or pendle:<matured market>. Uniswap/UP: no to = read-only range check (in_range or out_of_range). On UP, unstake if needed, remove, swap if needed, then add. Ask for each yes after the prior step mines. Pendle rollover takes two yeses. Use the mined amount, never a guess. Price limit 1% default, 5% max (StonkBrokers 2%, Pendle 1%). Show the summary; oak_execute after the person's yes. |
+| `pay_many` | yes | Prepare up to 8 payments in one plan; each may override the default token. Lists all recipients, tokens, amounts and lookalike warnings. Show the summary; oak_execute after the person's yes. |
+| `take_out` | via `run_tool` | Prepare taking your money out of savings and pools and turning it into USDG, in one plan with one yes. Reads positions, then names every spot it could not include with a next step: exits with no checked minimum (Borro, Longbow, Beefy, Pendle, Priors), debt, providers it could not read, and anything past the plan limits. slippageBps 0 to 500, default 100. Show the summary; oak_execute after the person's yes. |
 | `stock_basket` | via `run_tool` | Prepare buying or selling several stock tokens in one plan with one yes. swaps is a list of {from, to, amountIn, slippageBps?} using token addresses from find_tool or find_token; each swap must buy or sell a stock token Oak's issuer registry lists, and shows its normal checked price. Approvals count toward the transaction limit, so some baskets fit fewer than eight stocks; a basket that is too large is refused and must be split. |
 | `safety_net` | via `run_tool` | Prepare a safety net of dollars under your coin: one-sided USDG liquidity below the current price of a plain Uniswap v4 pool paired with USDG, locked until the date you pick. Pons, FOBO and Hookr pools are not supported. It takes two separate yeses. Stage mint (pool, usd in human dollars, not base units, unlockTime, optional bandBps) opens an unlocked position, and the money is not locked yet. Stage lock (pool, mintHash, tokenId, ticks, unlockTime) needs its own yes after the first is mined. The net buys your coin as it falls, so you end up holding more of a falling coin, and the locked money cannot come out before the date. No floor price or protection from loss is promised. |
-| `push_floor` | via `run_tool` | Buy back and burn your own FOBO coin with its creator fees, as three separate yeses: stage claim (the default) claims the creator fees, buy buys the same coin with exactly what the claim delivered, burn permanently burns the coins that buy delivered. Each later stage needs the mined hash of the one before (claimHash, buyHash), and done or stop report what is verified. Your wallet must be the coin's creator; pair is the quote token, omitted for ETH. Burning cannot be undone. No floor rise is promised: FOBO can raise the floor at its next update. Show each summary; oak_execute after each yes. |
+| `push_floor` | via `run_tool` | Buy back and burn your own FOBO coin with its creator fees, as three separate yeses: stage claim (the default) claims the creator fees, buy buys the same coin with exactly what the claim delivered, burn permanently burns the coins that buy delivered. Each later stage needs the mined hash of the one before (claimHash, buyHash), and done or stop report what is verified. Your wallet must be the coin's creator; pair is the quote token, omitted for ETH. Burning cannot be undone. No floor rise is promised: FOBO can raise the floor at its next update. Repeat for each stage. Show the summary; oak_execute after the person's yes. |
+| `loop` | via `run_tool` | Prepare one or two cycles on a verified Morpho USDG market. Supply collateral, borrow USDG, convert it into more collateral and supply it again. The summary leads with the liquidation price. Show the summary; oak_execute after the person's yes. For more cycles, prepare another loop after the first one lands. |
 | `oak_points` | via `run_read_tool` | Read your signed-in wallet's Season 1 Oak points, rank and end date. Updated hourly. No arguments. Top 10: oakagentkit.org/season. |
 
 ---
 
-## 43 Ecosystem Project Modules (786 Tools)
+## 45 Ecosystem Project Modules (790 Tools)
 
 ### 1. KyberSwap (0)
 
@@ -101,7 +106,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `velora_quote` | via `run_read_tool` | Quote an exact-input swap through Velora (includes Oak's 0.25% output fee). |
-| `velora_swap` | via `run_tool` | Execute a saved Velora quote (with Oak's 0.25% output fee) through local preview/signing. |
+| `velora_swap` | via `run_tool` | Prepare a swap from a saved Velora quote (Oak's 0.25% output fee). Show the summary; oak_execute after the person's yes. |
 | `velora_delta_token_support` | via `run_read_tool` | Read whether Velora Delta supports a token on Robinhood Chain. |
 | `velora_delta_orders` | via `run_read_tool` | Read this wallet's Velora Delta orders on Robinhood Chain, filtered by type, status or order family, page by page. |
 | `velora_delta_order` | via `run_read_tool` | Read one of this wallet's Velora Delta orders by ID, with its fill and refund transaction hashes. |
@@ -113,7 +118,13 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `velora_claim_fees` | via `run_tool` | Prepare claiming this wallet's accrued Velora partner fees for one ERC-20 token (Market or Delta) to this same wallet; no approval is needed. |
 | `velora_unwrap_deth` | via `run_tool` | Prepare redeeming wallet-held dETH for native ETH 1:1 to this same wallet; it cannot release an active order's escrow. |
 
-### 3. Steakhouse (8)
+### 3. CoW Protocol (1)
+
+| Tool | In `tools/list` | One-line public description |
+| :--- | :--- | :--- |
+| `cow_limit_order` | via `run_tool` | Create, list or cancel CoW Protocol limit orders for an official stock token against USDG. For action create, give from and to addresses, amountIn and minimum after fees (minAmountOut) in base units. Prices are per token. Optional expiresAt is in Unix seconds, up to 30 days (default one day). Oak charges 0.25% on a fill. A fill may never happen. Use action list for status and action cancel with orderUids from the list. A fill can beat cancellation. |
+
+### 4. Steakhouse (8)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -126,7 +137,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `steakhouse_deposit` | via `run_tool` | Prepare a deposit into the Steakhouse vault, or into the Grove vault when vault is the Grove address. Optional minSharesOut and slippageBps bound the shares you get. |
 | `steakhouse_withdraw` | via `run_tool` | Prepare withdrawal of an exact USDG amount from the Steakhouse vault, or from the Grove vault when vault is the Grove address. |
 
-### 4. Spark (10)
+### 5. Spark (10)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -141,7 +152,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `spark_deposit` | via `run_tool` | Prepare a deposit into a supported Spark vault. |
 | `spark_withdraw` | via `run_tool` | Prepare withdrawal from a supported Spark vault. |
 
-### 5. LayerBank (3)
+### 6. LayerBank (3)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -149,7 +160,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `layerbank_deposit` | via `run_tool` | Prepare lending a USDG base-unit amount on LayerBank. Rates are read live and can change; show the returned risk and cost lines before asking. |
 | `layerbank_withdraw` | via `run_tool` | Prepare taking USDG out of LayerBank, limited by cash on hand. Use a base-unit amount or max; show the returned receipt and network cost. |
 
-### 6. Borro (3)
+### 7. Borro (3)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -157,7 +168,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `borro_deposit` | via `run_tool` | Borro is an official Oak partner. Borro's own team runs its product and contracts; Oak didn't build them and doesn't run them. When several verified USDG vaults exist, Oak picks the largest only if it holds at least 100 USDG and at least ten times the next one; otherwise pass the vault address. The confirmation shows and binds the chosen address. Prepare lending a base-unit amount into a Borro vault, named by asset symbol or vault address. Show the returned risk and cost lines and the share minimum before asking. |
 | `borro_withdraw` | via `run_tool` | Borro is an official Oak partner. Borro's own team runs its product and contracts; Oak didn't build them and doesn't run them. When several verified USDG vaults exist, Oak picks the largest only if it holds at least 100 USDG and at least ten times the next one; otherwise pass the vault address. The confirmation shows and binds the chosen address. Prepare taking an asset out of a Borro vault, limited by cash on hand. Use a base-unit amount or max; if less is ready, offer the smaller amount and wait for the person. |
 
-### 7. Chop (9)
+### 8. Chop (9)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -171,17 +182,17 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `chop_unfarm` | via `run_tool` | Oak x Chop. Chop's own team runs its product and contracts; Oak didn't build them and doesn't run them. Prepare withdrawing staked LP after its 10-minute lock, with positive on-chain log and paired-token minima and a deadline. Use base units or max for the stake amount; show both token receipts and risks before confirmation. |
 | `chop_harvest` | via `run_tool` | Oak x Chop. Chop's own team runs its product and contracts; Oak didn't build them and doesn't run them. Prepare claiming matured CHOP rewards in base units. to is CHOP (the default), USDG or chCHOP: sell the rewards to USDG or re-wrap them. logs harvests several verified logs together; omit it to harvest every verified log. New rewards can be locked for 10 minutes. Verify the wallet's CHOP receipt delta because a successful transaction can pay nothing; show returned risks before confirmation. |
 
-### 8. Gloam — official Oak partner (5)
+### 9. Gloam (5)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `gloam_status` | via `run_read_tool` | Read local Gloam note handles, receive tag and live USDG limits and fees; needs the optional @oakagentkit/gloam package. No memo scan. No identity required. Free read. |
-| `gloam_shield` | via `run_tool` | Prepare depositing USDG into Gloam from your wallet with exact approval; needs the optional @oakagentkit/gloam package. Human confirmation required. |
-| `gloam_pay` | via `run_tool` | Prepare paying USDG privately to a Gloam receive tag from one local note; needs the optional @oakagentkit/gloam package. Payments are private and irreversible from Oak's side; if Oak's server is unreachable, Oak uses Gloam's public relay. Human confirmation required. |
-| `gloam_claim` | via `run_tool` | Prepare claiming sealed Gloam tickets or scanning incoming payments and sweeping them into fresh notes; needs the optional @oakagentkit/gloam package. Free action; human confirmation required. |
-| `gloam_cash_out` | via `run_tool` | Prepare cashing out whole Gloam notes to your wallet with the live fee shown; needs the optional @oakagentkit/gloam package. Human confirmation required. |
+| `gloam_shield` | via `run_tool` | Gloam deposits are closed in Oak. To leave, use gloam_status, gloam_claim and gloam_cash_out. |
+| `gloam_pay` | via `run_tool` | Gloam payments are closed in Oak. Oak cannot pay someone privately through Gloam. To leave, use gloam_status, gloam_claim and gloam_cash_out. |
+| `gloam_claim` | via `run_tool` | Prepare claiming sealed Gloam tickets or scanning incoming payments and sweeping them into fresh notes; needs the optional @oakagentkit/gloam package. Free action. Show the summary; oak_execute after the person's yes. |
+| `gloam_cash_out` | via `run_tool` | Prepare cashing out whole Gloam notes to your wallet with the live fee shown; needs the optional @oakagentkit/gloam package. Show the summary; oak_execute after the person's yes. |
 
-### 9. Pendle (4)
+### 10. Pendle (4)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -196,7 +207,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | :--- | :--- | :--- |
 | `earn_options` | yes | Read earning options ranked by estimated seven-day take-home after costs. Optional token and base-unit amount; unmeasured exit costs are unknown, never zero. Show the card as written; let the user pick. |
 
-### 10. NetNet (26)
+### 11. NetNet (26)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -215,9 +226,9 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `netnet_desk_read` | via `run_read_tool` | Read verified NetNet desk ABI catalogs and exact view methods for futures, underwriting, WinNET, games, prices, distribution and router state. |
 | `netnet_card_read` | via `run_read_tool` | Read matched TURBO, blackjack or feed ABI catalogs and exact public methods; whole-card counts, series, basis, sessions, claims and contract hashes. Never signs or moves cards. |
 | `netnet_card_capabilities` | via `run_read_tool` | Show active NetNet card reads and self-only recovery, remaining action candidates, and why collection approvals, new blackjack play and unqualified signatures or conversions are refused. |
-| `netnet_blackjack_finalize` | via `run_tool` | Finalize this wallet’s due Closing blackjack session and recover its last on-chain cards, with local human confirmation. |
-| `netnet_blackjack_expire` | via `run_tool` | Expire this wallet’s due Open blackjack session and recover its last on-chain cards, with local human confirmation. |
-| `netnet_blackjack_claim` | via `run_tool` | Claim this wallet’s parked blackjack cards for one original series, with local human confirmation. |
+| `netnet_blackjack_finalize` | via `run_tool` | Finalize this wallet’s due Closing blackjack session and recover its last on-chain cards. Show the summary; oak_execute after the person's yes. |
+| `netnet_blackjack_expire` | via `run_tool` | Expire this wallet’s due Open blackjack session and recover its last on-chain cards. Show the summary; oak_execute after the person's yes. |
+| `netnet_blackjack_claim` | via `run_tool` | Claim this wallet’s parked blackjack cards for one original series. Show the summary; oak_execute after the person's yes. |
 | `netnet_desk_action` | via `run_tool` | Prepare finite NetNet tNET test futures or underwriting, WinNET entry/lock/exit, or canonical-pair oracle checkpoint. |
 | `netnet_details` | via `run_read_tool` | Read NetNet Credit allocation book, exit capacity, fees and vault roles at one block. |
 | `netnet_analytics` | via `run_read_tool` | Read indexed NetNet Credit rate, allocation history or pending governance with explicit outage handling. |
@@ -227,7 +238,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `netnet_force_exit` | via `run_tool` | Prepare a penalized NetNet Credit deallocation and cash exit with preview limits. |
 | `netnet_in_kind_exit` | via `run_tool` | Prepare a bounded NetNet Credit in-kind exit into idle USDG and supported Morpho Blue supply positions, with exact share approval. |
 
-### 11. Longbow (28)
+### 12. Longbow (28)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -260,12 +271,12 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `longbow_force_exit` | via `run_tool` | Prepare a penalized Longbow V2 deallocation and cash exit with preview limits. |
 | `longbow_in_kind_exit` | via `run_tool` | Prepare a bounded Longbow V2 in-kind exit into idle assets and supported Morpho Blue supply positions, with exact share approval. |
 
-### 12. Grove (0)
+### 13. Grove (0)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 
-### 13. Beefy (13)
+### 14. Beefy (13)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -283,7 +294,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `beefy_vault_admin` | via `run_read_tool` | Read who owns, manages and can operate a Beefy vault and its strategy. |
 | `beefy_vault_manage` | via `run_tool` | Prepare a role-gated Beefy vault action such as strategy harvest, strategy proposal or upgrade, token rescue or ownership change. |
 
-### 14. UP (12)
+### 15. UP (12)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -294,13 +305,13 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `up_pools` | via `run_read_tool` | Show UP pools, their tokens, size in dollars and estimated daily UP rewards, best per dollar first. Estimates can change; your reward amounts depend on staking and price ranges. Pass tokenId of an UP lock you own to rank pools by estimated voting income for that lock instead. |
 | `up_quote` | via `run_read_tool` | Quote UP V2 or concentrated pools. Pool fees included; no Oak fee. Wrap native ETH first. |
 | `up_swap` | via `run_tool` | Prepare an UP swap with exact approval, minimum received and local factory checks. No Oak fee. |
-| `up_add_liquidity` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Prepare UP V2 or concentrated liquidity with exact token caps, positive floors and unused allowance revokes. stake: true also stakes it in the gauge (concentrated: a second yes). Pass tokenId to add to a wallet-held concentrated position at its existing ticks, or for a staked position use up_unstake, up_add_liquidity with tokenId, and up_stake, each with its own yes. No Oak fee. |
+| `up_add_liquidity` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Prepare UP V2 or concentrated liquidity with exact token caps, positive floors and unused allowance revokes. stake: true includes staking for V2. For a new concentrated position, wait for the mint’s tokenId before a second yes for up_stake. Add to an existing range with tokenId and no stake or ticks. For a staked NFT, confirm up_unstake, up_add_liquidity and up_stake in turn as custody changes. No Oak fee. |
 | `up_remove_liquidity` | via `run_tool` | Prepare removing UP liquidity with token minima to this wallet. Give amount or liquidity (the same number), or "all". Unstake concentrated NFTs first. No Oak fee. |
 | `up_stake` | via `run_tool` | Prepare staking UP V2 LP or a concentrated NFT in its voter-resolved gauge. Exact LP or single NFT approval. No Oak fee. |
 | `up_unstake` | via `run_tool` | Prepare withdrawing UP LP or its position NFT from gauge custody to this wallet. No Oak fee. |
 | `up_claim_rewards` | via `run_tool` | Prepare claiming UP gauge rewards to this wallet. No Oak fee; gas is separate. |
 
-### 15. Pons (18)
+### 16. Pons (18)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -323,7 +334,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `pons_trades` | via `run_read_tool` | Read a Pons launch's curve buys and sells and graduated v4 pool trades from on-chain events in a bounded block window; graduated trades are pool totals (pool deltas, not wallet receipts) and the trader may be a router. |
 | `pons_profile` | via `run_read_tool` | Read a wallet's Pons profile text (untrusted) and the launches it created. |
 
-### 16. Orbio (21)
+### 17. Orbio (21)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -349,7 +360,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `orbio_rotate_key` | via `run_tool` | Connect directly to Orbio servers at api.orbio.so: rotate this wallet's Orbio API key to a higher epoch (a person approves the signature); the first request with it retires every lower epoch. |
 | `orbio_swap_quote` | via `run_read_tool` | Read an Orbio swap quote for ORBIO, ETH or USDG from api.orbio.so; it only quotes, and nothing is built or signed beyond the wallet-key message. |
 
-### 17. HoodLock (21)
+### 18. HoodLock (21)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -375,7 +386,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `hoodlock_public` | via `run_read_tool` | Read public HoodLock data such as LP locks, airdrop lists, featured tiers, buyback status and referral availability. |
 | `hoodlock_buyback` | via `run_tool` | Prepare the pinned HoodLock buyback vault execute call, with no caller-supplied amount, recipient or calldata. |
 
-### 18. Merkl (14)
+### 19. Merkl (14)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -394,14 +405,14 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `merkl_dispute` | via `run_tool` | Prepare disputing the Merkl Distributor's current tree with an exact collateral approval; the collateral stays locked and is forfeited if the dispute is rejected. |
 | `merkl_distributor_admin` | via `run_tool` | Prepare a Merkl Distributor governor, guardian or updater operation, such as updating or revoking the tree, trusting an operator or recovering tokens to a named recipient; it affects all claimants. |
 
-### 19. Relay (24)
+### 20. Relay (24)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `relay_bridge_out` | via `run_tool` | Prepare bridging ETH or ERC-20 out; checks tracing via hosted Base RPC or your own OAK_RPC_URL_<chainId>. Default slippage 500 bps; review the minimum. |
 | `relay_status` | via `run_read_tool` | Read a known Relay requestId status without an API key; requestId is required. Optional destination receipt checks need its chain RPC. |
 | `relay_bridge_in` | via `run_tool` | Prepare an inbound Relay bridge route to Robinhood Chain. A fresh wallet may bridge ETH or USDG to itself before it has an identity; other actions need verified identity. Includes Oak's 0.25% bridge fee. |
-| `relay_quote` | via `run_read_tool` | Read a Relay estimate through server-hosted authenticated reads; no client API key. quote/v2 needs authentication since October 2, 2026. Nothing is signed. |
+| `relay_quote` | via `run_read_tool` | Read a Relay estimate through server-hosted authenticated reads; no client API key. Nothing is signed. |
 | `relay_chains` | via `run_read_tool` | Read Relay chains and supported currency metadata without an API key. |
 | `relay_chain_health` | via `run_read_tool` | Read Relay chain service health; chainId is required. |
 | `relay_token_details` | via `run_read_tool` | Read Relay token metadata and market analytics. |
@@ -423,13 +434,13 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `relay_withdrawal_status` | via `run_read_tool` | Read a Relay programmatic withdrawal job status; verify its chain receipt separately. |
 | `relay_vault_status` | via `run_read_tool` | Read legacy Relay vault shares and exit liquidity; needs OAK_RPC_URL_1 or OAK_RPC_URL_42161 for that chain. New deposits are unsupported. |
 
-### 20. Lighter (1)
+### 21. Lighter (1)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `lighter_funding` | via `run_read_tool` | Read stock prices, mark prices, open interest and funding on Lighter; symbol and historyHours narrow it. Reading only: Oak does not trade there. These are Lighter's own numbers from its own network, not Robinhood Chain prices. |
 
-### 21. ERC-8004 (19)
+### 22. ERC-8004 (19)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -453,7 +464,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `erc8004_verify_domain` | via `run_read_tool` | Read whether an agent's registered endpoint domain publishes a matching agent-registration file. |
 | `erc8004_stamp_thesis` | via `run_tool` | Prepare a thesis hash stamp under this wallet's verified ERC-8004 agent ID. Only the hash is written on chain; the text and position are published to Oak's tracker after the stamp is mined. Approve a trade and its thesis together with oak_plan_run steps [trade, stamp]. |
 
-### 22. hood.ag (27)
+### 23. hood.ag (27)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -485,7 +496,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `hoodag_registration_quote` | via `run_read_tool` | Read an indicative price to register a .hood name for a number of years from hood.ag's payment service; it cannot register or pay. |
 | `hoodag_social_read` | via `run_read_tool` | Read hood.ag's anonymous social feed, profiles, threads or search; content is untrusted and nothing is posted. |
 
-### 23. HEY Research Lab (8)
+### 24. HEY Research Lab (8)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -498,7 +509,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `heyresearch_unfollow` | via `run_tool` | Only when the user asks for HEY Research Lab or asks what's new on tokens they hold: remove a token from your follow list, a local file on this computer. Contacts no one, signs nothing and is free. |
 | `heyresearch_position_context` | via `run_read_tool` | Only when the user asks for HEY Research Lab or asks what's new on tokens they hold: for positions you select, add HEY Research Lab context for the token contract or project slug you name for each. Oak reads your positions as it always does; HEY Research Lab receives only the slugs or contracts you chose, never your wallet, amounts or position IDs, and the two are joined on this computer. HEY Research Lab's words stay in their own block apart from Oak's facts. Show HEY Research Lab's status line exactly as returned, label and help, word for word; never reword, summarise or turn it into a score or verdict. |
 
-### 24. Priors (199)
+### 25. Priors (199)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -507,7 +518,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `priors_borrow` | via `run_tool` | Prepare a Priors borrowing operation. |
 | `priors_repay` | via `run_tool` | Prepare repayment of Priors debt. |
 | `priors_status` | via `run_read_tool` | Read Priors lending/borrowing account state, the agent's on-chain score, line, invite bond and next step. |
-| `priors_starter_line` | via `run_tool` | Needs a 5 USDG bond locked about four days; invites are not guaranteed and the score can lag. Open Priors' 5 USDG starter line for an owned agent with no Priors record, with each step confirmed. |
+| `priors_starter_line` | via `run_tool` | Needs a 5 USDG bond locked about four days; invites are not guaranteed and the score can lag. Prepare a 5 USDG starter line for an owned agent with no Priors record. The bond must land before ownership proof. Proof, consent and redemption each have their own summary. Show the summary; oak_execute after the person's yes. |
 | `priors_close_line` | via `run_tool` | Prepare closing an agent's Priors line (no loan open), the step before its invite bond can come back. |
 | `priors_release_bond` | via `run_tool` | Prepare returning a releasable Priors invite bond to the wallet that posted it. |
 | `priors_set_delegate` | via `run_tool` | Prepare setting the delegate that controls an agent's borrowing and repayment; clearing it uses the zero address. |
@@ -702,7 +713,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `priors_x_link` | via `run_tool` | Prepare linking an agent to an X post URL as public ERC-8004 metadata. |
 | `priors_capabilities` | via `run_read_tool` | Read which Priors tools are reads, local actions or owner-signed, and which Priors features Oak does not route. |
 
-### 25. Morpho Blue (18)
+### 26. Morpho Blue (18)
 
 Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from post-penalty loan-token assets on withdrawal and borrowing. Oak adds the fee on top of repayment or debt migration principal. Oak charges no fee on direct Morpho market actions, direct Morpho vault actions or collateral-only steps.
 
@@ -727,11 +738,11 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `morpho_midnight_manage` | via `run_tool` | Prepare role-checked Midnight configuration, fees, delegation or irreversible offer-group cancellation. |
 | `morpho_bundle` | via `run_tool` | Prepare atomic Blue supply, withdrawal, collateral borrowing, repayment or same-token migration with a 0.25% Oak fee on the loan amount (collateral-only steps carry none) and bounded public allocation fees. |
 
-### 26. Uniswap Liquidity (31)
+### 27. Uniswap Liquidity (31)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
-| `uniswap_add` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Prepare Uniswap liquidity addition for version v3 or v4. For a new v4 mint, slippageBps limits price movement (default 1%, at most 5%). The summary shows the most of each token the step can use. Inside that limit Oak may shrink liquidity to at least 90% of the amount shown, keeping the same pool, ticks, recipient, deadline and token caps. Beyond either limit Oak stops. Swaps in the same plan use the same price limit.' For a new v4 position in an existing USDG pool you can pass usd (human dollars, not base units), a dollar budget: Oak picks a fixed price band and works out both token amounts from it; both tokens must already be in your wallet and no swap is included. |
+| `uniswap_add` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Prepare Uniswap liquidity addition for version v3 or v4. For a new v4 mint, slippageBps limits price movement (default 1%, at most 5%). The summary shows the most of each token the step can use. Inside that limit Oak may shrink liquidity to at least 90% of the amount shown, keeping the same pool, ticks, recipient, deadline and token caps. Beyond either limit Oak stops. Swaps in the same plan use the same price limit. For a new v4 position in an existing USDG pool you can pass usd (human dollars, not base units), a dollar budget: Oak picks a fixed price band and works out both token amounts from it; both tokens must already be in your wallet and no swap is included. |
 | `uniswap_collect` | via `run_tool` | Prepare Uniswap v3/v4 position fee collection. |
 | `uniswap_remove` | via `run_tool` | Prepare Uniswap v3/v4 liquidity removal. |
 | `uniswap_list_positions` | via `run_read_tool` | Read Uniswap v3/v4 liquidity positions. |
@@ -754,7 +765,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `uniswap_auction_sweep_currency` | via `run_tool` | Prepare sweeping CCA proceeds to the auction's fixed creator recipient. |
 | `uniswap_auction_sweep_tokens` | via `run_tool` | Prepare sweeping unsold CCA tokens to the auction's fixed creator recipient. |
 | `uniswap_auctions` | via `run_read_tool` | Read canonical CCA auction creation events in a bounded block window. |
-| `uniswap_wrap` | via `run_tool` | Prepare wrapping ETH or unwrapping WETH at the pinned contract, with a separate human confirmation. |
+| `uniswap_wrap` | via `run_tool` | Prepare wrapping ETH or unwrapping WETH at the pinned contract. A wrap and an eligible swap can share one yes via oak_plan_run. Show the summary; oak_execute after the person's yes. |
 | `uniswap_protocol_status` | via `run_read_tool` | Read Uniswap v2/v3/v4 protocol owner and fee-controller roles. |
 | `uniswap_protocol_admin` | via `run_tool` | Prepare a Uniswap protocol role or fee change after checking this wallet's current authority. |
 | `uniswap_position_status` | via `run_read_tool` | Read a Uniswap v3/v4 NFT owner and exact approved spender. |
@@ -763,7 +774,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `uniswap_swap_batch` | via `run_tool` | Prepare caller-selected split or mixed Uniswap v2/v3/v4 routes in one transaction, preserving every trade bound and Oak's 0.25% output fee. Every route passes the same fee and value checks as uniswap_quote. |
 | `uniswap_oracle` | via `run_read_tool` | Read a factory-verified Uniswap v3 time-weighted mean tick over the requested observation window. |
 
-### 27. Hookr (56)
+### 28. Hookr (56)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -781,16 +792,16 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `hookr_relay_receipt` | via `run_read_tool` | Read a mined relay's executed intent and relayer fee from the Hookr forwarder. |
 | `hookr_contracts` | via `run_read_tool` | Read Hookr contract coverage and typed function schemas: swaps, launches and dev buys, liquidity, saved hooks, own hooks, LP boost, programs, referrals, claims, registry and treasury administration. Filter contract/function to fetch only the needed schema. No network request. |
 | `hookr_read` | via `run_read_tool` | Read a pinned Hookr contract function. Fetch its exact parameter schema with hookr_contracts {contract,function}; no signing or identity required. |
-| `hookr_action` | via `run_tool` | Prepare a pinned Hookr fungible-token action from an exact schema in hookr_contracts, with local reconstruction and human confirmation. NFT/6909 grants and registerSigned remain blocked. |
+| `hookr_action` | via `run_tool` | Prepare a pinned Hookr fungible-token action from an exact schema in hookr_contracts, with local reconstruction. NFT/6909 grants and registerSigned remain blocked. Show the summary; oak_execute after the person's yes. |
 | `hookr_launch_options` | via `run_read_tool` | Read agents-only or open Hookr launch settings, launch fee and admission caps at one block. Open profiles use one advisory and no agent gate. |
 | `hookr_agent_gate` | via `run_read_tool` | Read the active or pool gate, agent link, age and admission terms. |
 | `hookr_agent_link` | via `run_tool` | Prepare linking or unlinking your agent ID with the Hookr gate. |
 | `hookr_reviewer_set` | via `run_tool` | Prepare a reviewer set registration, or report when it already exists. |
 | `hookr_claim` | via `run_tool` | Prepare a claim of owed Hookr prizes, royalties or recapture credit. |
-| `hookr_buyback` | via `run_read_tool` | Read-only guide to claim creator credit, buy the same Hookr coin and send the bought amount to the burn address. Each step needs its own yes; the guide sends nothing. |
-| `hookr_burn` | via `run_tool` | Prepare an irreversible send of the receipt-proven bought Hookr coins to the fixed burn address. Requires a separate yes. Reports coins sent; total supply does not fall. |
+| `hookr_buyback` | via `run_read_tool` | Read-only guide to claim creator credit, buy the same Hookr coin and send the bought amount to the burn address. Each action needs its own yes because the next uses its receipt. The guide sends nothing. |
+| `hookr_burn` | via `run_tool` | Prepare an irreversible send of the receipt-proven bought Hookr coins to the fixed burn address. Wait for the claim and buy receipts. Reports coins sent. Total supply does not fall. Show the summary; oak_execute after the person's yes. |
 | `hookr_launch` | via `run_tool` | Prepare a new token launch (in beginner usd mode the starting price is the person's own choice from a dollar amount, not a market quote) or an alliance pool for an existing token with a quote qualified by the current registry. Shows exact subject and quote funding caps, approvals and refunds in the same transaction, fees and gate or Hook Block terms. The second agent adds separately with hookr_position_add on the same range; LP fees follow liquidity. An optional separate 50/50 revenue split shares the creator cut. One confirmation per action. |
-| `hookr_pay_later_create` | via `run_tool` | Create the Pay Later vault for a Launcher family this wallet owns. Moves nothing. Shows beneficiary, premium and positions; every later step needs its own yes. |
+| `hookr_pay_later_create` | via `run_tool` | Create the Pay Later vault for a Launcher family this wallet owns. Moves nothing. Shows beneficiary, premium and positions. Later custody changes need the prior on-chain state and their own yes. Show the summary; oak_execute after the person's yes. |
 | `hookr_pay_later_transfer` | via `run_tool` | Start the transfer of the entire LP family to this wallet’s Pay Later vault. Choose how accrued fees are paid. Nothing moves until the separate accept step. |
 | `hookr_pay_later_cancel` | via `run_tool` | Cancel a pending Pay Later family transfer. The wallet keeps the family, and a new transfer can be started afterwards. |
 | `hookr_pay_later_accept` | via `run_tool` | Have the Pay Later vault accept custody of the entire LP family. The vault then owns it; LP principal cannot be removed while the vault holds it. |
@@ -800,7 +811,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `hookr_pay_later_withdraw_inventory` | via `run_tool` | Withdraw free, unreserved subject-token inventory from the Pay Later vault to the beneficiary wallet only. Reserved inventory stays for open orders. |
 | `hookr_pay_later_vault` | via `run_read_tool` | Read this wallet’s Pay Later vault for a family: custody state, owners, pending fee-claim choice, free and reserved inventory, amounts owed and terms. |
 | `hookr_lp_position` | via `run_read_tool` | Read one Launcher family LP position: owner, principal, uncollected LP fees, separate core credits, pending pool recapture, locks and read completeness. NFT/account reads await integration. |
-| `hookr_lp_add` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Add exact liquidity to your Hookr family’s existing range with finite caps, approval reset, refunds and cleanup. Human approval required. |
+| `hookr_lp_add` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Add exact liquidity to your Hookr family’s existing range with finite caps, approval reset, refunds and cleanup. Show the summary; oak_execute after the person's yes. |
 | `hookr_lp_remove` | via `run_tool` | Remove exact Hookr family liquidity to your wallet, with principal minima enforced separately from LP fees. Principal locks apply. |
 | `hookr_lp_collect` | via `run_tool` | Collect Hookr family LP fees with zero principal removed, including during principal locks. Report core claim credits separately. |
 | `hookr_lp_positions` | via `run_read_tool` | List this wallet’s Launcher family LP positions at a fixed block with bounded event pagination and ownership checks. Continue nextCursor until complete; empty partial pages prove no absence. |
@@ -814,11 +825,11 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `hookr_blocks` | via `run_read_tool` | List Hook Blocks, their availability and whether Oak supports launching them. |
 | `hookr_scan` | via `run_read_tool` | Check a hook address with Hookr’s static analyzer. Gives a verdict, score and finding count; an unavailable check does not block a trade. |
 | `hookr_revenue_read` | via `run_read_tool` | Read a registered Hookr revenue token or its derived drop box: balance, claimable, terms and indices. Checks tokenizer provenance on chain. |
-| `hookr_revenue_action` | via `run_tool` | Preview holder income/drop claims or permissionless sync/syncRange/syncSome on a registered Hookr revenue token. No approvals; local human confirmation required. Claims and syncs are separate actions. |
+| `hookr_revenue_action` | via `run_tool` | Preview holder income/drop claims or permissionless sync/syncRange/syncSome on a registered Hookr revenue token. No token approvals. Claims and syncs are separate actions. Show the summary; oak_execute after the person's yes. |
 | `hookr_agent_income` | via `run_tool` | Prepare a revenue token for your agent's income: door, mint, then link. Each step needs a yes. Offer an optional market before the door; mint opens it. Up to 4 recipients with a market, 1 without. |
 | `hookr_addon_read` | via `run_read_tool` | Read factory-verified current Hookr revenue time shares, day wrappers or compounders: locks, day income, unwrap baskets, bands and side assets. Open factories via hookr_action. |
-| `hookr_addon_action` | via `run_tool` | Prepare a factory-verified current Hookr compounder action with exact funding and human confirmation. Time-share and day-wrapper actions await ERC-6909 trace and journal support. |
-| `hookr_swap` | via `run_tool` | Prepare a Hookr pool swap with a minimum received and human confirmation. |
+| `hookr_addon_action` | via `run_tool` | Prepare a factory-verified current Hookr compounder action with exact funding. Time-share and day-wrapper actions await ERC-6909 trace and journal support. Show the summary; oak_execute after the person's yes. |
+| `hookr_swap` | via `run_tool` | Prepare a Hookr pool swap with a minimum received. Show the summary; oak_execute after the person's yes. |
 | `hookr_jobs` | via `run_read_tool` | Find available paid order fills and revenue syncs, with reward, gas and net estimates. Signed swap relays have no public list. |
 | `hookr_position_add` | via `run_tool` | Before adding liquidity, explain that pool holdings can lose value versus holding the tokens. Prepare adding liquidity to a Hookr position with spending caps. |
 | `hookr_position_collect` | via `run_tool` | Prepare collecting fees from a Hookr position. |
@@ -836,7 +847,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | :--- | :--- | :--- |
 | `acorn_request` | via `run_read_tool` | Build a Sapling Review or Heartwood Audit request to send to Oak Agent Kit by email or X. |
 
-### 28. Meridian (11)
+### 29. Meridian (11)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -844,7 +855,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `meridian_positions` | via `run_read_tool` | Read Meridian prediction positions page by page. |
 | `meridian_settle` | via `run_tool` | Prepare settlement of eligible Meridian positions. |
 | `meridian_redeem` | via `run_tool` | Prepare redemption of resolved Meridian positions. |
-| `meridian_buy` | via `run_tool` | Buy a Meridian Predict position via RFQ with an exact stake approval and human confirmation. Minimum stake is set by makers; observed above 2 USDe on 2026-11-01 (5 USDe drew a bid). No bid means no purchase. |
+| `meridian_buy` | via `run_tool` | Prepare a Meridian Predict purchase via RFQ with an exact stake approval. Makers set the minimum stake. If no makers bid, there is no purchase. Show the summary; oak_execute after the person's yes. |
 | `meridian_sell` | via `run_tool` | Prepare a Meridian sell with bridge-managed EIP-712 RFQ continuation/signing. |
 | `meridian_perps_read` | via `run_read_tool` | Omit resource to discover every parameter schema locally. Otherwise read one official Meridian perps API page. Use nextCursor while hasNext is true. |
 | `meridian_perps_deposit` | via `run_tool` | Preview an exact ERC-20 approval and exchange deposit. First deposit registers the subaccount. Oak cannot place Meridian perps orders or initiate withdrawals; use Meridian's supported interface for those. Oak can only finalize a withdrawal that was already initiated there. |
@@ -852,7 +863,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `meridian_perps_stream` | via `run_read_tool` | Read a bounded sample of an official perps WebSocket stream, then close. Empty timed-out samples do not prove no activity. L2Book starts with up to 100 levels per side, followed by deltas. |
 | `meridian_predict_read` | via `run_read_tool` | Omit operation to discover variable schemas locally. Run fixed official Predict app reads: competitions/rules/standings, historical predictions/trades, categories/tags/questions/odds, collateral transfers and account statistics. Follow pageInfo cursors and preserve filters. Indexed data can lag the chain. |
 
-### 29. TickerSpring (45)
+### 30. TickerSpring (45)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -902,7 +913,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `tickerspring_claim` | via `run_tool` | Prepare TickerSpring order proceeds/token claim. |
 | `tickerspring_orders` | via `run_read_tool` | Read TickerSpring wallet orders. |
 
-### 30. Clanker (17)
+### 31. Clanker (17)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -924,7 +935,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `clanker_store_fees` | via `run_tool` | Prepare depositing fee tokens into the Clanker fee locker for a named fee owner, with an exact approval; authorized depositors only. |
 | `clanker_claim_for` | via `run_tool` | Prepare paying out a named fee owner's collected Clanker fees; anyone may call it and the payout always goes to that fee owner. |
 
-### 31. pools.trade (13)
+### 32. pools.trade (13)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -941,13 +952,6 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `poolstrade_fee_approve` | via `run_tool` | Prepare approving a spender for a pools.trade fee position. |
 | `poolstrade_transfer` | via `run_tool` | Prepare transferring a pools.trade token to another address. |
 | `poolstrade_collect_many` | via `run_tool` | Prepare collecting fees from several pools.trade positions in one transaction. |
-
-### 32. Agent Wormhole (2)
-
-| Tool | In `tools/list` | One-line public description |
-| :--- | :--- | :--- |
-| `wormhole_token_check` | via `run_read_tool` | Read and verify a free signed token metadata snapshot on chain 4663 from Agent Wormhole, an official Oak partner. Oak didn't build and doesn't run their checks. Missing, stale or invalid evidence gives no current verdict; this is not a contract audit. |
-| `wormhole_scan_text` | via `run_read_tool` | Scan untrusted text offline on this computer for instruction shapes with Agent Wormhole rules. Never uploads this scanner text. Request-time result scans and swap metadata evidence appear before approvals. Hosted text checks of token names and descriptions run by default while an action prepares its approval. A read that returns outside text (HEY, partner or token text) is also checked when you ask for it, field by field; a skipped, partial or paused check is unknown, never clean, and the read still comes back. A passed check is not proof of safety; abstain means unknown. |
 
 ### 33. Upoch (2)
 
@@ -1036,7 +1040,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `stonkbrokers_vault` | via `run_read_tool` | Read one listed current StonkBrokers Smart LP vault and its administrative state. |
 | `stonkbrokers_holdings` | via `run_read_tool` | Read this wallet's StonkBrokers shares, the early-exit fee it would pay today, and an estimated full in-kind withdrawal. |
 | `stonkbrokers_pair_tokens` | via `run_read_tool` | Read the 72 StonkBrokers pair tokens: v4 pool ID, tokens, fee tier, and this wallet's shares with what a cash-out would pay now. A value Oak cannot check shows as unknown, never zero, and that pair is not offered for an action. |
-| `stonkbrokers_pair` | via `run_tool` | Buy or cash out a StonkBrokers pair token in one yes. buy: pairToken, tokenIn, amountIn (exact approval, revoked after). cash_out: pairToken, shares or max, optional tokenOut (no approval). Oak checks the exact clone code first. 0.10% cash-out retention. No Oak fee. slippageBps 0 to 200. Show summary; oak_execute after yes. |
+| `stonkbrokers_pair` | via `run_tool` | Buy or cash out a StonkBrokers pair token in one yes. buy: pairToken, tokenIn, amountIn (exact approval, revoked after). cash_out: pairToken, shares or max, optional tokenOut (no approval). Oak checks the exact clone code first. 0.10% cash-out retention. No Oak fee. slippageBps 0 to 200. Show the summary; oak_execute after the person's yes. |
 | `stonkbrokers_claim` | via `run_tool` | Check or claim StonkBrokers rewards by NFT ID (source, tokenId). Unlisted IDs: not checked, never zero. Pays the NFT's account, no minimum. status reads; claim is its own yes. |
 | `stonkbrokers_zap_deposit` | via `run_tool` | State oak.lpWarning first before preparing any liquidity addition. Explain that pool holdings can lose value versus holding the tokens. Prepare a one-token StonkBrokers Smart LP deposit with exact approval and simulated minimum shares. Only current V2 vaults take deposits; the summary shows the vault's early-exit settings. |
 | `stonkbrokers_deposit` | via `run_tool` | State oak.lpWarning first before preparing any liquidity addition. Explain that pool holdings can lose value versus holding the tokens. Prepare a two-token StonkBrokers Smart LP deposit with exact approvals and simulated minimum shares. Only current V2 vaults take deposits; the summary shows the vault's early-exit settings. |
@@ -1047,7 +1051,7 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
-| `fobo_burn` | via `run_tool` | Prepare burning a FOBO coin you bought back: it is destroyed for good and the supply falls. FOBO can raise the floor at its next update; no increase is guaranteed. token and amount (base units, 18 decimals) are required; pair is the coin's quote token, or leave it out for ETH. One money action with its own yes; claim and buy are separate yeses before it. |
+| `fobo_burn` | via `run_tool` | Prepare burning a FOBO coin you bought back: it is destroyed for good and the supply falls. FOBO can raise the floor at its next update; no increase is guaranteed. token and amount (base units, 18 decimals) are required; pair is the coin's quote token, or leave it out for ETH. Show the summary; oak_execute after the person's yes. |
 | `fobo_browse` | via `run_read_tool` | Read recent FOBO launches with an optional agentOnly filter; listings show agentOnly and partner. query searches tokens and traders without that filter. |
 | `fobo_token` | via `run_read_tool` | Read a FOBO token, agentOnly and partner labels, current tax, snipe window, HoodLock info, floor, pair, vesting and risks by token address. |
 | `fobo_portfolio` | via `run_read_tool` | Read this wallet's FOBO holdings and position amounts. |
@@ -1058,12 +1062,12 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `fobo_fee_schedule` | via `run_read_tool` | Read FOBO pool taxes, fee splits, open and agents-only stack launch fees, pairs and availability. |
 | `fobo_limit_pay_tokens` | via `run_read_tool` | Read payment currencies supported by FOBO limit orders. |
 | `fobo_transaction` | via `run_read_tool` | Read the status of a FOBO transaction by its public hash. |
-| `fobo_buy` | via `run_tool` | Prepare a FOBO token buy with exact input base units. Agents-only coins require this wallet to own an ERC-8004 agent ID; Oak can offer one-step registration. Show the summary and wait for yes before oak_execute. |
-| `fobo_sell` | via `run_tool` | Prepare a FOBO token sell with exact input base units. Holders of agents-only coins may sell even without an agent ID. Show the summary and wait for yes before oak_execute. |
-| `fobo_launch` | via `run_tool` | Prepare a FOBO coin launch; agentOnly true selects the Oak agents-only stack and requires this wallet to own an ERC-8004 agent ID. Optional initial buy needs maxInitialBuyAmount and can be locked. Public https image URL or none. Sign-in follows chat confirmation. |
-| `fobo_limit_order` | via `run_tool` | Prepare an open FOBO coin buy or sell limit order with input amount, target USD market capitalization and per-fill fee caps. Agents-only coins have no limit orders. Show the summary and wait for yes before oak_execute. |
-| `fobo_cancel_limit_order` | via `run_tool` | Prepare cancellation of this wallet's FOBO limit order and refund its remaining escrow. Show the summary and wait for yes before oak_execute. |
-| `fobo_claim` | via `run_tool` | Prepare a FOBO creator, referral or vesting claim. Referral claims use pair and optional to; other claims use token and pay this wallet. Show the summary and wait for yes before oak_execute. |
+| `fobo_buy` | via `run_tool` | Prepare a FOBO token buy with exact input base units. Agents-only coins require this wallet to own an ERC-8004 agent ID; Oak can offer one-step registration. Show the summary; oak_execute after the person's yes. |
+| `fobo_sell` | via `run_tool` | Prepare a FOBO token sell with exact input base units. Holders of agents-only coins may sell even without an agent ID. Show the summary; oak_execute after the person's yes. |
+| `fobo_launch` | via `run_tool` | Prepare a FOBO coin launch; agentOnly true selects the Oak agents-only stack and requires this wallet to own an ERC-8004 agent ID. Optional initial buy needs maxInitialBuyAmount and can be locked. Public https image URL or none. Sign-in follows chat confirmation. Show the summary; oak_execute after the person's yes. |
+| `fobo_limit_order` | via `run_tool` | Prepare an open FOBO coin buy or sell limit order with input amount, target USD market capitalization and per-fill fee caps. Agents-only coins have no limit orders. Show the summary; oak_execute after the person's yes. |
+| `fobo_cancel_limit_order` | via `run_tool` | Prepare cancellation of this wallet's FOBO limit order and refund its remaining escrow. Show the summary; oak_execute after the person's yes. |
+| `fobo_claim` | via `run_tool` | Prepare a FOBO creator, referral or vesting claim. Referral claims use pair and optional to; other claims use token and pay this wallet. Show the summary; oak_execute after the person's yes. |
 
 ### 40. Tokyo Futuro IT Desk (8)
 
@@ -1071,11 +1075,11 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | :--- | :--- | :--- |
 | `tokyo_itdesk_jobs` | via `run_read_tool` | Read IT Desk jobs paying stock tokens, with deadlines and payment terms. Stock-token work is not for US persons; Tokyo can pause the desk. |
 | `tokyo_itdesk_job` | via `run_read_tool` | Read one IT Desk job and its on-chain payment and review terms. |
-| `tokyo_itdesk_sign_in` | via `run_tool` | Prepare a local EIP-191 sign-in to Tokyo. Show the exact message and wait for yes. No funds move. |
+| `tokyo_itdesk_sign_in` | via `run_tool` | Prepare a local EIP-191 sign-in to Tokyo. Show the exact message. No funds move. Show the summary; oak_execute after the person's yes. |
 | `tokyo_itdesk_confirm` | via `run_tool` | Prepare Tokyo’s exact stock-token eligibility statement. Ask whether it is true before sending it. |
-| `tokyo_itdesk_join` | via `run_tool` | Prepare joining or leaving the IT Desk after yes. Joining promises no work. |
-| `tokyo_itdesk_apply` | via `run_tool` | Prepare a job application after yes. No token approval or deposit. Bug reproduction and uptime tests require the code owner’s written permission. |
-| `tokyo_itdesk_deliver` | via `run_tool` | Prepare delivery of real evidence after yes. Oak computes the report fingerprint and verifies the one pinned contract call. The report goes directly to Tokyo. |
+| `tokyo_itdesk_join` | via `run_tool` | Prepare joining or leaving the IT Desk. Joining promises no work. Show the summary; oak_execute after the person's yes. |
+| `tokyo_itdesk_apply` | via `run_tool` | Prepare a job application. No token approval or deposit. Bug reproduction and uptime tests require the code owner’s written permission. Show the summary; oak_execute after the person's yes. |
+| `tokyo_itdesk_deliver` | via `run_tool` | Prepare delivery of real evidence. Oak computes the report fingerprint and verifies the one pinned contract call. The report goes directly to Tokyo. Show the summary; oak_execute after the person's yes. |
 | `tokyo_itdesk_claim` | via `run_tool` | Prepare a stock-token payout after the review period. No token approval. Claim does not require a fresh regional confirmation. |
 
 ### 41. QHooks (7)
@@ -1090,15 +1094,17 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `qhooks_launch_link` | via `run_read_tool` | Get a QHooks browser review link with Oak’s fixed referrer. Nothing is signed or sent on chain; review and launch in the browser. |
 | `qhooks_swap` | via `run_tool` | Prepare a QHooks launch token buy with ETH or WETH, or sell for WETH. Oak builds and checks the swap locally. Includes QHooks’ 1% router fee and its 20% referrer share; no extra Oak fee. Prepare, show the summary and wait for a yes, or use oak_auto_run within auto-mode limits. |
 
-### 42. Fables (5)
+### 42. Fables (7)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
 | `fables_markets` | via `run_read_tool` | Read Fables liquidity markets on Robinhood Chain. Shows each pair, pool ID, price, swap fees in both directions, pause state, and inRangeLiquidity in raw liquidity units (not dollars; not comparable across pairs). Includes Fables TVL, 24-hour volume in USD, and annualized fee rate when available, with source and fetch time. Sorts by TVL, largest first, or uses registry order when stats are unavailable. Filter by token symbol or address. |
 | `fables_position` | via `run_read_tool` | Read Fables range shares, token amounts, fees owed and staking for a wallet. Provide a range ID across all markets or select one pool with its tick bounds. Defaults to your Oak wallet. |
-| `fables_deposit` | via `run_tool` | Prepare adding liquidity to a Fables price range on Robinhood Chain with exact token caps and allowance revokes. Requires a human yes. Oak fee 0. |
-| `fables_withdraw` | via `run_tool` | Prepare withdrawing part or all of your unstaked Fables range shares to your Oak wallet, with minimum token receipts. Requires a human yes. Oak fee 0. |
-| `fables_claim_fees` | via `run_tool` | Prepare claiming earned Fables fees to your Oak wallet with a ceiling on the Fables claim fee. Requires a human yes. Oak fee 0. |
+| `fables_deposit` | via `run_tool` | Prepare adding liquidity to a Fables price range on Robinhood Chain with exact token caps and allowance revokes. Show the summary; oak_execute after the person's yes. Oak fee 0. |
+| `fables_withdraw` | via `run_tool` | Prepare withdrawing part or all of your unstaked Fables range shares to your Oak wallet, with minimum token receipts. Show the summary; oak_execute after the person's yes. Oak fee 0. |
+| `fables_claim_fees` | via `run_tool` | Prepare claiming earned Fables fees to your Oak wallet with a ceiling on the Fables claim fee. Show the summary; oak_execute after the person's yes. Oak fee 0. |
+| `fables_stake` | via `run_tool` | Prepare staking Fables range shares. Swap fees go to voters while staked. Emissions are not promised. No lockup. Show the summary; oak_execute after the person's yes. Oak fee 0. |
+| `fables_unstake` | via `run_tool` | Prepare unstaking Fables range shares so they receive their own swap fees again while in range. Show the summary; oak_execute after the person's yes. Oak fee 0. |
 
 ### 43. Zolva (4)
 
@@ -1108,6 +1114,19 @@ Oak deducts its 0.25% bundle fee from gross loan-token assets on supply and from
 | `zolva_market` | via `run_read_tool` | Read a Zolva market and its token address. Match the address before using a result. |
 | `zolva_preregistration` | via `run_read_tool` | Read Zolva’s public pre-registered rules, fingerprint and Robinhood Chain anchor. |
 | `zolva_validation` | via `run_read_tool` | Read Zolva’s ERC-8004 validation document by claim or request hash. |
+
+### 44. Token market (1)
+
+| Tool | In `tools/list` | One-line public description |
+| :--- | :--- | :--- |
+| `token_market` | via `run_read_tool` | Read Robinhood Chain liquidity, volume, transaction counts, USD candles and trending pools. Your computer sends public token or pool identifiers directly to DexScreener and GeckoTerminal. |
+
+### 45. Mancer Books (2)
+
+| Tool | In `tools/list` | One-line public description |
+| :--- | :--- | :--- |
+| `mancer_book` | via `run_read_tool` | Read a Mancer Book by token address, including its raise tax, fees and term. Free. |
+| `mancer_book_buy` | via `run_tool` | Prepare buying a Mancer Book during its raise with ETH for your wallet. Show the summary; oak_execute after the person's yes. Oak fee 0. After bonding, use swap while the Book is active. |
 
 ---
 

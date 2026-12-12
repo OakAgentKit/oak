@@ -38,4 +38,4 @@ signs locally with the [local transaction guards](security.md).
 You can set, change or clear the optional daily spending limit in chat (raising or removing it requires your confirmation)
 with `oak_spending_limit`. Skipping the first-run question leaves no limit.
 
-Auto mode in 0.5.5 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-055).
+Auto mode in 0.5.6 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-056).
