@@ -25,7 +25,7 @@ In that revised source, the owner address can arm a sweep with 90 days of notice
 
 ## Ecosystem assets and trust boundaries
 
-Oak connects to **40 ecosystem projects** on Robinhood Chain (`4663`). `earn_options` is a read-only comparison helper and is excluded from that count. The ecosystem modules other than ERC-8004 are mainnet-only.
+Oak connects to **45 ecosystem projects** on Robinhood Chain (`4663`). `earn_options` is a read-only comparison helper and is excluded from that count. The ecosystem modules other than ERC-8004 are mainnet-only.
 
 | Asset | What is at stake |
 | --- | --- |
@@ -59,12 +59,12 @@ LayerBank deposits and withdrawals call the pinned pool. Pendle trades call the 
 Read the confirmation screen's end date, early-exit line, risk line and cash-on-hand line. Choose an amount that allows for a partial withdrawal or a sale at the current market price. Expect the stock token itself when withdrawing from a stock-token vault or cashing out an ended stock-token term.
 
 
-### Threat K: Gloam notes, proofs and relay
+### Threat K: Gloam notes, proofs and relay (exit-only)
 
-Gloam is an official Oak partner. Gloam's own team runs its product and contracts; Oak didn't build them and doesn't run them.
+Gloam deposits and payments are closed in Oak. Status (`gloam_status`), claim (`gloam_claim`) and whole-note cash-out (`gloam_cash_out`) still work for existing notes.
 
-- The encrypted local note store and receive key are spend authority. Theft can expose funds; losing both the store and backups loses them. New change and sweep notes require new backups. Never paste notes, bearer packages or backups into an agent. Claim accepts sealed tickets to the receive tag and sweeps ready payments immediately; the payer can take a payment back before it is claimed.
-- Only shield deposits sign wallet transactions. Exact USDG approval and `shieldBound` target the pinned pool through Oak's preview, local guard, human confirmation in chat and sender. Pay, claim and whole-note cash-out are proof-authorized relay submissions, with human confirmation in chat bound to the payload hash. Cash-out is only to this wallet and publicly reveals its receipt amount.
+- The encrypted local note store and receive key are spend authority. Theft can expose funds; losing both the store and backups loses them. New sweep notes require new backups. Never paste notes, bearer packages or backups into an agent. Claim accepts sealed tickets to the receive tag and sweeps ready payments immediately; the payer can take a payment back before it is claimed.
+- Claim and whole-note cash-out are proof-authorized relay submissions, with human confirmation in chat bound to the payload hash. Cash-out is only to this wallet and publicly reveals its receipt amount. New shield deposits and private payments are disabled in Oak.
 - The session-free Oak forward sees the IP and public proof; a cash-out also names the wallet. Deposit attribution carries a public shield hash linkable to the wallet. Oak logs none of those fields; memory rate limits do not prevent all key-quota abuse. The unauthenticated forward can consume Oak's service-key allowance. Relay availability and future billing remain third-party/operator risks.
 - Public relay fallback occurs only on unreachable/5xx errors, reports that Gloam saw the computer's IP and loses attribution; a 4xx never falls back. A definite relay 4xx refusal fails that plan's fresh reserved notes that have no `txHash` while keeping the input note unspent, and claim summaries show the allow-listed SDK sweep reason or HTTP status. Private actions never self-broadcast. Circuit downloads expose the computer's IP to Gloam; SHA-256 pin checks refuse altered files.
 - Gloam is in Mainnet Beta. A single EOA owner can lower deposit limits or fees immediately; raising the fee (up to 1%) or limits requires a three-day public wait. USDG's issuer can freeze the vault's tokens. Contract or circuit faults can lose money; no claim extends an outside contract review to the circuits, relay or SDK.
@@ -101,7 +101,7 @@ Oak integrates with Raeto. Raeto's own team runs its product and contracts; Oak 
 
 Local signing keeps the wallet key on the computer. Other data can leave: hosted tool calls include the wallet session, partner APIs receive their documented request fields, and RPC providers see the IP, wallet queries, calldata and signed broadcasts. The default mainnet RPC is `https://rpc.mainnet.chain.robinhood.com`; approval history uses wallet-filtered logs and execution checks can use transaction traces. Hosted Meridian perps reads pass through Oak, while direct perps actions contact Meridian from the computer. The privacy page lists partner hosts and wallet-bearing calls.
 
-Hosted Agent Wormhole checks send selected token name, symbol and description text through Oak by default. Set `OAK_WORMHOLE_PAYER_MODE=off` to keep only offline checks and free snapshots. Orbio conversations go to `api.orbio.so`. Raeto sees the computer's IP and wallet-bound key usage, and can link prompts to the wallet; model prompts also reach the model lab.
+Orbio conversations go to `api.orbio.so`. Raeto sees the computer's IP and wallet-bound key usage, and can link prompts to the wallet; model prompts also reach the model lab.
 
 Receipt exports enter the chat with the full history or accounting CSV. Approval previews also reach the MCP host as redacted log notifications containing full calldata. The host and model provider may retain these. Receipt-verification success summaries can still expose provider error text, including keyed RPC URLs, and some local filesystem errors can expose OS paths; these paths require further fixes.
 

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { MULTICALL3_ADDRESS } from '@oakagentkit/core/chain';
+import { CHAINLINK_PRICE_FEEDS } from '@oakagentkit/core/chainlink';
 import { ECOSYSTEM_TOKENS } from '@oakagentkit/core/tokens';
 import { fixtureConnection } from '../shared/fixtures.mjs';
 import { portfolio } from './index.mjs';
@@ -11,12 +13,28 @@ const upUnavailable = 'UP positions could not be read; missing holdings are unkn
 const isUpWarning = text => typeof text === 'string' && text.startsWith(upUnavailable);
 // Replaces each UP warning (prefix plus any cause) with the stable prefix, so exact lists can still be compared.
 const withUpPrefix = warnings => warnings.map(text => (isUpWarning(text) ? upUnavailable : text));
-test('balances and cross-project positions use two hosted reads plus local partner balance and FOBO escrow reads', async () => {
-  const calls = [], rpcCalls = [], signingCalls = [];
-  const connection = await fixtureConnection({ calls, rpcCalls, signingCalls });
+test('balances and positions use two hosted reads plus local pricing, partner balance and FOBO escrow reads', async () => {
+  const calls = [], toolCalls = [], rpcCalls = [], signingCalls = [];
+  const connection = await fixtureConnection({ calls, toolCalls, rpcCalls, signingCalls });
   try {
     const result = await portfolio(connection.client);
-    assert.deepEqual(calls.map(call => call.name).sort(), ['balances', 'positions']);
+    assert.deepEqual(toolCalls.map(call => call.name).sort(), ['balances', 'positions']);
+    assert.deepEqual(calls.filter(call => call.name !== '').map(call => call.name).sort(), ['balances', 'positions']);
+    // The fixture records the last URL segment, which is empty for each public RPC root.
+    // It rejects the Chainlink batch, so Oak tries all three endpoints before falling back.
+    const priceReads = calls.filter(call => call.name === '');
+    assert.equal(priceReads.length, 3);
+    const usdgFeed = CHAINLINK_PRICE_FEEDS.find(pin => pin.symbol === 'USDG').feed;
+    const { data } = priceReads[0].args.params[0];
+    assert.match(data, /^0x82ad56cb/); // Multicall3.aggregate3
+    assert.ok(data.includes(usdgFeed.slice(2).toLowerCase()));
+    for (const { args } of priceReads) {
+      assert.equal(args.jsonrpc, '2.0');
+      assert.equal(args.method, 'eth_call');
+      assert.deepEqual(args.params, [{ to: MULTICALL3_ADDRESS, data }, 'latest']);
+    }
+    assert.equal(result.balances[0].usdEstimate, '25.00');
+    assert.equal(result.balances[0].estimateSource, 'USDG counted at $1.00');
     assert.equal(result.balances[0].amount, '25000000');
     assert.equal(result.balances[0].humanAmount, '25');
     assert.deepEqual(result.positions.map(item => item.module), ['steakhouse', 'morpho', 'uniswap']);

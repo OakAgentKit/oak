@@ -144,7 +144,7 @@ export async function fixtureConnection({ overrides = {}, calls = [], responses 
         save: async value => { checkpoint = structuredClone(value); },
       },
       holdingsDirectory: join(home, '.oak'),
-      now, wormhole: { payerMode: 'off' }, wormholeFetch: async () => Response.json({}),
+      now,
       // Partner balances and FOBO escrow are read locally; HOOKR deliberately fails.
       moduleClientFor: chainId => {
         if (chainId !== 4663) throw new Error('Unexpected fixture chain.');

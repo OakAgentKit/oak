@@ -26,8 +26,18 @@ for (const confirmed of [false, true, 'yes', undefined]) {
         },
       });
       assert.equal(result.status, confirmed === true ? 'not_submitted' : 'stopped');
+      assert.equal(result.quote.provider, provider);
       assert.deepEqual(calls.map(call => call.name), ['find_token', 'find_token', 'quote', 'price',
-        'uniswap_pools', 'uniswap_quote', 'price', 'price', 'price', 'swap', 'preview']);
+        'uniswap_pools', 'uniswap_pools', 'uniswap_pools', 'uniswap_pools',
+        'uniswap_quote', 'price', 'price', 'price', 'swap', 'preview']);
+      // Both versions check the direct pair concurrently. Only v4 can also route through native ETH.
+      const eth = `0x${'0'.repeat(40)}`;
+      const pools = calls.filter(call => call.name === 'uniswap_pools')
+        .map(({ args }) => [args.version, args.tokenA.toLowerCase(), args.tokenB.toLowerCase()]);
+      assert.deepEqual(new Set(pools), new Set([
+        ['v3', usdg.address, weth.address], ['v4', usdg.address, weth.address],
+        ['v4', usdg.address, eth], ['v4', eth, weth.address],
+      ]));
       assert.deepEqual(toolCalls.map(call => call.name), ['find_token', 'find_token', 'quote', 'oak_prepare', ...(confirmed === true ? ['oak_execute'] : [])]);
       assert.deepEqual(toolCalls[3].arguments, { name: 'swap', arguments: { quoteId: result.quote.quoteId } });
       assert.deepEqual(senderCalls.map(call => call.name), ['prepareAction', ...(confirmed === true ? ['executeAction'] : [])]);

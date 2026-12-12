@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
-    "@oakagentkit/addon": "0.5.5",
-    "@oakagentkit/core": "0.5.5"
+    "@oakagentkit/addon": "0.5.6",
+    "@oakagentkit/core": "0.5.6"
   }
 }
