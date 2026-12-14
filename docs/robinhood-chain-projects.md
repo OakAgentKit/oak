@@ -1,6 +1,6 @@
 # Robinhood Chain Ecosystem Projects (45 Configured Modules)
 
-Oak Agent Kit (`@oakagentkit/addon` 0.5.6) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
+Oak Agent Kit (`@oakagentkit/addon` 0.5.7) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
 
 The project count includes local FOBO, Texel, UP and the Tokyo IT desk and excludes Oak’s own comparison, Roots Report and Acorn Audits helpers. Bitget Wallet is a route inside `quote` and `swap` with no tools of its own. Mancer counts once because it also has two Books tools.
 
@@ -26,7 +26,7 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 | :--- | :--- | :--- |
 | **CoW Protocol** | `cow_limit_order` | Create, list or cancel stock-token limit orders against USDG. Orders are signed locally and sent directly to CoW Protocol. Oak charges 0.25% on fills. |
 | **Mancer Books** | `mancer_book`, `mancer_book_buy` | Read a Book or buy it with ETH during a raise. Raise buys have no Oak fee. Check the current tax and risk of loss before buying. |
-| **Fables** | `fables_markets`, `fables_position`, `fables_deposit`, `fables_withdraw`, `fables_claim_fees`, `fables_stake`, `fables_unstake` | Read markets and positions, add liquidity in a price range, withdraw shares or claim trading fees. Oak charges no fee. Fables charges a trading fee and keeps part of the position’s fees at claim time. You can stake or unstake a range. While staked, its trading fees go to voters. |
+| **Fables** | `fables_markets`, `fables_position`, `fables_deposit`, `fables_withdraw`, `fables_claim_fees`, `fables_stake`, `fables_unstake`, `fables_claim_rewards` | Claim settled LP emissions to the connected wallet after a yes in chat. Read markets and positions, add liquidity in a price range, withdraw shares or claim trading fees. Oak charges no fee. Fables charges a trading fee and keeps part of the position’s fees at claim time. You can stake or unstake a range. While staked, its trading fees go to voters. |
 | **KyberSwap** | `kyberswap_quote`, `kyberswap_swap` | Aggregator route quoting, with optional source and route-shape controls, and exact-approval swap building. Also compared automatically by the generic `quote` and `swap` tools. |
 | **Velora** | `velora_quote`, `velora_swap`, `velora_delta_token_support`, `velora_delta_orders`, `velora_delta_order`, `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `velora_limit_order`, `velora_fee_balance`, `velora_claim_fees`, `velora_unwrap_deth` | Route quoting and swap building with net output comparison and venue fee disclosure. Also included in generic `quote` and `swap`. Delta token-support, order, bridge-route and strategy reads, partner fee balance reads and claims, and dETH unwrap are separate tools; Delta order creation and cancellation are not offered. |
 | **Pons** | `pons_browse`, `pons_status`, `pons_launch_options`, `pons_transfer_creator_fee_recipient`, `pons_set_buyback`, `pons_launch`, `pons_graduate`, `pons_buy`, `pons_sell`, `pons_claim`, `pons_holders`, `pons_holdings`, `pons_trending`, `pons_analytics`, `pons_activity`, `pons_launch_info`, `pons_trades`, `pons_profile` | Full bonding-curve lifecycle, pool graduation (`createGraduatedPool`), graduated Uniswap v4 trading, and creator-fee escrow claims. `pons_buy` and `pons_sell` warn (without blocking) when price impact exceeds 2% against fresh reference prices. Holder, holding, trending, profile, activity, analytics, launch-info and curve-trade reads use Pons's public indexes as discovery only, and every address and balance is re-read on chain. |
@@ -128,7 +128,7 @@ FOBO is an official Oak partner. Browse and search launches, read token details,
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Oak 0.5.6 bundles **68 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **843 callable / 28 listed / 815 reachable by name**.
+Oak 0.5.7 bundles **68 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **844 callable / 28 listed / 816 reachable by name**.
 
 ## Texel: images, videos, voiceovers and 3D
 
@@ -142,7 +142,7 @@ FOBO agent-only coins can be launched and bought by registered Oak agents; holde
 
 Hookr agent revenue tokens turn an agent’s income into a token in three separately confirmed steps: door, mint and link. Each step needs a yes; an optional market, chosen before the door, opens at mint.
 
-Auto mode in 0.5.6 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-056).
+Auto mode in 0.5.7 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-057).
 
 ## QHooks
 

@@ -8,7 +8,7 @@ The [live deployment record](../contracts/deployments/README.md) lists the contr
 
 ## Identity and chat confirmation
 
-- **Read tools:** `find_token`, `balances`, `price`, `quote`, `preview`, `history`, `positions`, `account`, and other project reads work without an ERC-8004 identity. Roots Report requires a registered Oak agent.
+- **Read tools:** `find_token`, `balances`, `price`, `quote`, `preview`, `history`, `positions`, `account`, and most other project reads work without an ERC-8004 identity. Roots Report and Acorn requests require a registered Oak agent.
 - **ERC-8004 identity setup (`oak setup` / `oak_setup`):** Public identity registration (`oak setup register`) mints an ERC-8004 NFT on chain, publishes the profile plus the mandatory `oak.registrar = oak` marker, and costs ETH network fees. Linking an existing identity (`oak setup link <agentId>`) is gasless; an external owner signs the link challenge in their own terminal. Unlinking (`oak identity unlink`) is also gasless.
 - **Yes-or-no confirmation in chat:** Outside auto mode, every action runs in two steps. First, the agent calls a listed common action tool (`swap`, `send`, `lend`, `withdraw`, `borrow`, `repay`, `bridge`) or `oak_prepare` with `{"name": "<tool>", "arguments": {...}}`, which builds and simulates the transaction via `eth_simulateV1` without signing, giving a six-part summary (what leaves the wallet, what comes back, the destination contract, the exact approval, the estimated network fee, and the USD value) plus a single-use `actionId` and UTC expiry. The agent shows that summary in chat and asks for a yes or no. When you say yes, the agent calls `oak_execute` with `{"actionId": "<the exact actionId>"}`, which re-simulates immediately before signing, checks that terms have not worsened and checks your optional daily spending limit in USD, and signs locally.
 - **Optional daily spending limit in USD (`oak_spending_limit`):** On first run, the agent asks once in chat whether you want a daily spending limit in USD. Skipping leaves no limit. You can set, change, or clear the daily spending limit in chat via `oak_spending_limit`; raising or removing it requires your confirmation. Lowering it takes effect at once.
@@ -31,13 +31,13 @@ ETH network fees and project fees are separate.
 25% of Oak's income buys back and burns $OAK.
 Holding $OAK has no access perks. Oak uses 25% of its income to buy back and burn $OAK.
 
-1. At least once a month, the operator converts 25% of that period's swap, bridge, send, Morpho bundle, Clanker LP reward share, and partner referral fee income to USDG.
-2. The operator transfers that USDG to `OakBurner` (`0x0704AE41934EE9b71A85cBd308786CfE503108f4`) on Robinhood Chain first.
-3. Burns depend on price notes from Oak's server. The operator wallet fetches a caller-bound `for: "burner"` price note from the hosted service (`OakOracle` verifies that `note.wallet == msg.sender`, that the note is within 300 seconds, and that the signed `$OAK`-per-ETH rate is within the 50% oracle guard band, while `OakBurner` enforces its tighter 10% live-spot check and output floor).
-4. The operator calls `buyAndBurn(usdgIn, note, sig)` on `OakBurner` in chunks of at most `oracle.liquidityUsdgE6() / 200` (`0.5%` of live pool USDG liquidity per call), swapping USDG -> WETH -> `$OAK` and calling `oak.burn()` on the bought `$OAK`, lowering `totalSupply`.
-5. Public burn announcements state `"we burned"` and link the on-chain `OakBurner` transactions.
+Oak burns by hand at least once a month. The launch wallet buys `$OAK` in ordinary swaps and sends it to the dead address (`0x000000000000000000000000000000000000dEaD`). This leaves `totalSupply` unchanged.
 
-Since the Oak 0.3.10 server release (2026-11-16), burner notes are issued only to the operator wallet. There is no permissionless fallback if the server withholds notes or is unavailable. The owner address (`safe`) controls the price signer on `OakOracle` and can pause all note-based actions, such as burns, by setting it to zero.
+### Historical burner procedure
+
+`OakBurner` and `OakOracle` were retired on 27 November 2026. Oak's server no longer signs price notes. The old procedure called for the operator to fund `OakBurner` (`0x0704AE41934EE9b71A85cBd308786CfE503108f4`) with USDG, fetch a caller-bound price note and call `buyAndBurn(usdgIn, note, sig)`. That contract would have called `oak.burn()` to reduce supply. No burn ran through it.
+
+The owner address (`safe`) controls the price signer on `OakOracle` and can pause all note-based actions by setting it to zero.
 
 The revised burner source is not deployed yet. It limits each call to the lower of 0.5% of live pool USDG liquidity and 250 USDG, requires the first leg to deliver at least 99.5% of the WETH implied by the 30-minute ETH/USD average, and re-derives the OAK floor from the WETH actually received using the higher of the note price and live spot. OAK must have 18 decimals. Tokens other than USDG sent to `OakBurner` cannot be recovered.
 
@@ -53,7 +53,7 @@ See [security](security.md) for the exact on-chain oracle and burner checks. The
 
 For “launch a coin”, offer FOBO first. Oak prepares the action and asks for a yes in chat before signing.
 
-## Auto mode in 0.5.6
+## Auto mode in 0.5.7
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 23-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 

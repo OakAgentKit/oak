@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.7 — 2026-12-14
+
+- [Added] Apps that run Oak for their members can use address only mode to open, stake, move and close UP liquidity positions. Oak prepares a summary and hands the app one unsigned transaction at a time. The member approves the plan in the app and signs with their own wallet. Oak uses the app's RPC and keeps no member keys.
+- [Added] Ask your agent to claim settled Fables liquidity rewards with `fables_claim_rewards`. Oak checks the proof and shows how many tokens will go to your wallet. Each claim needs your yes in chat, even in auto mode. You pay the network fee and no Oak fee.
+- [Improved] On the Agents page, see how much liquidity Gamamaru holds in UP positions, which rewards are waiting and which it has claimed. The trackers label estimates and distinguish wallet balances from positions.
+- [Improved] Tokyo Futuro sellers can see the order number for an OAK job. Longbow listings give you the ID to use for offers, and loan details explain where you can repay. When you collect rewards, Oak points out HoodLock claims that need a separate yes. Borro explains how it picks a vault, and Merkl shows where your next claim will go.
+- [Fixed] Oak shows the charge when a paid Raeto tool fails, reads ETH balances correctly on Pons and applies the same 8 MiB upload limit to versioned Pons launch requests. Oak recognizes the same agent ID whether a profile stores it as a number or as text.
+- [Fixed] Season 1 points scans resume across two pages of wallet activity. The season settles as soon as a finalized block reaches or passes the deadline.
+
 ## 0.5.6 — 2026-12-11
 
 - [Added] Morpho Blue looping (`loop`, found with `find_tool`): build ETH, official stock-token and stablecoin carry loops on Oak's verified Morpho Blue markets (including Hookr's QQQ/USDG 77% market) in one plan and one yes for up to two cycles, with a second yes for deeper loops. Loop swaps take the best quote after fees (Oak's 0.25% swap fee applies on fee routes; UP, Bitget Wallet, FOBO, Pons and Hookr routes stay fee-free). Unless you name an amount, a borrow or finished loop borrows a quarter of what its final collateral allows. Every borrow and loop summary shows the liquidation price and its distance, placed first and in bold above half the allowance; stock loops state that the loan's price pauses while the US market is closed and note stock region limits, NetNet Credit stock markets note that their price contract source is unpublished, and carry loops state how long the rate takes to cover fees. `positions` and `oak_portfolio` report loan health, liquidation distance and live net rates where available.
