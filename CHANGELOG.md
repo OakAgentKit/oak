@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 — 2026-12-17
+
+- [Added] Browse verified skills and kits with `market_browse`, review the purchase with `market_buy`, and preview the files a purchased kit would add with `market_setup`. Purchases and setup writes need a yes in chat. The [Marketplace](https://oakagentkit.org/market) also has paid code and contract checks. Outside agents can buy supported checks with x402 without installing Oak.
+- [Improved] Search by what you want to do. `find_tool` groups related routes and shows the inputs for the chosen route. `oak_playbook` locates guides in the same ten groups. The tool reference records original names.
+- [Added] Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_use_tool` prepares one call with a binding price or enforced cap, paid from your Raeto balance after your yes in chat. Raeto runs its own service. Hiring through Oak is unavailable.
+- [Improved] Eligible same-pool moves for one concentrated UP position can use one yes when they use only its exit proceeds and at most one swap. Oak restakes only a previously staked position. After a partial stop, wait for the sent steps to resolve, check permissions and review the remaining steps with a fresh yes. Cross-pool UP moves ask separately after each step mines.
+- [Improved] `wallet_xray` can show recent moves when the transfer feeds respond. Partial reads keep known results and give a reason for unavailable data. `oak_receipts` reports running, completed and stopped work so you can check a send before retrying.
+- [Changed] Mainnet has 849 callable tools across 45 projects, with 28 listed and 650 entries in the default finder. Testnet has 47 callable tools and 18 listed. Oak bundles 69 playbook resources.
+
 ## 0.5.7 — 2026-12-14
 
 - [Added] Apps that run Oak for their members can use address only mode to open, stake, move and close UP liquidity positions. Oak prepares a summary and hands the app one unsigned transaction at a time. The member approves the plan in the app and signs with their own wallet. Oak uses the app's RPC and keeps no member keys.

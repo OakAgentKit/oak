@@ -1,4 +1,4 @@
-![Oak Agent Kit: an oak tree with glowing roots and a figure carrying a lantern](assets/oak-cover.webp)
+![The Oak Agent Kit emblem beside an oak tree and a lantern bearer overlooking a village at night](assets/oak-cover.webp)
 
 # Oak Agent Kit
 
@@ -15,14 +15,18 @@ Oak is independent and is not affiliated with Robinhood Chain or its operator.
 [![npm](https://img.shields.io/npm/v/@oakagentkit/addon?label=%40oakagentkit%2Faddon&color=062F27)](https://www.npmjs.com/package/@oakagentkit/addon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-062F27)](LICENSE)
 
-**Version 0.5.7 is published on npm** for `@oakagentkit/core` and
-`@oakagentkit/addon`, plus the optional `@oakagentkit/gloam` engine. See the [changelog](CHANGELOG.md) for the fixes in this release.
-Carried forward from 0.4.8: Pons v3 launches, creator-fee claims and trades, expanded Season 1 counting, and improved balance notices and KyberSwap trade summaries. It also includes all 0.4.7 improvements described below and in the changelog.
+**Version 0.6.0 is published on npm** for `@oakagentkit/core` and
+`@oakagentkit/addon`, plus the optional `@oakagentkit/gloam` engine. See the [changelog](CHANGELOG.md) for release details.
+Browse skills, kits and paid checks in the [Marketplace](https://oakagentkit.org/market), and use the tool finder to see related routes together.
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Mainnet uses the [deployed contracts](contracts/deployments/README.md).
 
 [Website](https://oakagentkit.org) · [Setup guides](docs/client-setup/README.md) ·
 [Tool reference](docs/mcp-tools-reference.md) · [Security](docs/security.md) ·
 [Access and fees](docs/access-and-pricing.md)
+
+## Oak 0.6.0
+
+See the [0.6.0 changelog](CHANGELOG.md#060--2026-12-17).
 
 ## Oak 0.5.7
 
@@ -62,13 +66,13 @@ Staking a concentrated UP LP that holds a stock token, such as ANT, now works wh
 
 With auto mode on, a plain buy or sell runs automatically inside your daily spending limit. Oak explains when the confirmation box closes without an answer and auto mode stays unchanged, and when an automatic trade expires before it is sent with nothing signed. Existing eligibility and sale checks still apply. Keep your agent's session open until the receipt is final.
 
-QHooks adds six read tools and swaps through Oak's own checks, with exact approvals and your yes in chat. QHooks charges a 1 percent trading fee; Oak adds no fee and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them.
+QHooks adds six read tools and swaps through Oak's own checks, with exact approvals and your yes in chat. QHooks charges a 1 percent trading fee; Oak's fee is 0% (0 bps) and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them.
 
 Prices stamped up to 15 seconds ahead of your computer's clock are accepted. Season holding points include NVDA, TSLA, GOOGL and SNDK bought through Oak, from the first holding round after the 0.5.1 server update, capped at the net amount bought through Oak. Pons coins do not count yet. Points do not promise rewards or money.
 
-The catalog has 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks. Testnet has 47 callable tools, with 18 listed.
+Oak 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks. Testnet had 47 callable tools, with 18 listed.
 
-## Oak 0.5.0 — available now
+## Oak 0.5.0
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 22-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 
@@ -76,7 +80,7 @@ Plain ETH sends now also reach smart-account wallets whose program hands over to
 
 Season 1 holding points include eligible `CHOP` positions and Pendle `PT` positions held before their term ends, refreshed hourly with the public top 10.
 
-Send ETH and verified integration or stock tokens by symbol or address, or another mainnet ERC-20 by its exact checksummed contract address. Other tokens show their address first, label names and symbols as untrusted, and carry no Oak fee. Every send needs tracing and your yes; token behavior that changes the exact amount delivered is refused. Testnet keeps its existing token set.
+Send ETH and verified integration or stock tokens by symbol or address, or another mainnet ERC-20 by its exact checksummed contract address. Other tokens show their address first, label names and symbols as untrusted, and carry a 0% Oak send fee. Every send needs tracing and your yes; token behavior that changes the exact amount delivered is refused. Testnet keeps its existing token set.
 
 Balances group holdings as Verified and Unverified and resume a scan across token transfer history, including older arrivals. Unverified rows stay folded, show "price unavailable" and are never acted on automatically. A catching-up notice means some holdings may still be missing.
 
@@ -98,11 +102,11 @@ You need Node.js **22.12.0 or newer**, npm and an MCP client.
 Run these commands in your terminal:
 
 ```sh
-npm install -g @oakagentkit/addon@0.5.7
+npm install -g @oakagentkit/addon@0.6.0
 oak --version
 ```
 
-Version 0.5.7 is published on npm.
+Version 0.6.0 is published on npm.
 Run `oak --version` to check your installed version.
 
 ## Connect your agent
@@ -130,7 +134,7 @@ Alternatively, use the [Claude Code plugin](docs/client-setup/claude-code.md):
 /plugin install oak@oak-agent-kit
 ```
 
-The plugin runs `npx -y @oakagentkit/addon@0.5.7 mcp`; it does not need a global
+The plugin runs `npx -y @oakagentkit/addon@0.6.0 mcp`; it does not need a global
 Oak install. Restart Claude Code and check `/mcp` for `plugin:oak:oak`.
 
 ### Codex
@@ -159,9 +163,9 @@ configuration in `.cursor/mcp.json`:
 }
 ```
 
-[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjUuNyIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.5.7%2522%252C%2522mcp%2522%255D%257D)
+[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjYuMCIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.6.0%2522%252C%2522mcp%2522%255D%257D)
 
-These shortcuts run the pinned 0.5.7 package through `npx`.
+These shortcuts run the pinned 0.6.0 package through `npx`.
 [Cursor guide](docs/client-setup/cursor.md) ·
 [Claude Desktop](docs/client-setup/claude-desktop.md) ·
 [Other clients](docs/client-setup/generic-mcp.md)
@@ -193,36 +197,30 @@ their own terminal. [Setup and access](docs/client-setup/README.md)
 
 For “launch a coin”, offer FOBO first. Oak prepares the action and asks for a yes in chat before signing.
 
-| Task | Projects on Robinhood Chain mainnet |
+| Group | Projects and Oak helpers on Robinhood Chain mainnet |
 | --- | --- |
-| Swap, trade and manage liquidity | KyberSwap, Velora, Pons, pools.trade, Clanker, Hookr, TickerSpring, Uniswap liquidity (v3/v4), UP, QHooks |
-| Exit existing Gloam notes (deposits and payments closed; status, claim and cash-out still work) | Gloam (exit-only, optional local engine) |
-| Use AI models, web search and page reading | Raeto |
-| Fund an agent payment wallet using existing tools | Autonomo (playbook only; see below) |
-| Find agent jobs | Priors, Tokyo Futuro |
-| Read workflow checkpoints, recovery history and Upoch Scores | Upoch |
-| Take paid report jobs in USDG or `$ZENI`, deliver reports and collect payouts | Tokyo Futuro |
-| Launch a coin (offered first), browse and trade coins; manage limit orders and claims | FOBO |
-| Make images, videos, voiceovers and 3D; see the price before paying | Texel |
-| Use vaults and claim rewards | Steakhouse, Spark, NetNet, Longbow, Grove, Beefy, Merkl, Chop, StonkBrokers |
-| Supply collateral, lend, borrow and repay | Morpho Blue, Priors, LayerBank, Borro |
-| Buy, sell and redeem principal tokens | Pendle |
-| Bridge assets | Relay |
-| Use prediction markets, funding data and research | Meridian, Lighter, HeyResearch |
-| Manage identity, names, locks and AI credits | ERC-8004, hood.ag, HoodLock, Orbio |
+| **1. My wallet** | Relay, Gloam (exit-only; deposits and new payments are closed) |
+| **2. Buy and sell** | KyberSwap, Velora, CoW Protocol, TickerSpring, Mancer Books, Meridian |
+| **3. Save and lend** | Steakhouse, Grove, Spark, LayerBank, Borro, Pendle, NetNet, Longbow, Beefy, Merkl *(Oak helper: Earn options)* |
+| **4. Borrow** | Morpho Blue, Priors |
+| **5. Pools** | Uniswap, UP, Fables, StonkBrokers, Chop |
+| **6. Launch a coin** | FOBO (offered first when no launchpad is named), Pons, Clanker, pools.trade, Hookr, QHooks, HoodLock |
+| **7. Check first** | HEY Research Lab, Token market, Lighter, Zolva *(Oak helpers: Roots Report, Oak checks, Acorn Audits)* |
+| **8. AI and jobs** | Texel, OffRouter, Raeto, Orbio, Tokyo Futuro, Tokyo IT Desk *(playbook: Autonomo)* |
+| **9. Names and ID** | ERC-8004, hood.ag, Upoch |
+| **10. Marketplace** | *(Oak helper: Oak Marketplace — `market_browse`, `market_buy`, `market_setup`)* |
 
-UNISWAP is a trademark of Uniswap Labs. Oak Agent Kit is not affiliated with or endorsed by Uniswap Labs.
+UNISWAP is a trademark of Uniswap Labs. Oak Agent Kit is independent and is not affiliated with or endorsed by Robinhood, Anthropic, OpenAI, Google, xAI, Uniswap Labs, Circle, or any third-party project, app, or model provider named. Oak uses no vendor logos on marketplace listings.
 
-`earn_options` compares LayerBank and Pendle through a read-only helper.
-It is excluded from the project count.
+Oak Marketplace (`https://oakagentkit.org/market`) offers downloadable skills, workflows, and setups (paid on Robinhood Chain in USDG, ETH, or `$OAK` at 10% off burned to `0x0000…dEaD`; never USDC) and five automated paid checks (`POST https://api.oakagentkit.org/v1/market/checks`: Repo Check $1, Mini Audit $15, Skill Safety Scan $0.05, Post Quantum Check $0.05, Prompt Injection Test $1; USDG in Oak chat, or available USDG on Robinhood Chain and native USDC on Arc or Base on web pages and outside agents over x402). Code checks accept public GitHub links and public Robinhood Chain addresses only (no uploads), use open-source scanners **Semgrep (LGPL-2.1)**, **Slither (AGPL-3.0)**, **solc (GPL-3.0)**, and **gitleaks (MIT)** plus Claude models where disclosed, and are automated first looks that do not replace a human audit. Third-party repositories and contracts remain owned by their respective authors and license holders.
 
-The mainnet add-on manifest has 813 tools (739 also registered on the server, 17 local FOBO tools, 3 local Texel tools, 12 local UP tools, 8 local Tokyo IT Desk tools, 7 local QHooks tools, 11 local OffRouter tools, 8 local Fables tools, 4 local Zolva tools, 1 local CoW Protocol tool, 1 local token market tool and 2 local Mancer Books tools). The server registers 740 tools including the server-only `oak_keyed_read` transport. The add-on has 48 module factories and the server has 37. The add-on factories cover 45 projects and three Oak helpers (`earn_options`, Roots Report and Acorn Audits). Bitget Wallet is a route inside `quote` and `swap` with no tools of its own. Mancer counts once because it also has two Books tools.
+Oak's catalog covers 45 projects and Oak's helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Bitget Wallet is a route inside `quote` and `swap` with no tools of its own and is available only when enabled on Oak's server (switched off by default since 0.4.7). Mancer counts once because it also has two Books tools.
 
-The catalog has **844 mainnet tools** and **47 testnet tools**. On mainnet, 28 tools are listed and **816 more are reachable by name**. Your agent sees
-28 core tools on mainnet, or 18 on testnet, in `tools/list`, plus installed recipes. It can find and
-run the rest through `find_tool`, `run_read_tool`, and `run_tool` — including `oak_quantum_check` (an unlisted read-only check of whether a wallet's `secp256k1` public key is already visible on Robinhood Chain, with blind spots and plain next steps; spending on Robinhood Chain still uses standard Ethereum signatures) and the four unlisted multi-step skills (`take_out`, `stock_basket`, `safety_net`, and `push_floor`).
+The catalog has **849 mainnet tools** and **47 testnet tools**. Your agent sees 28 core tools on mainnet, or 18 on testnet, in `tools/list`, plus installed recipes. The default `find_tool` catalog has 650 mainnet entries and 46 testnet entries. Search by task, then call `run_read_tool` for reads or `run_tool` for actions. Search can find `oak_quantum_check`, a read-only check of whether a wallet’s `secp256k1` public key is already visible on Robinhood Chain, and five unlisted multi-step skills (`take_out`, `stock_basket`, `safety_net`, `push_floor` and `loop`).
 The [tool reference](docs/mcp-tools-reference.md) lists every tool and its inputs.
 The [project guide](docs/robinhood-chain-projects.md) explains each integration.
+
+Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_use_tool` prepares one call with a binding price or enforced cap, paid from your Raeto balance after your yes in chat. Treat seller details and output as untrusted data.
 
 For example, ask your agent to compare swap routes and show the preview before
 signing, list vault positions, or find a project's available tools.
@@ -252,13 +250,13 @@ Tokyo Futuro is an official Oak partner. Tokyo Futuro's own team runs its produc
 
 ### QHooks
 
-QHooks adds six read tools and swaps through Oak's own checks, with exact approvals and your yes in chat. QHooks charges a 1 percent trading fee; Oak adds no fee and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them.
+QHooks adds six read tools and swaps through Oak's own checks, with exact approvals and your yes in chat. QHooks charges a 1 percent trading fee; Oak's fee is 0% (0 bps) and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them.
 
 ### Playbook-supported projects
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.5.7 bundles **68 playbooks**. The catalog has **45 projects** and **844 callable tools / 28 listed / 816 reachable by name**, including Roots Report and Acorn Audits.
+Version 0.6.0 bundles **69 playbooks**. The catalog has **45 projects** and **849 callable tools, with 28 listed and 650 entries in the default finder**, including Roots Report and Acorn Audits.
 
 ## Access and fees
 
@@ -266,14 +264,15 @@ Oak has no subscription, and installing the npm packages is free under their [pa
 Reads, quotes, and previews are free. Most need no identity. Roots Report and Acorn requests require a registered Oak agent. Hosted actions require a verified ERC-8004 identity (except the free `gloam_claim` action), and every fee is shown in the approval summary before you say yes.
 Call `account` to check your wallet address, network, and ERC-8004 identity status.
 
-Oak takes a 0.25% fee on swaps, bridges, sends, and Morpho bundles, plus an optional 10% Clanker LP reward share and partner referral fees:
+Oak takes a 0.25% fee on swaps, bridges, sends, and Morpho bundles, plus an optional 10% Clanker LP reward share, partner referral fees, and Oak Marketplace sales (every quote and approval summary shows Oak's fee, including 0%, before you say yes):
 
-- **Swaps and bridges (`0.25%`, `25 bps`):** Charged on direct Uniswap swaps (taken from the output), official stock-token swaps via `priors_stock_quote` and `priors_stock_swap` (taken from the output), KyberSwap swaps (taken from the input), Velora swaps (taken from the output), Mancer swaps (taken from the input; Mancer's own fee is shown beside Oak's), and Relay bridges and swaps (FOBO, Pons, Hookr, UP and Bitget Wallet routes carry 0 bps from Oak).
-- **Plain sends (`send`):** Verified tokens carry a 0.25% Oak fee added on top, so the recipient gets the full amount. Dust below 400 base units and sends to or from the Oak treasury carry none. Other mainnet ERC-20s sent by exact contract address carry no Oak fee; their metadata stays untrusted.
-- **Morpho bundles (`morpho_bundle`, `0.25%`, `25 bps`):** Charged on the loan amount across `supply`, `withdraw`, `supplyCollateralAndBorrow`, `repayAndWithdrawCollateral`, and `migrateBorrowPosition` to `0x856bb126188bDB5e425D3ac9D59E9ffBD12e6ECf` (deducted on supply, withdraw, and borrow; added on top on repay and migrate). Collateral-only steps and ordinary `morpho_supply`, `morpho_withdraw`, `morpho_borrow`, `morpho_repay`, `morpho_supply_collateral`, and `morpho_withdraw_collateral` carry none.
+- **Swaps and bridges (`0.25%`, `25 bps`):** Charged on direct Uniswap swaps (taken from the output), official stock-token swaps via `priors_stock_quote` and `priors_stock_swap` (taken from the output), KyberSwap swaps (taken from the input), Velora swaps (taken from the output), Mancer swaps (taken from the input; Mancer's own fee is shown beside Oak's), CoW Protocol stock limit-order fills, and Relay bridges and swaps (FOBO, Pons, Hookr, UP, and Bitget Wallet when enabled on Oak's server carry 0 bps from Oak; Bitget Wallet routes have been switched off by default since 0.4.7).
+- **Plain sends (`send`):** Verified tokens carry a 0.25% Oak fee added on top, so the recipient gets the full amount. Dust below 400 base units, marketplace download payments, and sends to or from the Oak treasury carry a 0% Oak send fee. Other mainnet ERC-20s sent by exact contract address carry a 0% Oak send fee; their metadata stays untrusted.
+- **Morpho bundles (`morpho_bundle`, `0.25%`, `25 bps`):** Charged on the loan amount across `supply`, `withdraw`, `supplyCollateralAndBorrow`, `repayAndWithdrawCollateral`, and `migrateBorrowPosition` to `0x856bb126188bDB5e425D3ac9D59E9ffBD12e6ECf` (deducted on supply, withdraw, and borrow; added on top on repay and migrate). Collateral-only steps and ordinary `morpho_supply`, `morpho_withdraw`, `morpho_borrow`, `morpho_repay`, `morpho_supply_collateral`, and `morpho_withdraw_collateral` carry a 0% Oak fee.
 - **Clanker launches (`clanker_launch`):** An opt-in choice (`oakRewardShare: true`) to share 10% (`1000 bps`) of future distributable LP creator rewards with Oak; off unless the person chooses it.
 - **hood.ag:** 5% referral fee on `.hood` registrations and 4% on marketplace resales, with matching buyer discounts (zero on treasury self-referral).
 - **Borro:** Bookrunners referral partner (`10%` of the Borro vault interest fee on tagged deposits — `100%` of that share to Oak for the first 12 months, then `50%`, paid monthly in USDG, routed via `BorroBuilders` `0x082Ae609bdC7ccEec0C58B2361a21c49dc2aE291` with code `oak` and on-chain `minShares` or direct vault fallback).
+- **Oak Marketplace:** Downloads paid on Robinhood Chain in USDG, ETH, or `$OAK` (10% off burned to `0x0000…dEaD`; never USDC); paid checks ($0.05–$15) paid to treasury only when a report is ready (failed checks cost nothing).
 
 ETH gas and project fees are separate.
 
@@ -334,7 +333,7 @@ The [offline examples](examples/README.md) run with fixture data.
 Gloam deposits and payments are closed in Oak. If you hold existing Gloam notes, install the optional engine beside the add-on to check status, claim or cash out:
 
 ```sh
-npx -y -p @oakagentkit/addon@0.5.7 -p @oakagentkit/gloam@0.5.7 oak mcp
+npx -y -p @oakagentkit/addon@0.6.0 -p @oakagentkit/gloam@0.6.0 oak mcp
 ```
 
 The default MCP command keeps the add-on alone. Status (`gloam_status`), claim (`gloam_claim`) and cash-out (`gloam_cash_out`) still work for existing notes; new deposits and payments are closed. Claim and cash-out make proofs locally for Gloam's relay; every action requires human confirmation, including free claims. Never paste a note or key into an agent. Back up Gloam notes with `oak export` in your own terminal; backups cover only the notes present when made.

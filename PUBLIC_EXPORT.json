@@ -6,7 +6,7 @@
     },
     {
       "path": ".github/CI-NOTES.md",
-      "sha256": "6425733007ef60a8289ff7a60d1264a29eabece8fd92ff7dcde61b37f4d0989a"
+      "sha256": "cce3b5a0ae520afe3cb8bc8e54cfc2f6eeeaf7ea86883426214f6cf808467655"
     },
     {
       "path": ".github/ISSUE_TEMPLATE/bug_report.md",
@@ -74,15 +74,15 @@
     },
     {
       "path": ".mcp.json",
-      "sha256": "613a770568964e48fe4610ab8b9f6b13554323b7d0745b3df6f0f866d2b12bf3"
+      "sha256": "1411a2d3b9fa198da24777f0027e70a8ffff54caa62d45d4a93b4bd5504eb166"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "3ba2a56da4b0bc903c67a99c16b9b009ef370240149c556671bd1d124e7b5eb7"
+      "sha256": "258c11e09ae18c998c14f5bb643eb2d852ec83b19ee35461d7840283284c13dd"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "68235cf227cdb21db73c1a10ae64743352f2b96f5c7c13e77ceca6f2484d1c01"
+      "sha256": "19eb983223bce60adbe8c848c0b377d64064a23fef804b2ed5f18d7bb922a3b6"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -98,15 +98,15 @@
     },
     {
       "path": "LICENSE-PACKAGES.md",
-      "sha256": "66d4822399c677e74bdcb1f47c3ac49c0f3a820b5c37c6324b7e6edb0d7c4806"
+      "sha256": "74f79ab0dc0173168b7dc6517734c1978d52865d4e6327bfb64bc9dc71ce67cc"
     },
     {
       "path": "README.md",
-      "sha256": "8a70d48af06c5673bc5db054f49ad134565152c6250e9f7c34fb6a8bb707a734"
+      "sha256": "a99280ef228c40f177d73e8c7ff2f0c910f8871bbfa0aaaed74aaf2cb3126d20"
     },
     {
       "path": "SECURITY.md",
-      "sha256": "3dcbd870c5116767d9be261e89339f267d218c5a64b361d6de792a6f5ff4c609"
+      "sha256": "cace3796c354bb69af98fd9acbf9596e40ff3dbee3883445bbec8cbbdda47f0b"
     },
     {
       "path": "THREAT_MODEL.md",
@@ -130,11 +130,11 @@
     },
     {
       "path": "assets/oak-cover.webp",
-      "sha256": "8ad5d9eb6f2d69a2653e954b934b41e4e2cbde448e0548438a9ab79dc9d7cc65"
+      "sha256": "dedc8a45cc295e98c60284f069aab620558e87a55fac672ae37d0c3bf0d7357f"
     },
     {
       "path": "assets/oak-world.webp",
-      "sha256": "782f6e197b2da6493288b0e38398d40145d8f2b0bec7da89a2d1e79320c31030"
+      "sha256": "4bee7a36615b09179e00f6e31f24ee14d835455674a1f4b27e0f271734b2fc69"
     },
     {
       "path": "contracts/.gitignore",
@@ -178,7 +178,7 @@
     },
     {
       "path": "contracts/deployments/README.md",
-      "sha256": "87401b48dcd5cd675084526b4dfc37f09bea3963f684e5c2dd272c9f8873dc3a"
+      "sha256": "4e354b37cdd1f76b897f18db3f6e42af86180150715037fecca39998c61f23fb"
     },
     {
       "path": "contracts/foundry.toml",
@@ -334,39 +334,39 @@
     },
     {
       "path": "docs/README.md",
-      "sha256": "a5cc8664a31b2c10b619b465862e3db8b3a6fba42d2fa9a5f89d0b0ff3bda341"
+      "sha256": "d3e204eda24e50d06f60214dacf63ec2d22ec4a5036d7c70a8e6134e6a38b333"
     },
     {
       "path": "docs/access-and-pricing.md",
-      "sha256": "e674676bce4179d046e70b9be422c1ad6db768e0e5e2806d887f8fd35897e882"
+      "sha256": "a43faf490d10a16dbb377a2938d8af49ef9444421f443f87c01854ec0886735e"
     },
     {
       "path": "docs/client-setup/README.md",
-      "sha256": "380e30c8e2f417909933b0a59468efb0bbac9723295f72187837291c35737bf6"
+      "sha256": "352fd1872331d745e485069152049a4806b2363855d881386a16e615a6f4f02c"
     },
     {
       "path": "docs/client-setup/claude-code.md",
-      "sha256": "2095cdf0913e113b7ed0a3b9caade6999ee7e302174ede8a46c972f888ef7701"
+      "sha256": "0dc7fbb3f0063213431ba75d8adaa2df393421e18d7f4929f53025d4f202db0f"
     },
     {
       "path": "docs/client-setup/claude-desktop.md",
-      "sha256": "3aba7d0a3cd1720e477f26c71eabfbfb7474d43bbc65d061bb199582d504d9d7"
+      "sha256": "f59bfe05110056b162319e7532e7b9ba347c71ce5e25d95bbbfa27e30fbd2463"
     },
     {
       "path": "docs/client-setup/codex.md",
-      "sha256": "7c52bfe1fe787edd52b5465a315f15c54dc589101fc705fd5ce01e60b4081fd8"
+      "sha256": "52705aacdda9a4d2f1a873f8dc2660b156680e9f2886b43ae15bed905b9302ef"
     },
     {
       "path": "docs/client-setup/cursor.md",
-      "sha256": "02d4c383d6be383284886b64936eebb9a4e646b2cefd3509961c8ef64ea54228"
+      "sha256": "af3c9e6433bca6742fb91036f24481c573b18f9514710be4a0853d25f49ec040"
     },
     {
       "path": "docs/client-setup/gemini.md",
-      "sha256": "185172c3480619fb628ece64b8e55a807fec4766c8d5ad832d5ac7568f8f5a12"
+      "sha256": "3e1b1cd0b90330ec846d0e9fd8f202bf362767065872981ba11c48a8814dc287"
     },
     {
       "path": "docs/client-setup/generic-mcp.md",
-      "sha256": "66fc6b62fc9885826eb4d69073482e6562cc5f7f7a8163c675eafbdd2f94f7df"
+      "sha256": "f1f237f4058cd0ed537cc8eadc11c4e90cac18106e47f85668e1de23187e1c94"
     },
     {
       "path": "docs/contract-development.md",
@@ -374,11 +374,11 @@
     },
     {
       "path": "docs/headless-wallet.md",
-      "sha256": "ddde3d2d8779a4b049329706c6345203b652f00ca683ee09780ebc57d248fd76"
+      "sha256": "0fa3894a4259549c52fcad852048e9e31d01aa7fa60133afa8d296833acfb7ce"
     },
     {
       "path": "docs/mcp-tools-reference.md",
-      "sha256": "39623f89b1727e0793ff5c3dad04ff2fe4c124aa9a45c548aaa63ba6319d2456"
+      "sha256": "6156cf39b058e77a30caa69a757c4f6b198837f6650f52324af31acf12b55242"
     },
     {
       "path": "docs/reviews.md",
@@ -386,15 +386,15 @@
     },
     {
       "path": "docs/robinhood-chain-projects.md",
-      "sha256": "e4b8e191c9b4ca057c6f2e8004599e6e62182848d374ea873ef17e8fee1d1d10"
+      "sha256": "acaa874a023af469806e13be7148f2fd12d44c89336f4daa8c75995353c8f164"
     },
     {
       "path": "docs/security.md",
-      "sha256": "01d31b74591fd8fd6f844fe9f77442ffc11d26498b1c89adae2118690bdc191d"
+      "sha256": "2f54adcdd77d340a719bbf655d15511eff02b827f26f42f7b5a9156605ca9817"
     },
     {
       "path": "docs/what-is-oak.md",
-      "sha256": "a8e8bcd9064b37dc21f5186038db29c1c63dae115b430084ac2aa009179836d7"
+      "sha256": "6fe8e8c760aaa08f83b2b94717ce59abb4daf3568ebd2c82687120b1c42df60e"
     },
     {
       "path": "examples/.gitignore",
@@ -422,7 +422,7 @@
     },
     {
       "path": "examples/02-preview-sign-swap/README.md",
-      "sha256": "c1d5c3c818749a7840cd1a681e6b0720c27c30bee65ec420cf048b7671196042"
+      "sha256": "07e04b691d45b00e9501ccd0570960f364a6f752763486fb96c119a04e436630"
     },
     {
       "path": "examples/02-preview-sign-swap/example.test.mjs",
@@ -454,7 +454,7 @@
     },
     {
       "path": "examples/README.md",
-      "sha256": "9d2075a6fdb0da6459b1b5fa5aea958812f326ff56d2c02867e7a65ebcc88e60"
+      "sha256": "9266cd2f83b06d7f4591771d7035d52858ee131cb8acb53b912292d90d73601d"
     },
     {
       "path": "examples/eval-design.md",
@@ -462,11 +462,11 @@
     },
     {
       "path": "examples/package-lock.json",
-      "sha256": "9071cae63cbe3079cd20e3d74a0d64de99d12bc6c8dd7950ea146406c920025d"
+      "sha256": "2c0aead54c77f0a3341346ec45f00be6acb4e8df7e5fd679a7ee51bcc5e93daa"
     },
     {
       "path": "examples/package.json",
-      "sha256": "150491bd6edd795d72623c682d31f32e02c8fa767c2253f840b3f809c905f12e"
+      "sha256": "5a7a21629edeb3c0ca0f547644a7470fb41c3a2b1ebfc95ed53ca0c0740015c5"
     },
     {
       "path": "examples/shared/client.mjs",
@@ -494,15 +494,15 @@
     },
     {
       "path": "llms.txt",
-      "sha256": "a9b472fa25d7917801e17dc8031beaed81363eee0ffbcbd0061b18cd1e4f22e9"
+      "sha256": "25b1ef375a534ee2beb468b2028efe403d7ca1493bf9894b9e4e470a73c0b4eb"
     },
     {
       "path": "plugins/oak/.claude-plugin/plugin.json",
-      "sha256": "bc6ed403705523f83fc0dffc2c283c353efb8821027e635fe2a446c10ff5d92a"
+      "sha256": "46e1a9c1950a811fd1fb7a3514d81985b74ac885d55e5aa18d3e4cfd88923a99"
     },
     {
       "path": "plugins/oak/.mcp.json",
-      "sha256": "f8ca7f917ba97244b7986044763a25572f0703e8473f938ba705af612b259976"
+      "sha256": "b9a4566d31b5dd2d59683c08efdd16cf9991de0c2f9613099888d491adece07e"
     },
     {
       "path": "plugins/oak/LICENSE",
@@ -510,7 +510,7 @@
     },
     {
       "path": "plugins/oak/README.md",
-      "sha256": "12a349f789bbafc6810627d8c733610c531e0f1fa34c6b18b15c423f6f15f214"
+      "sha256": "53598f8d06ee03a71754f959028f2212129db1305599ed44efe03d62a34af68d"
     }
   ],
   "mode": "launch",
