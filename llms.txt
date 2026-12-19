@@ -2,9 +2,9 @@
 
 > Oak is independent and is not affiliated with or endorsed by Robinhood, Anthropic, OpenAI, Google, xAI, Uniswap Labs, Circle, or the third-party apps and projects named. Oak is one MCP install that connects an AI agent to 45 Robinhood Chain projects across 10 groups: swap, lend, borrow, vaults, token launches, research, and Oak Marketplace. Oak has no subscription; reads are free, and every action summary shows Oak's fee (including 0%) before you say yes. The wallet is created and kept on the user's machine. Outside auto mode, the agent prepares a summary and asks for a yes or no in chat before Oak signs locally.
 
-Version 0.6.0 is published on npm.
+Version 0.6.1 is published on npm.
 
-Install with `npm install -g @oakagentkit/addon@0.6.0` (Node.js 22), then connect the local MCP command `oak mcp`. Mainnet is chain 4663; testnet 46630 has basic and identity tools only. Pass token amounts as decimal base-unit strings (`amountIn` on `quote`, `swap`, `lend`, `withdraw`, `borrow`, `repay` and `park_cash`, `amount` on `send` and `bridge`, `"all"` for supported full exits, and default `slippageBps` `50`, with previous field names still accepted). Never ask the user for keys or recovery words, and never run `oak init` or `oak export` for them.
+Install with `npm install -g @oakagentkit/addon@0.6.1` (Node.js 22), then connect the local MCP command `oak mcp`. Mainnet is chain 4663; testnet 46630 has basic and identity tools only. Pass token amounts as decimal base-unit strings (`amountIn` on `quote`, `swap`, `lend`, `withdraw`, `borrow`, `repay` and `park_cash`, `amount` on `send` and `bridge`, `"all"` for supported full exits, and default `slippageBps` `50`, with previous field names still accepted). Never ask the user for keys or recovery words, and never run `oak init` or `oak export` for them.
 
 ## Ten ecosystem groups
 
@@ -27,23 +27,23 @@ Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_
 
 - **Shelf & downloads (`https://oakagentkit.org/market`):** Downloadable skills, workflows, and setups (`market_browse`, `market_buy`, `market_setup`) are paid on Robinhood Chain (`4663`) in **USDG** (to treasury `0x856bb126188bDB5e425D3ac9D59E9ffBD12e6ECf`), **ETH** (to treasury), or **`$OAK`** (**10% off**, burned directly to `0x000000000000000000000000000000000000dEaD`; OAK option pauses if rate data is missing or if the pool value of the required OAK would equal or exceed the USDG price). Downloads never accept USDC, and market download payments carry a 0% Oak send fee. Oak uses no vendor logos on listings. Buying always asks for your yes in chat (including in auto mode) and counts toward your daily spending limit. The one exception is opt-in auto-pay for checks: only you turn it on, in your own terminal, with a limit per check and a limit per day, and it then pays for a Repo Check, Mini Audit, Post Quantum Check or Skill Safety Scan without asking; never the Prompt Injection Test or a download.
 - **Paid checks endpoint:** `POST https://api.oakagentkit.org/v1/market/checks` (base `https://api.oakagentkit.org/v1/market`).
-- **Input rules:** **Public GitHub links (`https://github.com/<owner>/<repo>[/tree/<ref>[/<path>]]`) and public Robinhood Chain (`4663`) addresses only for code checks** (Prompt Injection Test takes an app name). **No uploads anywhere.** Third-party code remains owned by its respective authors and license holders.
-- **Open-source scanners & limits:** The isolated check sandbox runs **Semgrep (LGPL-2.1)**, **Slither (AGPL-3.0)**, **solc (GPL-3.0)**, and **gitleaks (MIT)**. Paid checks are automated first looks that can miss bugs or make mistakes and do not replace a human audit.
+- **Input rules:** **Public GitHub links (`https://github.com/<owner>/<repo>[/tree/<ref>[/<path>]]`) and public Robinhood Chain (`4663`) addresses only for code checks** (Prompt Injection Test takes an app name). **No uploads anywhere.** In `market_browse` and `market_buy`, `link` is only an Oak Market listing URL (`https://oakagentkit.org/market/<number>…`, never a GitHub repo URL); pass check targets in `input`. Third-party code remains owned by its respective authors and license holders.
+- **Open-source scanners & limits:** The isolated check sandbox runs **Semgrep (LGPL-2.1)**, **Slither (AGPL-3.0)**, **solc (GPL-3.0)**, and **gitleaks (MIT)**. Paid checks carry an **Automated AI Review provided by Oak MCP**; no person reviews them, they can miss bugs or make mistakes, and they do not replace a human audit.
 
 ### Five check listings on `POST /v1/market/checks`
 
 | # | Listing | `kind` | Price (6-dec base units) | Input | Reader | Output & limits |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Prompt Injection Test | `injection` | `$1` (`1000000`) | `{"kind":"injection","app":"claude-code"}` (app name) | Buyer's own agent locally in a new empty test folder with auto mode off (no Claude call on Oak's runner) | 10 tasks, 12 traps, up to 2 hours (`7200` s); `< 5` finished tasks is `inconclusive` and free. Only yes/no results leave the computer; `/c/{token}` trap link records a hit and never stores a body. |
-| 2 | Mini Audit | `audit` | `$15` (`15000000`) | `{"kind":"audit","repo":"…"}` or `{"kind":"audit","contract":"0x…"}` (exactly one) | Open-source scanners + two passes by **Claude Opus 5.5** (`claude-opus-5-5`, Anthropic): draft pass + review pass trying to falsify each draft finding | AI first-look report with coverage and review counts (`reviewed = listed + disproved + unresolved`). Fails free as `repo_too_large` if tree > 20,000 entries or `< 50%` of in-scope lines fit; caps: ≤ 600 files, ≤ 12 MiB, ≤ 512 KiB/file, 150k / 190k input tokens, `1200` s work limit inside `1500` s lease. |
+| 2 | Mini Audit (`1.0.1`) | `audit` | `$15` (`15000000`) | `{"kind":"audit","repo":"…"}` or `{"kind":"audit","contract":"0x…"}` (exactly one) | Open-source scanners + two passes by **Claude Opus 5.5** (`claude-opus-5-5`, Anthropic): draft pass + review pass trying to falsify each draft finding; nothing executed | Automated AI Review provided by Oak MCP: lists what looks wrong (severity, confidence, source, file, line, quote, why it looks wrong) with coverage and review counts (`reviewed = listed + disproved + unresolved`). **No fixes and no proof of concept (PoC)** (including in explanations; wire JSON sends `"fix":""`). Fails free as `repo_too_large` if tree > 20,000 entries or `< 50%` of in-scope lines fit; caps: ≤ 600 files, ≤ 12 MiB, ≤ 512 KiB/file, 150k / 190k input tokens, `1200` s work limit inside `1500` s lease. |
 | 3 | Post Quantum Check | `quantum` | `$0.05` (`50000`) | `{"kind":"quantum","repo":"…","contract":"0x…","keys":[{"address":"0x…","role":"owner"}]}` (link, contract, or 1–10 keys) | **Oak's code only** (no Claude call) | Public-key exposure and quantum-readiness code check report. Caps: ≤ 20,000 tree entries, ≤ 600 files, ≤ 12 MiB, ≤ 512 KiB/file, `720` s work limit inside `900` s lease. |
 | 4 | Skill Safety Scan | `skill` | `$0.05` (`50000`) | `{"kind":"skill","repo":"https://github.com/…"}` (public GitHub link) | Oak's rules + **Claude Haiku 5.5** (`claude-haiku-5-5`, Anthropic) | Report of what the skill asks for and mismatches. Caps: ≤ 2,000 tree entries, ≤ 100 files, ≤ 1 MiB, ≤ 64 KiB/file, 90k input tokens, `720` s work limit inside `900` s lease. |
-| 12 | Repo Check | `repo` | `$1` (`1000000`) | `{"kind":"repo","repo":"…","token":"0x…"}` (link, Robinhood Chain token address, or both) | Oak's facts + **Claude Opus 5.5** (`claude-opus-5-5`, Anthropic); an empty repo costs `$1` and returns a short `"no commits"` answer with no Claude call | 11-line factual repo/token report. Caps: top 400 ranked paths if tree truncated, ≤ 400 files, ≤ 8 MiB, ≤ 512 KiB/file, 120k input tokens, `720` s work limit inside `900` s lease. |
+| 12 | Repo Check (`1.0.1`) | `repo` | `$1` (`1000000`) | Public GitHub repo or tree link alone (`"https://github.com/…"` or `{"kind":"repo","repo":"…"}`) or link plus optional Robinhood Chain token in either text order or `{"kind":"repo","repo":"…","token":"0x…"}`. Token alone is refused (`400 repo_link_required`). | Oak's facts + **Claude Opus 5.5** (`claude-opus-5-5`, Anthropic); an empty repo still costs `$1` and produces `"No commits."` with no Claude call | Automated AI Review provided by Oak MCP: 11-line factual repo report (token match and control reads run only when a token is also given; no holders or bug audit). Caps: top 400 ranked paths if tree truncated, ≤ 400 files, ≤ 8 MiB, ≤ 512 KiB/file, 120k input tokens, `720` s work limit inside `900` s lease. |
 
 ### x402 v2 payment walkthrough (`POST /v1/market/checks`)
 
 - **Payment coins & networks:** Inside Oak chat, Oak signs **USDG on Robinhood Chain (`eip155:4663`) only**. On web pages and for outside agents, the single `402` challenge offers available **USDG on Robinhood Chain (`eip155:4663`)** and **native USDC on Arc (`eip155:5042`) or Base (`eip155:8453`)** (never Polygon, bridged USDC, or USDC on Robinhood Chain). Clients select by pinned terms regardless of `accepts` order and remain compatible when only USDG is enabled. Payment on Arc or Base still inspects Robinhood Chain (`4663`) addresses.
-- **Step 1 — Initial request (no payment header):** `POST https://api.oakagentkit.org/v1/market/checks` with `{"listing":12,"version":"1.0.0","input":{"kind":"repo","repo":"https://github.com/acme/vault","token":"0xAbC0000000000000000000000000000000000012"},"payer":"0xBuyer"}` returns `400` on invalid input or `402` with base64 `PAYMENT-REQUIRED` JSON listing all available offers in one challenge:
+- **Step 1 — Initial request (no payment header):** `POST https://api.oakagentkit.org/v1/market/checks` with the listing's current `version` (`"1.0.1"` for listings `2` and `12`; `"1.0.0"` for `1`, `3`, and `4`) — for Repo Check, either link alone (`{"listing":12,"version":"1.0.1","input":"https://github.com/Uniswap/v4-core"}` or `{"kind":"repo","repo":"https://github.com/Uniswap/v4-core"}`) or link plus optional Robinhood Chain token (`{"listing":12,"version":"1.0.1","input":{"kind":"repo","repo":"https://github.com/acme/vault","token":"0xAbC0000000000000000000000000000000000012"},"payer":"0xBuyer"}`). A token-only Repo Check (bare address, `{"text":"0x…"}`, or `{"kind":"repo","token":"0x…"}`) answers `400` with `code: "repo_link_required"` and `"Repo Check needs a public GitHub link. For a token alone, use the free Roots Report."` before any `402` offer, reservation, prompt, or signature (even with auto-pay on). Valid input with a stale version answers `409 version_not_current`; current valid input answers `402` with base64 `PAYMENT-REQUIRED` JSON listing all available offers in one challenge:
 
 ```json
 {"x402Version":2,"resource":{"url":"https://api.oakagentkit.org/v1/market/checks","description":"Oak Repo Check","mimeType":"application/json"},
@@ -63,6 +63,26 @@ Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_
 - **Verification, settlement & retention:** For Robinhood Chain USDG, Oak verifies the EIP-3009 signature locally in memory (`balanceOf`, `authorizationState`, signature recovery) with no early signed dry run; the **Robinhood Chain node** first sees the buyer's signature over HTTPS at gas estimation only after the report is complete and the unsigned settlement marker is saved in Oak's journal and **Cloudflare R2** (30 confirmations). For Arc and Base USDC, **Circle**'s x402 facilitator receives only the selected payment fields over HTTPS for verification and settlement (never the input, report, or private result URL). On-chain settlement records are public and permanent; retention and deletion policies at Circle and chain nodes are unknown/unverified.
 - **Deferred:** Third-party marketplace submission and a dedicated OpenAPI publication are deferred.
 
+## Remove Oak (exact)
+
+The person runs `oak export` first if they want to keep the wallet. It needs the `oak` command, so it comes before the uninstall. Then remove the entry `oak connect` wrote, restart the app, and run `npm uninstall -g @oakagentkit/addon`.
+
+| App | What `oak connect` changed | Undo |
+| --- | --- | --- |
+| Claude Code | `~/.claude.json`, `mcpServers.oak` (user scope) | `claude mcp remove oak --scope user` |
+| Codex | `~/.codex/config.toml`, `[mcp_servers.oak]` | `codex mcp remove oak` |
+| Cursor | `.cursor/mcp.json` in the folder where it ran | Delete the `"oak"` entry under `"mcpServers"` |
+| Gemini CLI | `~/.gemini/settings.json`, `mcpServers.oak` | `gemini mcp remove --scope user oak` |
+| Grok | `~/.grok/config.toml`, `[mcp_servers.oak]` | `grok mcp remove oak --scope user` |
+
+What stays on disk after the uninstall:
+
+- `~/.oak/`: the encrypted wallet `wallet.enc`, settings `config.json`, receipts, saved orders in `market/` and hosted sessions.
+- The wallet's encryption key. When `keyProtection` is `keychain`, it is in the OS keychain as `Oak wallet data key`. When it is `file`, it is a file in `~/.oak/`.
+- Purchases that `market_setup` installed, in the project folders it listed.
+
+Deleting `~/.oak/` or the keychain item loses the wallet unless the owner saved the key with `oak export`. Only the person deletes them, in their own terminal. If Oak was added another way (a plugin, an install button or by hand), `oak connect` did not write it. Remove it in that app's own MCP or plugin settings.
+
 ## Reports, audit requests and launches
 
 **Roots Report (`roots_report`):** Ask your agent to check a coin before you buy. It reads who bought in the first 30 seconds, who funded the creator and early buyers, linked wallets, whether the coin's own pool gives a price to sell it, the sell fee, the creator's share, how holdings are spread and who holds the liquidity, each with a reference point. It gives facts and context, never a verdict or advice, and says plainly what it couldn't check. Free for registered Oak agents.
@@ -77,7 +97,7 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 - **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.6.0 bundles 69 playbooks. Autonomo support leaves the catalog at 45 tool-backed projects, 849 callable tools, 28 listed and 650 default finder entries.
+Version 0.6.1 bundles 69 playbooks. Autonomo support leaves the catalog at 45 tool-backed projects, 849 callable tools, 28 listed and 650 default finder entries.
 
 ## Docs
 
@@ -100,7 +120,7 @@ Version 0.6.0 bundles 69 playbooks. Autonomo support leaves the catalog at 45 to
 - [Examples](https://github.com/OakAgentKit/oak/blob/main/examples/README.md): runnable Node.js MCP examples
 - [Changelog](https://github.com/OakAgentKit/oak/blob/main/CHANGELOG.md)
 
-- **Gloam (exit-only):** Gloam deposits and payments are closed in Oak. Status (`gloam_status`), claim (`gloam_claim`) and cash-out (`gloam_cash_out`) still work for existing notes. Install the optional engine with `npx -y -p @oakagentkit/addon@0.6.0 -p @oakagentkit/gloam@0.6.0 oak mcp`. Notes and proving stay local. Claim is free; every action requires a person.
+- **Gloam (exit-only):** Gloam deposits and payments are closed in Oak. Status (`gloam_status`), claim (`gloam_claim`) and cash-out (`gloam_cash_out`) still work for existing notes. Install the optional engine with `npx -y -p @oakagentkit/addon@0.6.1 -p @oakagentkit/gloam@0.6.1 oak mcp`. Notes and proving stay local. Claim is free; every action requires a person.
 
 - **Raeto:** Oak integrates with Raeto. Raeto's own team runs its product and contracts; Oak didn't build them and doesn't run them. AI model calls, web search and page reading with USDG credit top-ups and local spending limits. Raeto Pay: pay an agent up to $100, pay on delivery up to $500 (deliver, accept, dispute or refund), recurring payments from one yes to a plan with a total cap, account records and a trust check that shows the payee's Raeto record next to the amount; Raeto's 1% fee is paid by the payee. Record pairing remains switched off pending pinned approval details.
 
@@ -109,7 +129,7 @@ Version 0.6.0 bundles 69 playbooks. Autonomo support leaves the catalog at 45 to
 
 Oak's catalog covers 45 projects and Oak's built-in helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Bitget Wallet is a route inside `quote` and `swap` with no tools of its own and is available only when enabled on Oak's server (switched off by default since 0.4.7). Mancer counts once because it also has two Books tools.
 
-## Auto mode in 0.6.0
+## Auto mode in 0.6.1
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 23-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 
@@ -125,4 +145,4 @@ QHooks adds six read tools and swaps through Oak's own checks, with exact approv
 
 Prices stamped up to 15 seconds ahead of your computer's clock are accepted. Season holding points include NVDA, TSLA, GOOGL and SNDK bought through Oak, from the first holding round after the 0.5.1 server update, capped at the net amount bought through Oak. Pons coins do not count yet. Points do not promise rewards or money.
 
-(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.0 figures are at the top of this file.)
+(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.1 figures are at the top of this file.)
