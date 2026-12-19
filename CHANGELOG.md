@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2026-12-19
+
+- [Improved] If a Marketplace check stops, Oak tells you why right away. You can find your paid checks under Purchases.
+- [Improved] Give Repo Check a public GitHub link. It reads the code and lists facts you can verify yourself. Mini Audit reads the repository and points out what looks wrong and where. Both reports carry the label “Automated AI Review provided by Oak MCP”.
+- [Improved] Wallets with smart account features turned on through EIP-7702 can pay for checks in USDG and for downloads in USDG or $OAK.
+- [Improved] You can send FABLES by name. Oak uses plainer language in prompts, guides and reports.
+
 ## 0.6.0 — 2026-12-17
 
 - [Added] Browse verified skills and kits with `market_browse`, review the purchase with `market_buy`, and preview the files a purchased kit would add with `market_setup`. Purchases and setup writes need a yes in chat. The [Marketplace](https://oakagentkit.org/market) also has paid code and contract checks. Outside agents can buy supported checks with x402 without installing Oak.
