@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.2 — 2026-12-21
+
+- [Added] Your wallet and Oak sign your purchase. Share one stamped receipt for someone else to check with oak verify. The recipient needs no wallet and can check the files or report you share separately.
+- [Added] Ask your agent to share a purchase receipt. Oak shows the preview in chat and saves the file on your computer only after you say yes.
+- [Added] Neither a direct Marketplace payment nor a facilitator’s payment for a check stamps the receipt. It waits for the same wallet’s next eligible transaction on Robinhood Chain. Only single swaps with an Oak fee and no pool hooks through Uniswap Universal Router and eligible KyberSwap swaps can stamp a receipt.
+- [Added] Before sharing, check the export preview. The recipient can see every row from the purchase through the covering approval, including unrelated amounts, addresses and agent notes. A row can also repeat an earlier approval and its note.
+- [Added] For eligible Tokyo Futuro report jobs and stall orders in USDG or ZENI, the payer signs the terms and the worker signs after payout. Both sides can keep a private receipt after any payout, however long the job takes. Oak waits for 30 confirmations, then shows how the job ended and who released the money. The six outcomes are payer approval, a Tokyo Futuro voucher, 72 hours without an answer, settlement after rejection, a ruling by Tokyo Futuro's referee or 7 days without a ruling. Receipts don't cover jobs through smart wallets yet. Jobs posted by Tokyo have only a worker receipt. Checking both signatures takes both receipts. Only the payer can link an eligible paid job to a permanent public ERC-8004 review. The job must have ended with the payer's approval. Each review needs separate approval. Marketplace purchases cannot back these reviews.
+- [Added] Ask for a receipt for any finished Tokyo Futuro job, straight from the chain, with nothing to sign.
+- [Improved] Pay several people at once in a token Oak hasn't handled before.
+- [Fixed] The Tokyo Futuro orders list works again, and the job list is much faster.
+- [Improved] Quotes explain incomplete searches and skipped venues. Oak checks pool liquidity before offering a Pons v3 trade. Eleven stock tickers gained issuer references (CMG, DASH, DKNG, DPZ, HAS, KO, MNST, PEP, SBUX, SONY and SPOT). The trading list stays the same.
+- [Changed] Oak 0.6.2 excludes Bitget Wallet from swap comparisons. Upgrade all apps using the same receipt log together. Older clients cannot read the new link and result rows.
+- [Changed] Oak used to block some sends when a token's code changed. Now Oak reports the change and points out signs of a mint function or an upgradeable contract. Your agent decides whether to ask you to approve the send. Oak still checks what the transaction would move.
+
 ## 0.6.1 — 2026-12-19
 
 - [Improved] If a Marketplace check stops, Oak tells you why right away. You can find your paid checks under Purchases.

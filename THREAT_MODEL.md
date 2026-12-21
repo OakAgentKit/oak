@@ -105,11 +105,17 @@ A stale or dishonest host can prevent a claim. Oak recomputes the wallet's liqui
 
 ## Privacy boundaries and retention
 
+New Marketplace checkouts send the buyer’s signed terms to the shop over HTTPS. The shop keeps the agreement, addresses, payment references and digests in its owner-only journal and offsite recovery copies. Journal entries are plaintext at the application layer and have no automatic deletion date. The shop keeps check inputs and reports locally for 30 days. A facilitator may submit the payment. The buyer’s separate, later stamp publishes a log digest on chain permanently.
+
+The terminal command `oak receipts export bundle <code>` writes a private, readable file. Review every intervening row before sharing. Other purchases, wallet addresses and untrusted notes can appear, including a note repeated from an earlier decision. Local bundles and job records remain until removed. Recipients can keep copies indefinitely. Give permitted content separately. A job review publicly links the job and a fingerprint of the payer’s record even after revocation.
+
+The recipient’s `oak verify` checks local evidence against public chain data without loading a wallet. RPC providers can correlate transaction and block queries. Their retention policies vary. The verifier keeps reports, notes and private signatures local. A match cannot prove completeness beyond the covered decision or the truth of a note. See [receipt format and verification](docs/receipt-format.md).
+
 Local signing keeps the wallet key on the computer. Other data can leave: hosted tool calls include the wallet session, partner APIs receive their documented request fields, and RPC providers see the IP, wallet queries, calldata and signed broadcasts. The default mainnet RPC is `https://rpc.mainnet.chain.robinhood.com`; approval history uses wallet-filtered logs and execution checks can use transaction traces. Hosted Meridian perps reads pass through Oak, while direct perps actions contact Meridian from the computer. The privacy page lists partner hosts and wallet-bearing calls.
 
 Orbio conversations go to `api.orbio.so`. Raeto sees the computer's IP and wallet-bound key usage, and can link prompts to the wallet; model prompts also reach the model lab.
 
-Receipt exports enter the chat with the full history or accounting CSV. Approval previews also reach the MCP host as redacted log notifications containing full calldata. The host and model provider may retain these. Receipt-verification success summaries can still expose provider error text, including keyed RPC URLs, and some local filesystem errors can expose OS paths; these paths require further fixes.
+MCP history and accounting CSV exports enter the chat. Approval previews also reach the MCP host as redacted log notifications containing full calldata. The host and model provider may retain these. Receipt-verification success summaries can still expose provider error text, including keyed RPC URLs, and some local filesystem errors can expose OS paths; these paths require further fixes.
 
 `oak_portfolio` also sends your holdings, positions, and rewards view into the chat (for an offline accounting CSV that stays out of chat, run `oak receipts export accounting-csv` in your own terminal). `oak_whois`, `oak_doctor`, and `oak_dry_run` read through the configured RPC (seeing the queried address, trace probes, and simulated calls; `oak_doctor` also checks ETH and USDG prices, stock USD estimates, and hosted `account` status), while the Merkl card reader uses Oak's hosted `merkl_campaigns` read with the pool's campaign query and not the wallet.
 
