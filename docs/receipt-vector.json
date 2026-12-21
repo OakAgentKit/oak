@@ -1,0 +1,228 @@
+{
+  "description": "Synthetic paid Repo Check on chain 4663. The test seller is trusted only by the isolated replay. Save bundle as canonical JSON and supply content.json and content.text separately as UTF-8 without extra newlines. RPC results are synthetic.",
+  "testSeller": {
+    "address": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+    "keyId": "test-seller-1"
+  },
+  "bundle": {
+    "record": {
+      "attestation": {
+        "keyId": "test-seller-1",
+        "receipt": {
+          "acceptedAt": 1797789601,
+          "amount": "1000000",
+          "authorizationNonce": "0xac366f851cf2e34883e2e699a45129a3b2b8da9e645d66f4d918793bb274d32b",
+          "buyer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+          "checkoutDigest": "0xcf5907721f7f77c00fa3989ea4cc2a8b4b02ba5632ca26c5fdd8b39b8e3f21f1",
+          "deliveredAt": 1797789691,
+          "inputSha256": "0x26c4c5af5e0c0f8ac11573bdc3c08461d1a9ed8606897e5fbe526d5e7be81a4f",
+          "jobCode": "CHK-4M9XTB",
+          "paidAt": 1797789690,
+          "reportSha256": "0x8bb405b4da8905e73e4fc3eae22f06eddfa761871ea5a7bb781c7506de1572ce",
+          "sellerId": "oak",
+          "status": "paid_delivered",
+          "txHash": "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1"
+        },
+        "signature": "0x23c97642989fd2b6d42087fcf92df3cf11b7c8d7efe9b134db0e60805c5655445956e4984f631d3434a5f38bf6dffa97e7d1363f5159934fd86a063aa4a621171c"
+      },
+      "buyerSignature": "0x884078ff8f34afded7ca39575b65e46faafc8a4697ce13533b86d334e5f8b0092dd3154193af8c581e022e6bb4791363ac774397541067781ffba0ee0f869ce61b",
+      "chainId": 4663,
+      "purchase": "check",
+      "terms": {
+        "amount": "1000000",
+        "authorizationNonce": "0xac366f851cf2e34883e2e699a45129a3b2b8da9e645d66f4d918793bb274d32b",
+        "buyer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+        "expiresAt": 1797791400,
+        "inputSha256": "0x26c4c5af5e0c0f8ac11573bdc3c08461d1a9ed8606897e5fbe526d5e7be81a4f",
+        "jobCode": "",
+        "listing": 12,
+        "payTo": "0x856bb126188bDB5e425D3ac9D59E9ffBD12e6ECf",
+        "reportSha256": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "sellerId": "oak",
+        "token": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "version": "1.0.0"
+      },
+      "version": 1
+    },
+    "rows": [
+      "{\"version\":2,\"sequence\":3,\"id\":\"db77e2af-8cd1-4425-9b38-2a92466a8741\",\"time\":\"2026-12-20T18:01:30.000Z\",\"event\":\"link\",\"chainId\":4663,\"purchase\":\"check\",\"code\":\"CHK-4M9XTB\",\"buyer\":\"0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF\",\"recordSha256\":\"0x69aa8aee6b7beb44c4de4c48f006b954112269ecfb810286f75c56c9d1fe0d18\",\"paymentHash\":\"0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1\",\"deliveredAt\":\"2026-12-20T18:01:31.000Z\",\"previousHash\":\"d059cb236add68cf69210774770daae41f2ea6641b498610ecf5a0cb2b29e621\",\"hash\":\"ae36e40f2ec78340e14c3251a9aa89bb7ac9b6c3e14583af6f9fab1b9896a8a9\"}",
+      "{\"version\":1,\"sequence\":4,\"id\":\"ce47cbc4-23ca-4750-b7f0-ed3a593f93f1\",\"time\":\"2026-12-20T18:01:31.000Z\",\"event\":\"transaction\",\"chainId\":4663,\"tool\":\"relay_bridge_out\",\"kind\":\"transaction\",\"contracts\":[\"0x4cD00E387622C35bDDB9b4c962C136462338BC31\"],\"amounts\":[{\"token\":\"native\",\"amount\":\"500\"}],\"agentReason\":\"Check the kit before installing it.\",\"module\":\"relay\",\"summary\":\"Request transaction: relay_bridge_out.\",\"decision\":\"auto_approved\",\"actor\":\"auto_mode\",\"usdEstimateE18\":null,\"reason\":null,\"decisionId\":\"978b1117-b888-43de-9694-159f39cf8021\",\"transactionHash\":\"0x0000000000000000000000000000000000000000000000000000000000002328\",\"previousHash\":\"ae36e40f2ec78340e14c3251a9aa89bb7ac9b6c3e14583af6f9fab1b9896a8a9\",\"hash\":\"3feb671ab6b5ed7c615eeb00762ea51145158f3101280c8f8ad0ae1e999b415a\"}",
+      "{\"version\":1,\"sequence\":5,\"id\":\"25ef2db9-ab16-4be0-bb20-6de6b56e3ebe\",\"time\":\"2026-12-20T18:01:32.000Z\",\"event\":\"decision\",\"chainId\":4663,\"tool\":\"relay_bridge_out\",\"kind\":\"transaction\",\"contracts\":[\"0x4cD00E387622C35bDDB9b4c962C136462338BC31\"],\"agentReason\":\"Wait for the review.\",\"module\":\"relay\",\"summary\":\"Request transaction: relay_bridge_out.\",\"decision\":\"declined\",\"actor\":\"terminal\",\"usdEstimateE18\":null,\"reason\":null,\"decisionId\":null,\"transactionHash\":null,\"previousHash\":\"3feb671ab6b5ed7c615eeb00762ea51145158f3101280c8f8ad0ae1e999b415a\",\"hash\":\"2d624b9f98525f131a37ba18db64ebfc5ae9377d9e64321c0f81bd4bc4669e14\"}",
+      "{\"version\":1,\"sequence\":6,\"id\":\"8024bad5-1172-4177-9043-a17619d77775\",\"time\":\"2026-12-20T18:01:33.000Z\",\"event\":\"decision\",\"chainId\":4663,\"tool\":\"relay_bridge_out\",\"kind\":\"transaction\",\"contracts\":[\"0x4cD00E387622C35bDDB9b4c962C136462338BC31\"],\"agentReason\":\"Move funds for the next purchase.\",\"module\":\"relay\",\"summary\":\"Request transaction: relay_bridge_out.\",\"decision\":\"auto_approved\",\"actor\":\"auto_mode\",\"usdEstimateE18\":null,\"reason\":null,\"decisionId\":null,\"transactionHash\":null,\"previousHash\":\"2d624b9f98525f131a37ba18db64ebfc5ae9377d9e64321c0f81bd4bc4669e14\",\"hash\":\"7c8e014ab8181abf79fc6be0eb8ca5f96b8155d10eb770c68ec4bc3e0e4945f9\"}"
+    ],
+    "stampHash": "0x0000000000000000000000000000000000000000000000000000000000002329",
+    "version": 1
+  },
+  "content": {
+    "json": "{\"ai\":null,\"aiNotes\":[],\"checked\":[\"Repository history\"],\"findings\":[],\"finishedAt\":\"2026-12-20T18:01:10Z\",\"guide\":\"repo\",\"inputFingerprint\":\"0x26c4c5af5e0c0f8ac11573bdc3c08461d1a9ed8606897e5fbe526d5e7be81a4f\",\"kind\":\"repo\",\"limits\":\"Facts, not advice.\",\"lines\":[{\"factIds\":[],\"key\":\"history\",\"refs\":[],\"text\":\"No commits.\"}],\"notChecked\":[\"No files to read\"],\"rulesVersion\":\"chk-2026.12.2\",\"startedAt\":\"2026-12-20T18:00:00Z\",\"status\":\"ready\",\"subject\":{\"asOfBlock\":\"1234567\",\"repo\":\"github.com/acme/vault\",\"token\":\"0xabc0000000000000000000000000000000000012\"},\"warnings\":[]}",
+    "text": "No commits."
+  },
+  "rpc": [
+    {
+      "method": "eth_chainId",
+      "params": [],
+      "result": "0x1237"
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1"
+      ],
+      "result": {
+        "blockNumber": "0x64",
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000044c",
+        "transactionIndex": "0x0",
+        "from": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+        "to": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "hash": "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1",
+        "value": "0x0",
+        "input": "0x"
+      }
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1"
+      ],
+      "result": {
+        "blockNumber": "0x64",
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000044c",
+        "transactionIndex": "0x0",
+        "from": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+        "to": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+        "transactionHash": "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1",
+        "status": "0x1",
+        "logs": [
+          {
+            "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+            "blockNumber": "0x64",
+            "blockHash": "0x000000000000000000000000000000000000000000000000000000000000044c",
+            "transactionHash": "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1",
+            "transactionIndex": "0x0",
+            "removed": false,
+            "logIndex": "0x0",
+            "data": "0x",
+            "topics": [
+              "0x98de503528ee59b575ef0c0a2576a82497bfc029a5685b209e9ec333479b10a5",
+              "0x0000000000000000000000002B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+              "0xac366f851cf2e34883e2e699a45129a3b2b8da9e645d66f4d918793bb274d32b"
+            ]
+          },
+          {
+            "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+            "blockNumber": "0x64",
+            "blockHash": "0x000000000000000000000000000000000000000000000000000000000000044c",
+            "transactionHash": "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1",
+            "transactionIndex": "0x0",
+            "removed": false,
+            "logIndex": "0x1",
+            "data": "0x00000000000000000000000000000000000000000000000000000000000f4240",
+            "topics": [
+              "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+              "0x0000000000000000000000002B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+              "0x000000000000000000000000856bb126188bDB5e425D3ac9D59E9ffBD12e6ECf"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x64",
+        false
+      ],
+      "result": {
+        "number": "0x64",
+        "hash": "0x000000000000000000000000000000000000000000000000000000000000044c",
+        "timestamp": "0x6b2817fa",
+        "transactions": [
+          "0x662e46af0e1ea535cd44cafcb28e5ac6f2f2721d99dfb591d058594ba1b853b1"
+        ]
+      }
+    },
+    {
+      "method": "eth_blockNumber",
+      "params": [],
+      "result": "0xb4"
+    },
+    {
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x0000000000000000000000000000000000000000000000000000000000002329"
+      ],
+      "result": {
+        "blockNumber": "0x8c",
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000076c",
+        "transactionIndex": "0x0",
+        "from": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+        "to": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+        "hash": "0x0000000000000000000000000000000000000000000000000000000000002329",
+        "input": "0x49290c1c0000000000000000000000002b5ad5c4795c026514f8317c7a215e218dccd6cf00000000000000000000000000000000000000000000000000000000000000017c8e014ab8181abf79fc6be0eb8ca5f96b8155d10eb770c68ec4bc3e0e4945f94f6b",
+        "value": "0x1"
+      }
+    },
+    {
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x0000000000000000000000000000000000000000000000000000000000002329"
+      ],
+      "result": {
+        "blockNumber": "0x8c",
+        "blockHash": "0x000000000000000000000000000000000000000000000000000000000000076c",
+        "transactionIndex": "0x0",
+        "from": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+        "to": "0x4cD00E387622C35bDDB9b4c962C136462338BC31",
+        "transactionHash": "0x0000000000000000000000000000000000000000000000000000000000002329",
+        "status": "0x1",
+        "logs": []
+      }
+    },
+    {
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x8c",
+        false
+      ],
+      "result": {
+        "number": "0x8c",
+        "hash": "0x000000000000000000000000000000000000000000000000000000000000076c",
+        "timestamp": "0x6b281805",
+        "transactions": [
+          "0x0000000000000000000000000000000000000000000000000000000000002329"
+        ]
+      }
+    }
+  ],
+  "expected": {
+    "checks": {
+      "signatures": "match",
+      "payment": "match",
+      "content": "match",
+      "stamp": "match"
+    },
+    "buyer": "0x2B5AD5c4795c026514f8317c7a215E218DcCD6cF",
+    "checkoutDigest": "0xcf5907721f7f77c00fa3989ea4cc2a8b4b02ba5632ca26c5fdd8b39b8e3f21f1",
+    "receiptDigest": "0x426549a19ca3d5deb72e09530569d66e75a55c7e1bdc541b265322fd1555c06d",
+    "recordSha256": "0x69aa8aee6b7beb44c4de4c48f006b954112269ecfb810286f75c56c9d1fe0d18",
+    "reportSha256": "0x8bb405b4da8905e73e4fc3eae22f06eddfa761871ea5a7bb781c7506de1572ce",
+    "rowHashes": [
+      "ae36e40f2ec78340e14c3251a9aa89bb7ac9b6c3e14583af6f9fab1b9896a8a9",
+      "3feb671ab6b5ed7c615eeb00762ea51145158f3101280c8f8ad0ae1e999b415a",
+      "2d624b9f98525f131a37ba18db64ebfc5ae9377d9e64321c0f81bd4bc4669e14",
+      "7c8e014ab8181abf79fc6be0eb8ca5f96b8155d10eb770c68ec4bc3e0e4945f9"
+    ],
+    "base": "0x49290c1c0000000000000000000000002b5ad5c4795c026514f8317c7a215e218dccd6cf0000000000000000000000000000000000000000000000000000000000000001",
+    "suffix": "0x7c8e014ab8181abf79fc6be0eb8ca5f96b8155d10eb770c68ec4bc3e0e4945f94f6b",
+    "bundleSha256": "0xa1c5f9efaba8bd114a6221ff79b6073792dc829bea44c8963b57c62d48a3beda"
+  },
+  "changed": {
+    "text": "no commits.",
+    "checks": {
+      "signatures": "match",
+      "payment": "match",
+      "content": "mismatch",
+      "stamp": "match"
+    }
+  }
+}
