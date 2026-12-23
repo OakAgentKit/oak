@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.6.3 — 2026-12-22
+
+- [Added] Oak can move an UP position back into range for you. Tell your agent "keep my UP pools in range by yourself". Once you turn it on, Oak does it without asking again. The position stays in the same pool at the same width, centred on the current price, and is staked again only if it was staked. UP owed by that position is collected on the way.
+- [Added] The rule for auto range (`oak_auto_range`): It moves a position only after the price has left the range. Each move locks in the price change and costs money. In our tests it did best on small positions, about even around 1,000 dollars, and worse than simply holding at 5,000. It stays off until you turn it on. Oak promises no gain.
+- [Added] Turn auto range on in a confirmation box, or run `oak auto-range on --daily-stop <percent> --i-understand` in your own terminal. Your agent never runs that command. Turning it off works at once. It is a separate switch from auto mode. It never adds money, uses another pool, changes the width, sends anything out of your wallet or touches a position you left out. The only swap is the one inside a move, between the two coins of that pool.
+- [Added] Move costs, network fees included, may use at most 1.5 percent of a position's value a day unless you set another number. This does not limit losses from a falling price. Oak waits if the pool price and a second price disagree or the second price is unknown. Oak has no clock, so your app must wake your agent, for example once an hour. One check makes at most one move. If a move stops halfway, its money sits idle in your wallet until you act. That happens more often in pools with fast-moving coins, because Oak trades at most 1 percent away from the price it checked.
+- [Added] Say "claim all my UP". One yes and one transaction collect the UP owed by your staked pools, up to 20 at once, only to your wallet. Oak's fee is 0% and you pay the network fee. If one pool cannot pay, nothing is paid and the reply names it. Anything that does not fit is named for a second claim. Auto mode can run this inside your daily limit.
+- [Added] Ask how your UP positions are doing. You see each range, the distance to its edges, an estimated value and what you have not claimed. It is free and needs no identity.
+- [Changed] Asking about UP pools now gets totals and the top 10 pools, and says whether each still pays this week. You can ask for all of them or for one pool. The answer stops at 30 seconds.
+- [Changed] Moving an UP position in the same pool leaves less behind. Oak sizes the swap from a trial run of the withdrawal, and never uses more than its checked minimum. You see what should be left over, and afterwards what was left in your wallet.
+- [Fixed] A pool move could stop halfway when the price or the network fee shifted slightly on the way. It now goes on as long as you still get at least the minimum you approved and the fee stays under the limit you saw. Moves are faster too, and the highest fee shown is closer to what you pay.
+- [Fixed] In auto mode, actions on UP were refused at the last check. UP claims on the automatic list now go through inside your daily limit. UP actions that are not on the list are still refused.
+- [Fixed] When an agent ran `oak init`, Oak only refused. It now names `oak address`, which sets up a new wallet. Recovery words still show only in your own terminal.
+- [Fixed] When the free connection was busy, Oak could miss some of your UP positions. It now waits a moment and asks again. The first look in a session can take about 15 seconds, later ones about half of that.
+- [Changed] For a few minutes around a release, your app can know a tool the server does not know yet. Oak now says to try again in a few minutes. Nothing was sent.
+- [Changed] Mainnet has 855 callable tools (28 listed) across 45 projects, with 656 default finder entries, 742 hosted tools and 70 bundled playbook resources. Testnet has 47 callable tools (18 listed).
+
 ## 0.6.2 — 2026-12-21
 
 - [Added] Your wallet and Oak sign your purchase. Share one stamped receipt for someone else to check with oak verify. The recipient needs no wallet and can check the files or report you share separately.

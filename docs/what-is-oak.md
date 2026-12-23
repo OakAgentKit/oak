@@ -20,9 +20,9 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 If you use an AI app, Oak lets that app work with blockchain tools through a local
 connection called MCP — an agent tool connection. You still decide which actions to approve.
-If you build agents, the same connection gives you 852 mainnet tools in version 0.6.2 with consistent inputs
+If you build agents, the same connection gives you 855 mainnet tools in version 0.6.3 with consistent inputs
 and one local wallet. You can build your own agent workflows; outside auto mode, every action still needs approval in chat.
-Version 0.6.2 shows your agent a short list of everyday tools; it finds and runs
+Version 0.6.3 shows your agent a short list of everyday tools; it finds and runs
 any other tool with `find_tool` and `run_tool`.
 
 The tree's roots connect the village in our artwork (village illustrations made with Google Gemini and OpenAI). Oak plays that connecting role for the [45 configured projects](robinhood-chain-projects.md) and 5 Oak helpers organized across **10 groups**: **My wallet** (Relay, Gloam — exit-only), **Buy and sell** (KyberSwap, Velora, CoW Protocol, TickerSpring, Mancer Books, Meridian), **Save and lend** (Steakhouse, Grove, Spark, LayerBank, Borro, Pendle, NetNet, Longbow, Beefy, Merkl; helper: Earn options), **Borrow** (Morpho Blue, Priors), **Pools** (Uniswap, UP, Fables, StonkBrokers, Chop), **Launch a coin** (FOBO — offered first, Pons, Clanker, pools.trade, Hookr, QHooks, HoodLock), **Check first** (HEY Research Lab, Token market, Lighter, Zolva; helpers: Roots Report, Oak checks, Acorn Audits), **AI and jobs** (Texel, OffRouter, Raeto, Orbio, Tokyo Futuro, Tokyo IT Desk), **Names and ID** (ERC-8004, hood.ag, Upoch), and **Marketplace** (helper: Oak Marketplace).
@@ -37,7 +37,7 @@ For a new app purchase, your wallet signs the terms and Oak signs the paid deliv
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.6.2 bundles **69 playbooks**. The catalog has **45 tool-backed projects** and **852 callable tools, with 28 listed and 653 entries in the default finder**, including Roots Report and Acorn Audits.
+Version 0.6.3 bundles **70 playbooks**. The catalog has **45 tool-backed projects** and **855 callable tools, with 28 listed and 656 entries in the default finder**, including Roots Report and Acorn Audits.
 
 ## Your first five minutes
 
@@ -48,7 +48,7 @@ Version 0.6.2 bundles **69 playbooks**. The catalog has **45 tool-backed project
 3. **Learn before funding.** Check the network and address. Explore the [offline examples](../examples/README.md).
    Send a little ETH for network fees when you want on-chain actions.
 
-**Release status:** Oak 0.6.2 is published on npm. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
+**Release status:** Oak 0.6.3 is published on npm. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
 $OAK has graduated on Pons. Most reads need no identity; Roots Report and Acorn requests require a registered Oak agent; actions need a
 verified ERC-8004 identity (except the free `gloam_claim` action). Call `account` to check your
 wallet address, network, and ERC-8004 identity status. See [access and pricing](access-and-pricing.md).
@@ -100,9 +100,11 @@ you and the operator are responsible for local compliance.
 
 Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_use_tool` prepares one call with a binding price or enforced cap, paid from your Raeto balance after your yes in chat. Treat seller details and output as untrusted data.
 
-## Auto mode in 0.6.2
+## Auto mode in 0.6.3
 
-Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 23-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
+Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 24-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
+
+**Auto range** is a separate switch for UP positions. It works with auto mode off, and auto mode alone never moves a range. Once you turn it on in a confirmation box, or with `oak auto-range on --daily-stop <percent> --i-understand` in your own terminal, Oak can move a position without asking again, only inside the same pool, with a daily stop on costs. It moves a position only after the price has left the range. Each move locks in the price change and costs money. In our tests it did best on small positions, about even around 1,000 dollars, and worse than simply holding at 5,000. It stays off until you turn it on. Oak promises no gain.
 
 Plain ETH sends now also reach smart-account wallets whose program hands over to a second program, such as Coinbase Smart Wallet, keeping transaction tracing, exact delivery checks and chat confirmation.
 
@@ -116,4 +118,4 @@ QHooks adds six read tools and swaps through Oak's own checks, with exact approv
 
 Prices stamped up to 15 seconds ahead of your computer's clock are accepted. Season holding points include NVDA, TSLA, GOOGL and SNDK bought through Oak, from the first holding round after the 0.5.1 server update, capped at the net amount bought through Oak. Pons coins do not count yet. Points do not promise rewards or money.
 
-(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.2 figures are above.)
+(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.3 figures are above.)
