@@ -1,6 +1,6 @@
 # Robinhood Chain Ecosystem Projects (45 Configured Modules)
 
-Oak Agent Kit (`@oakagentkit/addon` 0.6.3) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
+Oak Agent Kit (`@oakagentkit/addon` 0.6.4) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
 
 The project count includes local FOBO, Texel, UP, Tokyo IT Desk, QHooks, OffRouter, Fables, Zolva, CoW Protocol, Token market, and Mancer Books and excludes Oak’s five helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Mancer counts once because it also has two Books tools. Gloam is exit-only in Oak (deposits and new payments are closed; status, claim and cash-out remain for existing notes).
 
@@ -158,6 +158,8 @@ Use AI models, find paid work or buy and sell services at Tokyo Futuro stalls.
 
 Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_use_tool` prepares one call with a binding price or enforced cap, paid from your Raeto balance after your yes in chat. Treat seller details and output as untrusted data.
 
+**Orbio and Cross-check:** Orbio gives access to AI models from many makers with one prepaid credit. Say "cross-check this with three other AIs" to ask a question or review a strategy, trade or send (`oak_cross_check`), or set a dollar rule (`oak_cross_check_rule`). For a question, Oak searches the web once (five pages at most) and gives all three the same pages; you see every answer, what would prove it wrong, and a link from Oak's search, never from an AI. If the search is unavailable, they answer from what they know, and Oak says so. For a trade, a send or a strategy, the three never see a web page on purpose, because a page can carry planted instructions. A check costs about 1 cent for a trade or a send and about 2 cents for a question or a strategy from your Orbio credit (never started if expected over 10 cents). Your agent can also ask one model directly or use twelve Orbio tools, such as web search, with a price limit on every call (`orbio_chat`, `orbio_call_tool`). A question goes to Orbio, to the web search service Orbio uses, and to the makers of the three models; for a trade, send or strategy, Orbio and the model makers receive the question and Oak's checked facts with no web pages. In every case, Oak leaves your own wallet address out and never sends your keys, chats or web pages your agent read, and Orbio knows the account that pays. They can only warn, the final call stays with you, and three AIs can agree and still be wrong.
+
 ### 9. Names and ID (3 Projects)
 
 Register or link an agent ID, look up a profile or buy and sell .hood names on hood.ag.
@@ -217,7 +219,7 @@ Any Robinhood Chain (`4663`) project can ship opt-in declarative JSON recipes (`
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Oak 0.6.3 bundles **70 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **855 callable tools, 28 listed and 656 default finder entries**.
+Oak 0.6.4 bundles **71 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **859 callable tools, 28 listed and 660 default finder entries**.
 
 FOBO agent-only coins can be launched and bought by registered Oak agents; holders can sell back without an agent identity. Quotes show the local wallet, snipe windows and warnings. Buys and sells work with a daily spending limit; agent-only limit orders are refused.
 
@@ -225,4 +227,4 @@ Hookr agent revenue tokens turn an agent’s income into a token in three separa
 
 QHooks provides six local mainnet read tools and swaps through Oak's checks, exact approvals and chat confirmation. QHooks charges a 1% trading fee; Oak's fee is 0% (0 bps) and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them. Stale, missing and unchecked evidence remains visible in read results.
 
-Auto mode in 0.6.3 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).
+Auto mode in 0.6.4 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).

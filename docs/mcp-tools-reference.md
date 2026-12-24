@@ -1,8 +1,8 @@
 # MCP Tools Reference
 
-Oak Agent Kit (`@oakagentkit/addon`, version 0.6.3) exposes **855 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **44 local lifecycle tools**, and **796 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
+Oak Agent Kit (`@oakagentkit/addon`, version 0.6.4) exposes **859 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **46 local lifecycle tools**, and **798 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
 
-`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **656 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay` and `raeto_hire_job`. A direct call to a closed action still refuses.
+`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **660 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay` and `raeto_hire_job`. A direct call to a closed action still refuses.
 
 On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_checks`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 44 ecosystem modules are mainnet-only.
 
@@ -43,13 +43,13 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
-| `find_tool` | yes | Find any Oak tool. Use 2 to 5 key words, action plus thing ("repay loan", "collect pool fees"), or a project or exact tool name. Says how to call each; an exact name adds full inputs and guide. |
-| `run_tool` | yes | Run an Oak action by the name find_tool gives; same access checks, local guards, preview and exact approvals. Show the summary; oak_execute after the person's yes. |
-| `run_read_tool` | yes | Run an Oak read by the name find_tool gives. Free; most need no agent ID (Roots Report and Acorn do). Rejects actions (use run_tool). |
+| `find_tool` | yes | Find how to call a tool by task, project or exact name. Exact names give full inputs and guide. |
+| `run_tool` | yes | Run an action by name from find_tool with the same checks and approvals. Show the summary; oak_execute after the person's yes. |
+| `run_read_tool` | yes | Free reads from find_tool. Most need no agent ID. Roots Report and Acorn do. Rejects actions. |
 
 ---
 
-## Local Lifecycle Tools (44)
+## Local Lifecycle Tools (46)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -63,12 +63,14 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `borrow` | yes | Borrow against what you hold: venue, market/agent fields, amountIn (base units). Needs existing collateral or credit. Morpho: verified marketId + collateralAssets (wrapNative: true for ETH) supplies it in one yes. No amount: a quarter of the allowance. 0 supplies collateral only. Show the summary; oak_execute after the person's yes. |
 | `repay` | yes | Pay back a loan: venue, market/loan fields, amountIn (base units). Show the summary; oak_execute after the person's yes. |
 | `bridge` | yes | Move money between chains (Relay): chain IDs, token addresses, amount (origin base units). Direction inferred or venue in/out. Show the summary; oak_execute after the person's yes. |
-| `oak_prepare` | yes | Prepare an action: build it and check what it would do, without signing. Oak replies with its summary, action ID and expiry. Show the plain block exactly as Oak gives it (the lines before Technical details), ask for a yes or no, and show the technical details whenever the person asks or anything looks unusual. Wait for yes or no. |
+| `oak_prepare` | yes | Prepare an action: build it and check what it would do, without signing. Oak replies with its summary, action ID and expiry. Show the plain block exactly as Oak gives it (the lines before Technical details), ask for a yes or no, and show the technical details whenever the person asks or anything looks unusual. Wait for yes or no. Cross-check rules share facts and context with Orbio (10¢ estimated limit, Orbio can charge more). Approving the key resumes the check. If declined, ask separately with withoutCrossCheck. |
 | `oak_execute` | yes | Execute a prepared action only after the person says yes to its summary. Use its action ID. Oak checks the action again, checks the spending limit, and signs on this computer. still_sending: still working. Don't retry; read oak_receipts. |
 | `oak_spending_limit` | yes | Set the most this wallet may spend a day, only when the person asks. Raises/removal open the app's form; the typed limit wins. |
 | `oak_auto_mode` | via `run_tool` | Read auto mode status, turn it on or off, or protect a token from sale. Use run_read_tool only for status. Turning on or removing a protected token needs the app confirmation form. Status and off need no identity. Status also shows auto-pay for checks, which only the person changes, in their own terminal. |
 | `oak_auto_range` | via `run_tool` | Keep concentrated UP positions in range without asking each time: status, on, off or check. Off until the person turns it on in the app's confirmation form; off needs no form. A check makes at most one move, in the same pool at the same width, only after the price has left the range. Each move locks in the price change and costs money. Separate from auto mode. Use run_read_tool only for status. Read skill/auto-range first. |
-| `oak_auto_run` | via `run_tool` | Prepare and execute one action on the fixed automatic list inside the daily spending limit; auto mode must already be on. With auto-pay for checks on, also market_buy for a Repo Check, Mini Audit, Post Quantum Check or Skill Safety Scan within the person's own auto-pay limits, even with auto mode off; over a limit, the prepared check needs a yes. Sending money out still asks. Gives a bounded execution receipt; check oak_receipts if still_sending. |
+| `oak_auto_run` | via `run_tool` | Prepare and execute one action on the fixed automatic list inside the daily spending limit; auto mode must already be on. With auto-pay for checks on, also market_buy for a Repo Check, Mini Audit, Post Quantum Check or Skill Safety Scan within the person's own auto-pay limits, even with auto mode off; over a limit, the prepared check needs a yes. Sending money out still asks. Gives a bounded execution receipt; check oak_receipts if still_sending. For a required cross-check add context beside reason. Checkers see your context, Oak’s facts and, for questions, web pages. Quote the person exactly in context.asked. Leave out secrets. |
+| `oak_cross_check` | via `run_tool` | Ask up to three Orbio models about an actionId, strategy or question. Checkers see your context, Oak’s facts and, for questions, web pages. Quote the person exactly in context.asked. Leave out secrets. Include goal and limits for strategies, why for questions. About 1 cent per trade or send, about 2 cents per question or strategy. Oak searches the web for questions. Use Oak’s own tools for live prices. Estimated total limit 10 cents. Never signs. |
+| `oak_cross_check_rule` | via `run_tool` | Show, set or remove rules for sends and trades over a dollar amount. Checkers see your context, Oak’s facts and, for questions, web pages. Quote the person exactly in context.asked. Leave out secrets. Each check shares context externally via Orbio and costs about 1 cent. Estimated limit 10 cents. Weakening a rule needs the app form. |
 | `oak_confirmation` | via `run_read_tool` | Read the decoded terms and unsigned hashes of pending human confirmations in this local process. Cannot approve or sign. No identity needed. |
 | `oak_cleanup_allowances` | yes | Remove leftover permissions to spend your tokens, one yes for all shown. Network fees apply. No identity needed. Show the summary; oak_execute after the person's yes. |
 | `oak_allowances` | via `run_read_tool` | Read current ERC-20 and Permit2 allowances from the local wallet to known Oak spenders at one block. Optional tokens array; defaults include pinned tokens and Beefy wants/shares. Flags token-level default Permit2 approvals separately from wallet permissions; defaults are not wallet-made grants and should not be advised for revocation. Unavailable reads remain unknown. No identity, signing or cleanup. |
@@ -104,7 +106,7 @@ Finder routes for these registrations
 
 ---
 
-## 45 Ecosystem Project Modules (796 Tools)
+## 45 Ecosystem Project Modules (798 Tools)
 
 ### 1. KyberSwap (0)
 
@@ -398,7 +400,7 @@ Finder routes for these registrations
 | `pons_trades` | via `run_read_tool` | Read a Pons launch's curve buys and sells and graduated v4 pool trades from on-chain events in a bounded block window; graduated trades are pool totals (pool deltas, not wallet receipts) and the trader may be a router. |
 | `pons_profile` | via `run_read_tool` | Read a wallet's Pons profile text (untrusted) and the launches it created. |
 
-### 17. Orbio (21)
+### 17. Orbio (23)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -423,6 +425,8 @@ Finder routes for these registrations
 | `orbio_account` | via `run_read_tool` | Connect directly to Orbio servers at api.orbio.so: derive this wallet's Orbio API key from a signed key message (a person approves the signature) and read its balance and limits; the key is never shown or sent to the Oak server. |
 | `orbio_rotate_key` | via `run_tool` | Connect directly to Orbio servers at api.orbio.so: rotate this wallet's Orbio API key to a higher epoch (a person approves the signature); the first request with it retires every lower epoch. |
 | `orbio_swap_quote` | via `run_read_tool` | Read an Orbio swap quote for ORBIO, ETH or USDG from api.orbio.so; it only quotes, and nothing is built or signed beyond the wallet-key message. |
+| `orbio_chat` | via `run_tool` | Ask one text model through Orbio. After key approval this spends activated CREDIT without asking again. maxCost limits the estimate. Orbio can charge more. Omit secrets. |
+| `orbio_call_tool` | via `run_tool` | Run one of 12 listed Orbio tools with a maxCost in CREDIT. After key approval this spends activated credit without asking again. Omit secrets. |
 
 ### 18. HoodLock (21)
 

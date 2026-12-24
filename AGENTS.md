@@ -29,9 +29,9 @@ Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_
 
 - **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Mainnet has 855 callable tools across 45 projects, with 28 listed and 656 entries in the default finder. Testnet has 47 callable tools, with 18 listed.
+Mainnet has 859 callable tools across 45 projects, with 28 listed and 660 entries in the default finder. Testnet has 47 callable tools, with 18 listed.
 
-Version 0.6.3 bundles 70 playbooks; playbook support adds no tool-backed project to the 45-project catalog.
+Version 0.6.4 bundles 71 playbooks; playbook support adds no tool-backed project to the 45-project catalog.
 
 ## Working in this repository
 
@@ -40,7 +40,7 @@ Version 0.6.3 bundles 70 playbooks; playbook support adds no tool-backed project
 - Examples are Node.js 22 under [examples/](examples/README.md); their tests use fixture data and do not send real transactions.
 - Report vulnerabilities privately through [SECURITY.md](SECURITY.md), never in a public issue.
 
-## Auto mode in 0.6.3
+## Auto mode in 0.6.4
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 24-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 
