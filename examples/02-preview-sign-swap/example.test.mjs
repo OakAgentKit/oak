@@ -74,7 +74,10 @@ for (const [label, overrides, pattern] of [
     } });
     try {
       await assert.rejects(previewSwap(connection.client, {}, { show, confirm: () => assert.fail('must not confirm') }), pattern);
-      assert.ok(calls.every(call => ['find_token', 'quote', 'uniswap_pools', 'uniswap_quote', 'price', 'swap', 'preview'].includes(call.name)));
+      // After a failed trial run Oak builds the next route once. That is still only preparation: no question, no signature.
+      const nextRoute = calls.filter(call => call.name === 'uniswap_swap').length;
+      assert.equal(nextRoute, label === 'simulation failure' ? 1 : 0);
+      assert.ok(calls.every(call => ['find_token', 'quote', 'uniswap_pools', 'uniswap_quote', 'price', 'swap', 'preview', 'uniswap_swap'].includes(call.name)));
       assert.ok(toolCalls.every(call => call.name !== 'oak_execute'));
       assert.deepEqual(senderCalls, [], 'invalid routes and failed simulations never reach the sender');
       assert.deepEqual(signingCalls, []);

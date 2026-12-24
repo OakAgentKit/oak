@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.4 — 2026-12-24
+
+- [Added] Cross-check. Ask anything important, and three AIs from different makers look at it through Orbio. Say "cross-check this with three other AIs" for a question, a strategy, or a trade or send you have prepared (`oak_cross_check`). It is good for facts, news and research. For live prices and pool numbers, Oak has its own tools.
+- [Added] For a question, Oak searches the web once, picks five pages at most, and gives all three the same pages. Each answers on its own. If one model has no capacity, Oak asks one from another maker and shows who answered. If the search is unavailable, the three answer from what they know, and Oak says so.
+- [Added] You see every answer, what would prove it wrong, and the site it rests on. The link shown always comes from Oak's search, never from an AI. For a trade, a send or a strategy, the three never see a web page or chat on purpose, because a page can carry planted instructions. There they get the facts Oak checked and what you asked for in your own words, and each says it fits, says stop, or names what it would need to know. They can only warn. They cannot sign, send or change anything, and the final call stays with you.
+- [Added] Set a rule such as "always for sends over 500 dollars" (`oak_cross_check_rule`). Your agent can switch it on or make it stricter. Making it looser or switching it off needs your confirmation box. In auto mode Oak goes ahead only if nobody says stop and at least two say it fits. Otherwise it asks you.
+- [Added] Every check leaves a private record on your computer: the exact question, each answer and what it cost. Its fingerprint goes into Oak's receipt log. Where Oak stamps that log on the chain, which it does for some swaps, the stamp covers it too. This shows what was asked and answered. It does not prove an answer right, and three AIs can agree and still be wrong.
+- [Added] A check costs about 1 cent for a trade or a send, and about 2 cents for a question or a strategy. Oak does not start a check that it expects to cost more than 10 cents, and stops paid questions if Orbio ever charges more than agreed. It is paid from your Orbio credit, which you can buy with USDG through Oak. Once per session Oak asks for your yes to use that credit. A question goes to Orbio, to the web search service Orbio uses, and to the makers of the three models, without your own wallet address.
+- [Added] Your agent can also ask one AI model directly or use one of twelve Orbio tools, such as web search, with a price limit on every call (`orbio_chat`, `orbio_call_tool`).
+- [Fixed] More coins can be sold and sent. Some coins set a permission in their own code, and Oak used to refuse them. Oak now recognises this for any coin and still limits each trade to the exact amount.
+- [Improved] If the best route cannot be used, Oak takes the next one and tells you in the summary before you say yes.
+- [Improved] If Oak stops a swap after your yes, it now says why.
+- [Fixed] Turning your own WETH into ETH inside a plan is no longer called a payment to another wallet.
+- [Changed] Mainnet has 859 callable tools (28 listed) across 45 projects, with 660 default finder entries, 742 hosted tools and 71 bundled playbook resources. Testnet has 47 callable tools (18 listed).
+
 ## 0.6.3 — 2026-12-22
 
 - [Added] Oak can move an UP position back into range for you. Tell your agent "keep my UP pools in range by yourself". Once you turn it on, Oak does it without asking again. The position stays in the same pool at the same width, centred on the current price, and is staked again only if it was staked. UP owed by that position is collected on the way.
