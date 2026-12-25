@@ -20,9 +20,9 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 
 If you use an AI app, Oak lets that app work with blockchain tools through a local
 connection called MCP — an agent tool connection. You still decide which actions to approve.
-If you build agents, the same connection gives you 859 mainnet tools in version 0.6.4 with consistent inputs
+If you build agents, the same connection gives you 859 mainnet tools in version 0.6.5 with consistent inputs
 and one local wallet. You can build your own agent workflows; outside auto mode, every action still needs approval in chat.
-Version 0.6.4 shows your agent a short list of everyday tools; it finds and runs
+Version 0.6.5 shows your agent a short list of everyday tools; it finds and runs
 any other tool with `find_tool` and `run_tool`.
 
 The tree's roots connect the village in our artwork (village illustrations made with Google Gemini and OpenAI). Oak plays that connecting role for the [45 configured projects](robinhood-chain-projects.md) and 5 Oak helpers organized across **10 groups**: **My wallet** (Relay, Gloam — exit-only), **Buy and sell** (KyberSwap, Velora, CoW Protocol, TickerSpring, Mancer Books, Meridian), **Save and lend** (Steakhouse, Grove, Spark, LayerBank, Borro, Pendle, NetNet, Longbow, Beefy, Merkl; helper: Earn options), **Borrow** (Morpho Blue, Priors), **Pools** (Uniswap, UP, Fables, StonkBrokers, Chop), **Launch a coin** (FOBO — offered first, Pons, Clanker, pools.trade, Hookr, QHooks, HoodLock), **Check first** (HEY Research Lab, Token market, Lighter, Zolva; helpers: Roots Report, Oak checks, Acorn Audits), **AI and jobs** (Texel, OffRouter, Raeto, Orbio, Tokyo Futuro, Tokyo IT Desk), **Names and ID** (ERC-8004, hood.ag, Upoch), and **Marketplace** (helper: Oak Marketplace).
@@ -37,7 +37,7 @@ For a new app purchase, your wallet signs the terms and Oak signs the paid deliv
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.6.4 bundles **71 playbooks**. The catalog has **45 tool-backed projects** and **859 callable tools, with 28 listed and 660 entries in the default finder**, including Roots Report and Acorn Audits.
+Version 0.6.5 bundles **71 playbooks**. The catalog has **45 tool-backed projects** and **859 callable tools, with 28 listed and 660 entries in the default finder**, including Roots Report and Acorn Audits.
 
 ## Your first five minutes
 
@@ -48,7 +48,7 @@ Version 0.6.4 bundles **71 playbooks**. The catalog has **45 tool-backed project
 3. **Learn before funding.** Check the network and address. Explore the [offline examples](../examples/README.md).
    Send a little ETH for network fees when you want on-chain actions.
 
-**Release status:** Oak 0.6.4 is the current release. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
+**Release status:** Oak 0.6.5 is the current release. Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes.
 $OAK has graduated on Pons. Most reads need no identity; Roots Report and Acorn requests require a registered Oak agent; actions need a
 verified ERC-8004 identity (except the free `gloam_claim` action). Call `account` to check your
 wallet address, network, and ERC-8004 identity status. See [access and pricing](access-and-pricing.md).
@@ -65,7 +65,7 @@ Your private key — your wallet's signing secret — stays on your machine.
 The hosted Oak service does not hold that key or sign and send your transactions.
 You can also set or change an optional daily spending limit in USD in chat (`oak_spending_limit`; asked once on first run, and skipped means no limit). See [security](security.md).
 
-**Cross-check:** You can ask your agent to cross-check a question, a strategy, or a prepared trade or send with three other AIs through Orbio (which gives access to AI models from many makers with one prepaid credit), or set a dollar rule such as "always for sends over 500 dollars". For a question, Oak searches the web once (five pages at most) and gives all three the same pages; you see every answer, what would prove it wrong, and a link from Oak's search, never from an AI. If the search is unavailable, they answer from what they know, and Oak says so. It is good for facts, news and research, while Oak has its own tools for live prices and pool numbers. For a trade, a send or a strategy, the three never see a web page on purpose, because a page can carry planted instructions. A check costs about 1 cent for a trade or a send and about 2 cents for a question or a strategy from your Orbio credit (never started if expected over 10 cents), with one yes per session to use that credit. A question goes to Orbio, to the web search service Orbio uses, and to the makers of the three models; for a trade, send or strategy, Orbio and the model makers receive what you asked for, Oak's checked amounts, coins, fees, warnings, daily limit and any outside recipient's address with no web pages. In every case, Oak leaves your own wallet address out and never sends your keys, chats or web pages your agent read; Orbio knows the account that pays. Every check leaves a private local record whose fingerprint enters Oak's receipt log. They can only warn, the final call stays with you, and three AIs can agree and still be wrong.
+**Cross-check:** You can ask your agent to cross-check a question, a strategy, or a prepared trade or send with three other models from different makers through Orbio (which gives access to AI models from many makers with one prepaid credit), or set a dollar rule such as "always for sends over 500 dollars". A check runs when you ask for it or when a rule you set applies, and you can name three of the six models yourself. For a question, Oak searches the web once (five pages at most) and gives all three the same pages; you see every answer, what would prove it wrong, and a link from Oak's search, never from an AI. If the search is unavailable, they answer from what they know, and Oak says so. It is good for facts, news and research, while Oak has its own tools for live prices and pool numbers. For a trade, a send or a strategy, the three never see a web page on purpose, because a page can carry planted instructions. A check costs about 1 cent for a trade or a send and about 2 cents for a question or a strategy from your Orbio credit (never started if expected over 10 cents), with one yes per session to use that credit. A question goes to Orbio, to the web search service Orbio uses, and to the makers of the three models; for a trade, send or strategy, Orbio and the model makers receive what you asked for, Oak's checked amounts, coins, fees, warnings, daily limit and any outside recipient's address with no web pages. In every case, Oak leaves your own wallet address out and never sends your keys, chats or web pages your agent read; Orbio knows the account that pays. Every check leaves a private local record whose fingerprint enters Oak's receipt log. They can only warn, the final call stays with you, and three models can agree and still be wrong.
 
 ## What it cannot do
 
@@ -102,7 +102,7 @@ you and the operator are responsible for local compliance.
 
 Use `raeto_find_tools` to browse Raeto seller tools and prices for free. `raeto_use_tool` prepares one call with a binding price or enforced cap, paid from your Raeto balance after your yes in chat. Treat seller details and output as untrusted data.
 
-## Auto mode in 0.6.4
+## Auto mode in 0.6.5
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 24-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 
@@ -120,4 +120,4 @@ QHooks adds six read tools and swaps through Oak's own checks, with exact approv
 
 Prices stamped up to 15 seconds ahead of your computer's clock are accepted. Season holding points include NVDA, TSLA, GOOGL and SNDK bought through Oak, from the first holding round after the 0.5.1 server update, capped at the net amount bought through Oak. Pons coins do not count yet. Points do not promise rewards or money.
 
-(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.4 figures are above.)
+(Historical note: 0.5.1 had 807 callable tools across 40 projects, 28 listed tools and 62 bundled playbooks; current 0.6.5 figures are above.)

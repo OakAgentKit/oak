@@ -1,6 +1,6 @@
 # Oak receipt format and verification
 
-Oak 0.6.4 · Robinhood Chain mainnet (4663)
+Oak 0.6.5 · Robinhood Chain mainnet (4663)
 
 A receipt lets you check who signed, what was paid and whether the supplied files match. A later transaction from the same wallet can stamp the receipt by recording a fingerprint of the log. You can check it without a wallet or shop account. Builders can [implement the checks](#how-to-return-the-four-results) without Oak.
 
