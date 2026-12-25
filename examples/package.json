@@ -24,7 +24,7 @@
     "portfolio": "node 03-portfolio-agent/index.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@oakagentkit/addon": "0.6.5",
     "@oakagentkit/core": "0.6.5"
   }
