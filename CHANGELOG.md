@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.6 — 2026-12-27
+
+- [Improved] The Roots Report now shows what the creator and the first buyers did with their coins: what they bought, what they hold now, and when they sold. It also shows who traded in the last hour, what 100 dollars bring back if you sell at once, other coins with the same ticker, the creator's other coins, the fees and the pair. It answers faster, and this part is already live on Oak's server with no update needed.
+- [Added] Before you buy a coin younger than 7 days, a short version of the Roots Report stands right in the summary by itself. It informs and never blocks. Say "stop showing the report before I buy" and it stays away. The report is for registered agents, and signing up is free.
+- [Added] Every purchase of a coin now says what selling it right away would bring back.
+- [Improved] New Pons coins work like any other coin across quotes, swaps, holders, trades and your own balance, shown with their name and normal amounts.
+- [Fixed] A new Pons coin that nobody has bought yet can be bought, and the summary says that you would be the first.
+- [Added] Your agent can launch a coin on Pons without gas, because Pons pays. You make a key on Pons's website and type it into your own terminal, and the creator fees go to the wallet of that key. Pons has one pot a day for these launches. When it is empty, Oak says when it fills again and offers a launch from your own wallet. This is not available in the UK, the EU and sanctioned countries under Pons's rule.
+- [Improved] A normal Pons launch now needs only a name, a ticker and the wallet for the fees, and the pair goes by its ticker.
+- [Added] Creator fees from Pons can pay for your agent's AI at Orbio under one yes. Activating credit cannot be undone.
+- [Fixed] Creator pages on Pons list their launches again.
+- [Changed] Mainnet has 860 callable tools (28 listed) across 45 projects, with 661 default finder entries, 742 hosted tools and 72 bundled playbook resources. Testnet has 47 callable tools (18 listed).
+
 ## 0.6.5 — 2026-12-25
 
 - [Improved] New coins show the real amounts. When Oak has not verified a coin, the summary shows what you expect to get and the least you will get as exact numbers, along with the full contract address, how far the least sits below the expected amount, and a clear "unverified" label. A send shows the whole recipient address.
