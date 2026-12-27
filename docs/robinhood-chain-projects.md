@@ -1,6 +1,6 @@
 # Robinhood Chain Ecosystem Projects (45 Configured Modules)
 
-Oak Agent Kit (`@oakagentkit/addon` 0.6.5) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
+Oak Agent Kit (`@oakagentkit/addon` 0.6.6) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
 
 The project count includes local FOBO, Texel, UP, Tokyo IT Desk, QHooks, OffRouter, Fables, Zolva, CoW Protocol, Token market, and Mancer Books and excludes Oak’s five helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Mancer counts once because it also has two Books tools. Gloam is exit-only in Oak (deposits and new payments are closed; status, claim and cash-out remain for existing notes).
 
@@ -189,8 +189,8 @@ Browse Oak's downloads and paid checks, review purchases and set up what you bou
 ### Oak Helpers
 
 - **Earn options (`earn_options`):** Read-only comparison across LayerBank, Pendle, and Borro savings options.
-- **Roots Report (`roots_report`):** Ask your agent to check a coin before you buy. It reads who bought in the first 30 seconds, who funded the creator and early buyers, linked wallets, whether the coin's own pool gives a price to sell it, the sell fee, the creator's share, how holdings are spread and who holds the liquidity, each with a reference point. It gives facts and context, never a verdict or advice, and says plainly what it couldn't check. Free for registered Oak agents.
-- **Oak checks (`oak_checks`):** Opt-in, read-only token, contract and call checks (off until you turn them on or ask for one).
+- **Roots Report (`roots_report`):** Ask your agent to check a coin before you buy. It shows what the creator and the first buyers bought, what they hold now and when they sold, who traded in the last hour, what 100 dollars bring back if you sell at once, other coins with the same ticker, the creator's other coins, linked holders, who holds the liquidity, the fees and the pair, each with a reference point. It gives facts and context, never a verdict or advice, and says plainly what it couldn't check. Free for registered Oak agents, and signing up is free. Before you buy a coin younger than 7 days, a short version stands in the summary by itself and never blocks; say "stop showing the report before I buy" and it stays away.
+- **Oak checks (`oak_checks`):** Opt-in, read-only token, contract and call checks (off until you turn them on or ask for one). Also controls the switch to stop or restore the short Roots Report shown before buying a coin younger than 7 days; every purchase still says what selling it right away would bring back.
 - **Acorn Audits (`acorn_request`):** Prepare a request for a Sapling Review ($49 per scan, up to 1,000 lines) or a Heartwood Audit (from $299, quoted). These are automated scans, never a person’s review. Include the target and optional chain; Oak gives the Sapling Review confirmation and USDG payment instructions. Send it to support@oakagentkit.org or message @OakAgentKit on X. Built by Oak Agent Kit.
 - **Oak Marketplace (`market_browse`, `market_buy`, `market_setup`):** Browse Oak's downloadable skills, workflows and setups (paid in USDG, ETH, or `$OAK` at 10% off burned to `0x0000…dEaD`; never USDC) and four automated paid checks (Repo Check $1, Skill Safety Scan $0.05, Post Quantum Check $0.05, Prompt Injection Test $1; USDG in Oak chat, or available USDG on Robinhood Chain and USDC on Arc or Base on web pages and outside agents over x402). For code facts, give Repo Check a public GitHub link; it lists facts you can verify yourself. For an audit, a Sapling Review tests each finding, and a Heartwood Audit adds formal checks of key rules (your agent prepares the request with `acorn_request`). Public links and public addresses only for code checks; no uploads. Oak uses no vendor logos on listings.
 
@@ -219,7 +219,7 @@ Any Robinhood Chain (`4663`) project can ship opt-in declarative JSON recipes (`
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Oak 0.6.5 bundles **71 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **859 callable tools, 28 listed and 660 default finder entries**.
+Oak 0.6.6 bundles **72 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **860 callable tools, 28 listed and 661 default finder entries**.
 
 FOBO agent-only coins can be launched and bought by registered Oak agents; holders can sell back without an agent identity. Quotes show the local wallet, snipe windows and warnings. Buys and sells work with a daily spending limit; agent-only limit orders are refused.
 
@@ -227,4 +227,4 @@ Hookr agent revenue tokens turn an agent’s income into a token in three separa
 
 QHooks provides six local mainnet read tools and swaps through Oak's checks, exact approvals and chat confirmation. QHooks charges a 1% trading fee; Oak's fee is 0% (0 bps) and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them. Stale, missing and unchecked evidence remains visible in read results.
 
-Auto mode in 0.6.5 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).
+Auto mode in 0.6.6 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).
