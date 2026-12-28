@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.7 — 2026-12-28
+
+- [Improved] Ask what a wallet holds to see its ETH, coins and stock tokens. Since December 28, 2026, everyone can do this through Oak’s server without an update.
+- [Improved] Ask what you own or which rewards you can collect. Your balances are there on the first try, and Oak says what it is still reading.
+- [Improved] See the newest coins on Clanker again and browse the full lists from TickerSpring, QHooks and Raeto.
+- [Improved] If a partner’s service is down, Oak tells you which information it couldn’t get.
+- [Changed] Mainnet has 860 callable tools across 45 projects, with 28 listed, 660 in the default finder and 742 hosted. Testnet has 47 callable tools, with 18 listed, 47 in the finder and 28 hosted. Both networks include 72 playbook resources.
+
 ## 0.6.6 — 2026-12-27
 
 - [Improved] The Roots Report now shows what the creator and the first buyers did with their coins: what they bought, what they hold now, and when they sold. It also shows who traded in the last hour, what 100 dollars bring back if you sell at once, other coins with the same ticker, the creator's other coins, the fees and the pair. It answers faster, and this part is already live on Oak's server with no update needed.

@@ -15,7 +15,7 @@ Oak is independent and is not affiliated with Robinhood Chain or its operator.
 [![npm](https://img.shields.io/npm/v/@oakagentkit/addon?label=%40oakagentkit%2Faddon&color=062F27)](https://www.npmjs.com/package/@oakagentkit/addon)
 [![License: MIT](https://img.shields.io/badge/license-MIT-062F27)](LICENSE)
 
-**Version 0.6.6 is the current release** for `@oakagentkit/core` and
+**Version 0.6.7 is the current release** for `@oakagentkit/core` and
 `@oakagentkit/addon`, plus the optional `@oakagentkit/gloam` engine. See the [changelog](CHANGELOG.md) for release details.
 Browse skills, kits and paid checks in the [Marketplace](https://oakagentkit.org/market), and use the tool finder to see related routes together.
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Mainnet uses the [deployed contracts](contracts/deployments/README.md).
@@ -24,16 +24,12 @@ Oak has no subscription; reads are free, and some actions carry an Oak fee, alwa
 [Tool reference](docs/mcp-tools-reference.md) · [Security](docs/security.md) ·
 [Access and fees](docs/access-and-pricing.md)
 
-## Oak 0.6.6
+## Oak 0.6.7
 
-- **Know a coin before you buy it:** The Roots Report shows what the creator and the first buyers did with their coins: what they bought, what they hold now, and when they sold. It also shows who traded in the last hour, what 100 dollars bring back if you sell at once, other coins with the same ticker, the creator's other coins, the fees and the pair. It answers faster, and this part is already live on Oak's server with no update needed. Before you buy a coin younger than 7 days, a short version stands in the summary by itself. It informs and never blocks, and you can say "stop showing the report before I buy" so it stays away. The report is for registered agents, and signing up is free. Every purchase of a coin also says what selling it right away would bring back.
-- **New Pons coins and simpler launches:** New Pons coins work like any other coin across quotes, swaps, holders, trades and your own balance, with their name and normal amounts. Creator pages on Pons list their launches again. A normal Pons launch needs only a name, a ticker and the wallet for the fees, and the pair goes by its ticker. Your agent can also launch a coin on Pons without gas, because Pons pays: you make a key on Pons's website and type it into your own terminal, and the creator fees go to the wallet of that key. Pons has one pot a day for this. When it is empty, Oak says when it fills again and offers a launch from your own wallet. Not available in the UK, the EU and sanctioned countries under Pons's rule.
-- **Pay for your agent's AI with creator fees:** Creator fees from Pons can pay for your agent's AI at Orbio under one yes. Activating credit cannot be undone.
-- **Know what's inside before you say yes:** For a coin Oak has not verified, the summary shows how much you get, the least you get and the full contract address. It tells you in plain words when a trade pays less than the market price. A send shows the whole address, and a bad record of the recipient stands right there. Oak's check of past permissions now covers PancakeSwap's Permit2 too.
-- **Cross-check:** Ask anything important and get three models from different makers to look at it through Orbio, which gives access to AI models from many makers with one prepaid credit. A check runs when you ask for it or when a rule you set applies, and you can name three of the six models yourself. Say "cross-check this with three other models" for a question, a strategy, or a prepared trade or send, or set a dollar rule such as "always for sends over 500 dollars". For a question, Oak searches the web once (five pages at most) and gives all three the same pages; you see every answer, what would prove it wrong, and a link from Oak's search, never from an AI. If the search is unavailable, they answer from what they know, and Oak says so. It is good for facts, news and research, while Oak has its own tools for live prices and pool numbers. For a trade, a send or a strategy, the three never see a web page on purpose, because a page can carry planted instructions. A check costs about 1 cent for a trade or a send and about 2 cents for a question or a strategy (never started if expected over 10 cents), leaves a private local record whose fingerprint enters Oak's receipt log, and can only warn. The final call stays with you, and three models can agree and still be wrong.
-- Your agent can also ask one AI model directly or use one of twelve Orbio tools, such as web search, with a price limit on every call.
-- More coins can be sold and sent, unusable top routes fall back to the next route in the summary before your yes, post-yes swap stops explain why, and unwrapping your own WETH inside a plan is no longer called a payment to another wallet.
-- Ask your agent to keep your UP pools in range by itself, say "claim all my UP" to collect from up to 20 staked pools with one yes, or ask how your UP positions are doing. See the rule below.
+- Ask what a wallet holds to see its ETH, coins and stock tokens. Since December 28, 2026, everyone can do this through Oak’s server without an update.
+- Ask what you own or which rewards you can collect. Your balances are there on the first try, and Oak says what it is still reading.
+- See the newest coins on Clanker again and browse the full lists from TickerSpring, QHooks and Raeto.
+- If a partner’s service is down, Oak tells you which information it couldn’t get.
 
 Auto range is off until you turn it on in a confirmation box, or with `oak auto-range on --daily-stop <percent> --i-understand` in your own terminal. Then Oak can move a concentrated UP position without asking again: same pool, same width, centred on the current price. It moves a position only after the price has left the range. Each move locks in the price change and costs money. In our tests it did best on small positions, about even around 1,000 dollars, and worse than simply holding at 5,000. It stays off until you turn it on. Oak promises no gain. It checks only when your app wakes your agent. Its daily stop limits move costs, not losses from a falling price.
 
@@ -43,13 +39,17 @@ You can also ask for a receipt for any finished Tokyo Futuro job. Ask your agent
 
 You decide whether to send it. To keep the preview out of chat, run `oak receipts export bundle <code>` in your terminal. Review the intervening rows and notes before sharing. A recipient can run `oak verify <bundle.json>` without a wallet. Hand over permitted files separately for the content check. The RPC provider can correlate the public lookups. See [Receipt format and verification](docs/receipt-format.md).
 
-Upgrade every app that uses the same Oak folder together, including pinned MCP commands. Restart each app and check `oak --version`. Oak 0.6.6 reads earlier receipts. Once a link or result row from 0.6.2 or later enters the log, 0.6.0 and 0.6.1 cannot read it or reliably resume signing. Keep the log intact and use a compatible reader and writer.
+Upgrade every app that uses the same Oak folder together, including pinned MCP commands. Restart each app and check `oak --version`. Oak 0.6.7 reads earlier receipts. Once a link or result row from 0.6.2 or later enters the log, 0.6.0 and 0.6.1 cannot read it or reliably resume signing. Keep the log intact and use a compatible reader and writer.
 
 If `quote` says “No swap route offered”, keep the reason. Incomplete pool discovery or a venue timeout leaves liquidity unknown. Retry the read later. If tracing is unavailable, use a tracing RPC. Check the chain, token addresses and base units before changing the request. Get a fresh quote and approval when terms expire. If a submission may have gone through, check `oak_receipts` before retrying.
 
 Tokyo Futuro payers and workers can [check both sides of a job](docs/receipt-format.md#paired-job-example) with a separate report. Each wallet needs its own later stamp.
 
-Mainnet has 860 callable tools (28 listed) across 45 projects, with 661 default finder entries, 742 hosted tools and 72 bundled playbook resources. Testnet has 47 callable tools (18 listed). See the [changelog](CHANGELOG.md) for the changes.
+Mainnet has 860 callable tools (28 listed) across 45 projects, with 660 default finder entries, 742 hosted tools and 72 bundled playbook resources. Testnet has 47 callable tools (18 listed). See the [changelog](CHANGELOG.md) for the changes.
+
+## Oak 0.6.6
+
+See the [0.6.6 changelog](CHANGELOG.md#066--2026-12-27).
 
 ## Oak 0.6.5
 
@@ -149,11 +149,11 @@ You need Node.js **22.12.0 or newer**, npm and an MCP client.
 Run these commands in your terminal:
 
 ```sh
-npm install -g @oakagentkit/addon@0.6.6
+npm install -g @oakagentkit/addon@0.6.7
 oak --version
 ```
 
-Version 0.6.6 is the current release.
+Version 0.6.7 is the current release.
 Run `oak --version` to check your installed version.
 
 ## Connect your agent
@@ -181,7 +181,7 @@ Alternatively, use the [Claude Code plugin](docs/client-setup/claude-code.md):
 /plugin install oak@oak-agent-kit
 ```
 
-The plugin runs `npx -y @oakagentkit/addon@0.6.6 mcp`; it does not need a global
+The plugin runs `npx -y @oakagentkit/addon@0.6.7 mcp`; it does not need a global
 Oak install. Restart Claude Code and check `/mcp` for `plugin:oak:oak`.
 
 ### Codex
@@ -210,9 +210,9 @@ configuration in `.cursor/mcp.json`:
 }
 ```
 
-[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjYuNiIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.6.6%2522%252C%2522mcp%2522%255D%257D)
+[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjYuNyIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.6.7%2522%252C%2522mcp%2522%255D%257D)
 
-These shortcuts run the pinned 0.6.6 package through `npx`.
+These shortcuts run the pinned 0.6.7 package through `npx`.
 [Cursor guide](docs/client-setup/cursor.md) ·
 [Claude Desktop](docs/client-setup/claude-desktop.md) ·
 [Other clients](docs/client-setup/generic-mcp.md)
@@ -265,7 +265,7 @@ Oak Marketplace (`https://oakagentkit.org/market`) offers downloadable skills, w
 
 Oak's catalog covers 45 projects and Oak's helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Mancer counts once because it also has two Books tools.
 
-The catalog has **860 mainnet tools** and **47 testnet tools**. Your agent sees 28 core tools on mainnet, or 18 on testnet, in `tools/list`, plus installed recipes. The default `find_tool` catalog has 661 mainnet entries and 47 testnet entries. Search by task, then call `run_read_tool` for reads or `run_tool` for actions. Search can find `oak_quantum_check`, a read-only check of whether a wallet’s `secp256k1` public key is already visible on Robinhood Chain, and five unlisted multi-step skills (`take_out`, `stock_basket`, `safety_net`, `push_floor` and `loop`).
+The catalog has **860 mainnet tools** and **47 testnet tools**. Your agent sees 28 core tools on mainnet, or 18 on testnet, in `tools/list`, plus installed recipes. The default `find_tool` catalog has 660 mainnet entries and 47 testnet entries. Search by task, then call `run_read_tool` for reads or `run_tool` for actions. Search can find `oak_quantum_check`, a read-only check of whether a wallet’s `secp256k1` public key is already visible on Robinhood Chain, and five unlisted multi-step skills (`take_out`, `stock_basket`, `safety_net`, `push_floor` and `loop`).
 The [tool reference](docs/mcp-tools-reference.md) lists every tool and its inputs.
 The [project guide](docs/robinhood-chain-projects.md) explains each integration.
 
@@ -303,7 +303,7 @@ QHooks adds six read tools and swaps through Oak's own checks, with exact approv
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Version 0.6.6 bundles **72 playbooks**. The catalog has **45 projects** and **860 callable tools, with 28 listed and 661 entries in the default finder**, including Roots Report and Acorn Audits.
+Version 0.6.7 bundles **72 playbooks**. The catalog has **45 projects** and **860 callable tools, with 28 listed and 660 entries in the default finder**, including Roots Report and Acorn Audits.
 
 ## Access and fees
 
@@ -380,7 +380,7 @@ The [offline examples](examples/README.md) run with fixture data.
 Gloam deposits and payments are closed in Oak. If you hold existing Gloam notes, install the optional engine beside the add-on to check status, claim or cash out:
 
 ```sh
-npx -y -p @oakagentkit/addon@0.6.6 -p @oakagentkit/gloam@0.6.6 oak mcp
+npx -y -p @oakagentkit/addon@0.6.7 -p @oakagentkit/gloam@0.6.7 oak mcp
 ```
 
 The default MCP command keeps the add-on alone. Status (`gloam_status`), claim (`gloam_claim`) and cash-out (`gloam_cash_out`) still work for existing notes; new deposits and payments are closed. Claim and cash-out make proofs locally for Gloam's relay; every action requires human confirmation, including free claims. Never paste a note or key into an agent. Back up Gloam notes with `oak export` in your own terminal; backups cover only the notes present when made.

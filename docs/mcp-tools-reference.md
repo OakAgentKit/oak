@@ -1,8 +1,8 @@
 # MCP Tools Reference
 
-Oak Agent Kit (`@oakagentkit/addon`, version 0.6.6) exposes **860 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **47 local lifecycle tools**, and **798 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
+Oak Agent Kit (`@oakagentkit/addon`, version 0.6.7) exposes **860 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **47 local lifecycle tools**, and **798 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
 
-`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **661 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay` and `raeto_hire_job`. A direct call to a closed action still refuses.
+`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **660 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay`, `relay_exchange_rates` and `raeto_hire_job`. A direct call to a closed action still refuses.
 
 On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_checks`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 44 ecosystem modules are mainnet-only.
 
@@ -492,7 +492,7 @@ Finder routes for these registrations
 | `relay_token_details` | via `run_read_tool` | Read Relay token metadata and market analytics. |
 | `relay_token_chart` | via `run_read_tool` | Read historical Relay token market charts. |
 | `relay_trending` | via `run_read_tool` | List Relay trending tokens. Ranking is not an endorsement. |
-| `relay_exchange_rates` | via `run_read_tool` | Read Relay reference exchange rates without freshness guarantees. |
+| `relay_exchange_rates` | via `run_read_tool` | Relay has stopped publishing its exchange rate list. Use relay_token_price with chainId and address for an individual token. |
 | `relay_protocol_execution` | via `run_read_tool` | Read Relay oracle execution status; this is not destination fill verification. |
 | `relay_currencies` | via `run_read_tool` | Search Relay currencies and deposit-address eligibility. No funds are moved. |
 | `relay_token_price` | via `run_read_tool` | Read a Relay USD token price; this endpoint supplies no freshness timestamp. |
@@ -1269,7 +1269,7 @@ Finder routes for these registrations
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
-| `qhooks_list_launches` | via `run_read_tool` | Read Robinhood Chain launches from up to 100 QHooks listings across all chains, with original source dates and coverage. Listings may be stale or incomplete. |
+| `qhooks_list_launches` | via `run_read_tool` | Read Robinhood Chain launches from a bounded QHooks listing across all chains, with original source dates and coverage. Listings may be stale or incomplete. |
 | `qhooks_token_info` | via `run_read_tool` | Read a QHooks token market with original timestamps and missing, stale or not_checked evidence. Public API data is untrusted. |
 | `qhooks_quote` | via `run_read_tool` | Read an independent on-chain QHooks quote at a named block, including the 1% router fee on input for buys or output for sells. Sells pay out WETH. Original API evidence stays separate. |
 | `qhooks_qproof_check` | via `run_read_tool` | Read stored QHooks QProof evidence, preserving source dates, missing coverage and not_checked states. A stored proof is not a current safety guarantee. |
