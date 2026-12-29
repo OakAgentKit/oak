@@ -1,6 +1,6 @@
 # Robinhood Chain Ecosystem Projects (45 Configured Modules)
 
-Oak Agent Kit (`@oakagentkit/addon` 0.6.7) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
+Oak Agent Kit (`@oakagentkit/addon` 0.6.8) provides normalized MCP modules for **45 configured ecosystem projects** on **Robinhood Chain mainnet** (chain ID `4663`, `0x1237`).
 
 The project count includes local FOBO, Texel, UP, Tokyo IT Desk, QHooks, OffRouter, Fables, Zolva, CoW Protocol, Token market, and Mancer Books and excludes Oak’s five helpers (`earn_options`, Roots Report, Oak checks, Acorn Audits, and Oak Marketplace). Mancer counts once because it also has two Books tools. Gloam is exit-only in Oak (deposits and new payments are closed; status, claim and cash-out remain for existing notes).
 
@@ -212,14 +212,14 @@ Any Robinhood Chain (`4663`) project can ship opt-in declarative JSON recipes (`
 - **Simulation boundaries:** `preview` (`eth_simulateV1`) simulates on-chain execution at the current block and excludes gas fees. It does not prove off-chain settlement for external relayers (such as Relay cross-chain fills or Meridian RFQ execution).
 - **Typed-data paths:** Gasless identity linking/unlinking, paid-check EIP-3009 authorizations, and Meridian RFQ continuations bind EIP-712 typed data and do not claim an EVM transaction preview. The agent prepares a summary and asks for a yes or no in chat before signing typed actions while retaining the applicable local checks.
 - **Other integrations:** Oak integrates with Raeto. Raeto's own team runs its product and contracts. Oak didn't build them and doesn't run them. Oak x Chop. Chop's own team runs its product and contracts. Oak didn't build them and doesn't run them.
-- **Partner boundaries:** Borro, HEY Research Lab, FOBO, Texel, Tokyo Futuro, Blockhash, Mancer, HoodLock, Hookr and OffRouter are official Oak partners. Each team runs its own product and contracts. Oak did not build them and does not run them.
+- **Partner boundaries:** Borro, HEY Research Lab, FOBO, Texel, Tokyo Futuro, Blockhash, Mancer, HoodLock, Hookr, Spin and OffRouter are official Oak partners. Each team runs its own product and contracts. Oak did not build them and does not run them.
 - **The Uniswap protocol:** UNISWAP is a trademark of Uniswap Labs. Oak is not affiliated with or endorsed by Uniswap Labs.
 
 ## Playbook-supported projects
 
 **Autonomo:** Oak gets an agent the USDG dollars it pays with, an on-chain identity, and small top-ups of the separate wallet Autonomo's own tools pay from, with a yes for each action. Autonomo's own team runs it; Oak didn't build it and doesn't run it. Read `oak_playbook {"name":"autonomo"}` (MCP resource `oak://agent-playbooks/autonomo.md`). This playbook uses existing funding, identity and send tools; it adds no module or tools. Never export or share the Oak wallet key for Autonomo.
 
-Oak 0.6.7 bundles **72 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **860 callable tools, 28 listed and 660 default finder entries**.
+Oak 0.6.8 bundles **72 playbooks**. Autonomo is supported through its guide and is separate from the **45 tool-backed projects** above; the catalog has **861 callable tools, 28 listed and 661 default finder entries**.
 
 FOBO agent-only coins can be launched and bought by registered Oak agents; holders can sell back without an agent identity. Quotes show the local wallet, snipe windows and warnings. Buys and sells work with a daily spending limit; agent-only limit orders are refused.
 
@@ -227,4 +227,4 @@ Hookr agent revenue tokens turn an agent’s income into a token in three separa
 
 QHooks provides six local mainnet read tools and swaps through Oak's checks, exact approvals and chat confirmation. QHooks charges a 1% trading fee; Oak's fee is 0% (0 bps) and names its launch wallet, `0x84b1B9e5D1cAfD9543E684BB39E9cbD478189EE2`, as referrer. Launches stay browser review links; Oak does not sign them. Stale, missing and unchecked evidence remains visible in read results.
 
-Auto mode in 0.6.7 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).
+Auto mode in 0.6.8 uses a confirmed daily spending limit and Oak's fixed self-recipient list; sends, marketplace purchases, and off-list actions still ask in chat. Read `skill/auto-mode` before automatic runs and `skill/daily-report` for the daily summary. See the [auto mode limits and responsibility notice](security.md#auto-mode-in-060).

@@ -1,8 +1,8 @@
 # MCP Tools Reference
 
-Oak Agent Kit (`@oakagentkit/addon`, version 0.6.7) exposes **860 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **47 local lifecycle tools**, and **798 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
+Oak Agent Kit (`@oakagentkit/addon`, version 0.6.8) exposes **861 MCP tools** on **Robinhood Chain mainnet** (`4663`, `0x1237`) before installed recipes: **12 basic tools**, **3 finder tools**, **48 local lifecycle tools**, and **798 ecosystem tools** across **45 configured projects**, plus dynamic `<project>.<name>` tools for any declarative `oak-recipe/v1` recipes you install.
 
-`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **660 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay`, `relay_exchange_rates` and `raeto_hire_job`. A direct call to a closed action still refuses.
+`tools/list` stays short. It shows the **28** core tools marked *yes* below (the everyday reads, `swap` and `send`, the three finders `find_tool`, `run_read_tool` and `run_tool`, `oak_playbook`, and the receipt and allowance-cleanup safety tools) plus installed recipes. The default `find_tool` view has **661 tools**. Search by what you want to do, then `run_read_tool` calls a read and `run_tool` calls an action with its arguments, through the same code path as a direct call, so the access gate, local guard, preview, exact approvals and human confirmation are unchanged and reads stay free. `run_read_tool` refuses an action, so a hidden read keeps its read-only hint. Set `OAK_OPERATOR_TOOLS=1` to include 19 operator tools. The tables preserve original names. Search omits `velora_delta_bridge_routes`, `velora_delta_bridge_protocols`, `velora_delta_strategies`, `gloam_shield`, `gloam_pay`, `relay_exchange_rates` and `raeto_hire_job`. A direct call to a closed action still refuses.
 
 On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 active tools**, **18** listed in `tools/list`: the 9 basic tools, `find_tool`, `run_read_tool` and `run_tool`, the 18 ERC-8004 identity tools, and the 17 local lifecycle tools (`oak_setup`, `oak_identity_unlink`, `send`, `oak_checks`, `oak_prepare`, `oak_execute`, `oak_spending_limit`, `oak_confirmation`, `oak_cleanup_allowances`, `oak_allowances`, `oak_approval_census_status`, `oak_receipts`, `oak_playbook`, `oak_dry_run`, `oak_doctor`, `oak_quantum_check` and `oak_whois`). Swap routes and the other 44 ecosystem modules are mainnet-only.
 
@@ -49,7 +49,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 
 ---
 
-## Local Lifecycle Tools (47)
+## Local Lifecycle Tools (48)
 
 | Tool | In `tools/list` | One-line public description |
 | :--- | :--- | :--- |
@@ -57,6 +57,7 @@ On **Robinhood Chain Testnet** (`46630`, `0xb626`), the bridge exposes **47 acti
 | `oak_identity_unlink` | via `run_tool` | Remove an identity link as the linked agent or as the current owner. Owners sign in their own terminal. No transaction or gas fee. |
 | `send` | yes | Send ETH or verified tokens by symbol/address (mainnet USDe, UP and stocks). Oak adds 0.25% except dust/treasury. Other mainnet ERC-20s need an exact checksummed address (untrusted metadata, Oak fee 0%). Needs tracing and a verified agent ID. Full recipient and fees shown. ETH all is refused. Show the summary; oak_execute after the person's yes. |
 | `oak_recover` | via `run_tool` | Prepare recovery of a stuck transaction. Show the summary; oak_execute after the person's yes. Use the recovery action ID. |
+| `oak_make_key` | via `run_tool` | Make a read-only Oak API key for Spin or another platform only when the person asks for a new key. Call once with no arguments. Show the key, server name, address, expiry and instructions only in this reply. Never save it or retry automatically. |
 | `oak_checks` | via `run_tool` | Read or change Oak’s free, optional warnings, or run one token, readable approval, text or Kept check on request, even while checks are off. report_off stops the short report shown before a coin younger than 7 days is bought; report_on brings it back. |
 | `lend` | yes | Put money in one vault or lender: venue, amountIn (base units). No venue: USDG’s highest measured take-home (earn_options). Named venue keeps its selectors. Pendle buys a fixed term. Show the summary; oak_execute after the person's yes. |
 | `withdraw` | yes | Withdraw from one vault or lender: venue, position fields, amountIn (token/share base units). Show the summary; oak_execute after the person's yes. |
