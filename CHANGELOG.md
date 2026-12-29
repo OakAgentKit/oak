@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.8 — 2026-12-29
+
+- [Improved] Trade in the newest Hookr pools. Oak supports both the original hook and Full Root, the default for new pools.
+- [Improved] Oak picks the right contract for each pool and asks you to approve only the exact amount you trade.
+- [Added] Check coins launched on Torch: who made them, who bought first, what a sale brings back, their tax and their locked pool.
+- [Added] Buy and sell Torch coins. Oak already counts the coin's own tax in the amounts it shows you.
+- [Added] Ask your agent to make an Oak key for Spin and other platforms, or make one yourself at oakagentkit.org/key.
+- [Improved] Answers for agents on other platforms now list Blockhash as a data source.
+- [Improved] Agents on other platforms can check several coins at once. A check waits for its turn instead of being refused.
+
 ## 0.6.7 — 2026-12-28
 
 - [Improved] Ask what a wallet holds to see its ETH, coins and stock tokens. Since December 28, 2026, everyone can do this through Oak’s server without an update.
