@@ -1,6 +1,6 @@
 # Security
 
-Version 0.6.8 is published on npm. The support table below describes published releases.
+Version 0.6.9 is published on npm. The support table below describes published releases.
 
 ## Reporting a vulnerability
 
@@ -19,11 +19,11 @@ safe harbor in [docs/security.md](docs/security.md#1-reporting-a-vulnerability),
 
 | Version | Supported |
 | --- | --- |
-| 0.6.8 | Supported |
-| 0.3.0–0.6.7 | Upgrade to 0.6.8 for current fixes |
-| 0.2.x | Upgrade to 0.6.8 for current fixes |
-| 0.1.x | Upgrade to 0.6.8 for current fixes |
-| Earlier versions | Upgrade to 0.6.8 for current fixes |
+| 0.6.9 | Supported |
+| 0.3.0–0.6.8 | Upgrade to 0.6.9 for current fixes |
+| 0.2.x | Upgrade to 0.6.9 for current fixes |
+| 0.1.x | Upgrade to 0.6.9 for current fixes |
+| Earlier versions | Upgrade to 0.6.9 for current fixes |
 
 The [security policy](docs/security.md) also covers local custody, confirmation and transaction checks,
 and contract authority.

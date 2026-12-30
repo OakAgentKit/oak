@@ -12,8 +12,11 @@ export async function previewSwap(client, { from = 'USDG', to = 'WETH', amountIn
   async function token(query) {
     const result = await readTool(client, 'find_token', { query });
     show(JSON.stringify(result, null, 2));
-    const matches = result.matches.filter(item => item.verified === true);
-    if (matches.length !== 1) throw new Error('Choose an unambiguous verified token address.');
+    const matches = result.matches;
+    if (matches.length !== 1 || matches[0].coinWarning ||
+        ![matches[0].address, matches[0].symbol].some(value => value?.toLowerCase() === query.trim().toLowerCase())) {
+      throw new Error('Choose one exact listed coin address.');
+    }
     return matches[0];
   }
   const input = await token(from);

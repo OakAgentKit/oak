@@ -1,9 +1,9 @@
 # 02 — Prepare a swap, read the summary, and answer yes or no
 
-Goal: discover verified tokens, quote exact input, check unsigned approvals and
+Goal: look up listed coins, quote exact input, check unsigned approvals and
 swap calldata with core's public API, then call `oak_prepare` for a simulated
 action. Read its plain summary, answer yes or no, and call `oak_execute` with
-that exact `actionId` only after yes. This is the 0.6.8 approval flow.
+that exact `actionId` only after yes. This is the 0.6.9 approval flow.
 
 Prerequisites: Node 22 and the [packed-package installation](../README.md).
 Fixtures need no wallet. Optional live reads require a local mainnet wallet and
@@ -20,9 +20,9 @@ node --test 02-preview-sign-swap/example.test.mjs
 Defaults: USDG → WETH, `10000000` input base units (10 USDG), 50 bps slippage.
 Optional exported variables: `OAK_FROM`, `OAK_TO`, `OAK_AMOUNT_IN`,
 `OAK_SLIPPAGE_BPS`. Amounts must be decimal integer strings, never floats.
-Use an address if token lookup is ambiguous.
+Use an exact symbol or address. This example requires one listed match and stops on a coin warning.
 
-Expected fixture output: verified token metadata, quote minimum output, then a
+Expected fixture output: listed coin details, quote minimum output, then a
 plain summary of the action, wallet outflow, minimum received, fees, exact token
 approval and warnings, followed by `actionId` and UTC expiry. The prepared swap
 has two unsigned transactions (exact 10000000-unit approval plus swap).
