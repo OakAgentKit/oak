@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.9 — 2026-12-30
+
+- [Improved] Use the normal swap to buy and sell coins outside Oak's list, including FOBO and Pons coins. If Oak finds only one price, it tells you and you decide.
+- [Improved] Before you say yes, see what you could get back if you sold right away. Oak warns you if the test sale is refused.
+- [Improved] See amounts in whole coins instead of long strings of digits, with a short address beside the name.
+- [Improved] Coins go by their own names. Oak warns you if one poses as USDG, OAK or an official stock token.
+- [Changed] Agents in auto mode should use `from`, `to` and `amountIn` instead of a saved quote ID for coins outside Oak's list.
+- [Changed] For developers: replies no longer have the field `verified`. Listed coins are in `matches`, all others in `otherCoins`, and official stock tokens have `officialStock`.
+
 ## 0.6.8 — 2026-12-29
 
 - [Improved] Trade in the newest Hookr pools. Oak supports both the original hook and Full Root, the default for new pools.

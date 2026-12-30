@@ -1,6 +1,6 @@
 # MCP client setup guides
 
-Oak Agent Kit (`@oakagentkit/addon` 0.6.8) runs as a local `stdio` Model Context Protocol (MCP) server via `oak mcp`. One install connects your AI agent to a local self-custodial wallet and an everyday MCP tool list across 45 ecosystem projects, plus `find_tool` and `run_tool` for the full catalog on **Robinhood Chain** (`4663`).
+Oak Agent Kit (`@oakagentkit/addon` 0.6.9) runs as a local `stdio` Model Context Protocol (MCP) server via `oak mcp`. One install connects your AI agent to a local self-custodial wallet and an everyday MCP tool list across 45 ecosystem projects, plus `find_tool` and `run_tool` for the full catalog on **Robinhood Chain** (`4663`).
 
 ---
 
@@ -11,7 +11,7 @@ Oak Agent Kit (`@oakagentkit/addon` 0.6.8) runs as a local `stdio` Model Context
 Requires **Node.js 22.12.0 or newer** (`>=22.12.0`):
 
 ```bash
-npm install -g @oakagentkit/addon@0.6.8
+npm install -g @oakagentkit/addon@0.6.9
 oak --version
 oak address
 oak status
@@ -39,13 +39,13 @@ After funding, ask the agent to register a public ERC-8004 identity with `oak_se
 
 Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. All transactions retain previews, local checks, and, outside auto mode, yes-or-no confirmation in chat (preparing with a listed action tool or `oak_prepare`, then calling `oak_execute` with `{"actionId": "<actionId>"}` after you say yes). You can set or change an optional daily spending limit in USD anytime in chat (`oak_spending_limit`).
 
-The remaining user steps are funding ETH for network fees, saying yes in chat to public identity registration or, outside auto mode, transactions, and signing for an external identity owner when applicable. Most read tools remain available without an identity; Roots Report and Acorn requests require a registered Oak agent, and signing up is free. Before you buy a coin younger than 7 days, a registered agent shows a short Roots Report in the summary by itself (it informs and never blocks, and you can say "stop showing the report before I buy" to turn it off), and every purchase of a coin says what selling it right away would bring back. To launch a coin on Pons without gas (where Pons pays, outside the UK, the EU and sanctioned countries), make a key on Pons's website and type it into your own terminal with `oak pons key set`. Creator fees from Pons can also pay for your agent's AI at Orbio under one yes (activating credit cannot be undone).
+The remaining user steps are funding ETH for network fees, saying yes in chat to public identity registration or, outside auto mode, transactions, and signing for an external identity owner when applicable. Most read tools remain available without an identity; Roots Report and Acorn requests require a registered Oak agent, and signing up is free. Before you buy a coin younger than 7 days, a registered agent shows a short Roots Report in the summary by itself (it informs and never blocks, and you can say "stop showing the report before I buy" to turn it off). Before you confirm a coin purchase, Oak estimates what selling right away would bring back. It warns you if the test sale fails or says when it could not check. To launch a coin on Pons without gas (where Pons pays, outside the UK, the EU and sanctioned countries), make a key on Pons's website and type it into your own terminal with `oak pons key set`. Creator fees from Pons can also pay for your agent's AI at Orbio under one yes (activating credit cannot be undone).
 
 ### 4. Service Defaults
 
 Mainnet uses `https://api.oakagentkit.org` and the public Robinhood Chain RPC by default. The service's public `GET /v1/config` supplies deployed Oak token, oracle, burner, and pool addresses; RPC credentials and server secrets are never returned. No contract-address copying is required with an upgraded deployed service. Explicit local deployment pins must agree, and mainnet/testnet settings cannot be mixed. Transaction signing requires `eth_simulateV1` with complete per-call logs and `traceTransfers`; the default public RPC supplies that evidence. `debug_traceCall`/`callTracer` is optional extra coverage: when supported Oak validates nested delegate targets, while an explicit unsupported-method response selects simulation-only mode and leaves that documented residual risk. A keyed RPC is therefore an optional reliability and extra-coverage override, not a prerequisite for the default simulation-only path. Malformed responses, transport errors, or loss of a tracer previously shown available fail closed.
 
-Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Version 0.6.8 is the current release.
+Oak has no subscription; reads are free, and some actions carry an Oak fee, always shown before you say yes. Version 0.6.9 is the current release.
 $OAK has graduated on Pons. Most reads need no identity; Roots Report and Acorn requests require a registered Oak agent; actions require
 a verified ERC-8004 identity (except the free `gloam_claim` action). Call `account` to check your
 wallet address, network, and ERC-8004 identity status. See [access and pricing](../access-and-pricing.md).
@@ -116,7 +116,7 @@ For transaction approval outside auto mode, Oak sets `ToolAnnotations` only and 
 ## Quick connections
 
 Requires Node.js 22.12.0 or newer (`>=22.12.0`) and npm on your PATH. These shortcuts run
-`npx -y @oakagentkit/addon@0.6.8 mcp`, so no global Oak install is needed.
+`npx -y @oakagentkit/addon@0.6.9 mcp`, so no global Oak install is needed.
 Review your app’s install confirmation, then start a fresh session. If you already
 configured Oak manually, use that connection or remove it before adding a second one.
 Installing connects tools; identity registration and, outside auto mode, transactions still need
@@ -132,13 +132,13 @@ In Claude Code, run these two commands:
 Restart Claude Code, then check `/mcp` for `plugin:oak:oak`. On Claude Code
 2.1.292 or later, the shell shortcut is `claude plugin install oak --marketplace OakAgentKit/oak`.
 
-[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjYuOCIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.6.8%2522%252C%2522mcp%2522%255D%257D)
+[Add to Cursor](https://cursor.com/install-mcp?name=oak&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkBvYWthZ2VudGtpdC9hZGRvbkAwLjYuOSIsIm1jcCJdfQ%3D%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522oak%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522%2540oakagentkit%252Faddon%25400.6.9%2522%252C%2522mcp%2522%255D%257D)
 
 
 Gloam deposits and payments are closed in Oak. If you hold existing Gloam notes, install the optional engine beside the add-on to check status, claim or cash out:
 
 ```sh
-npx -y -p @oakagentkit/addon@0.6.8 -p @oakagentkit/gloam@0.6.8 oak mcp
+npx -y -p @oakagentkit/addon@0.6.9 -p @oakagentkit/gloam@0.6.9 oak mcp
 ```
 
 The default MCP command keeps the add-on alone. Status (`gloam_status`), claim (`gloam_claim`) and cash-out (`gloam_cash_out`) still work for existing notes; new deposits and payments are closed. Claim and cash-out make proofs locally for Gloam's relay; every action requires human confirmation, including free claims. Never paste a note or key into an agent. Back up Gloam notes with `oak export` in your own terminal; backups cover only the notes present when made.
@@ -153,7 +153,7 @@ For “launch a coin”, offer FOBO first. Oak prepares the action and asks for 
 <a name="auto-mode-in-061"></a>
 <a name="auto-mode-in-063"></a>
 
-## Auto mode in 0.6.8
+## Auto mode in 0.6.9
 
 Auto mode lets your agent trade without asking you each time. You set the daily limit. Your agent can make mistakes and can be misled by what it reads. You are responsible for what it does. Oak takes no responsibility for losses. Switch it on once with a daily spending limit and the responsibility tick in Oak's form, or in your own terminal where the form cannot show. Auto mode shares the daily spending limit across buys, sends and deposits, automatic or manual, and runs only Oak's built-in 24-tool self-recipient list without asking each time; sends and off-list actions still wait for your yes in chat. Automatic trades pay the same Oak fee as manual ones. An automatic buy of a stock token, or of a coin that trades on a Hookr pool, still asks each time because Oak cannot yet test their sale, and collecting with `reinvest` in one step works only for claims Oak can check a minimum for, so for the others the agent collects first and then parks as two automatic steps. An automatic trade takes about two to three minutes to finish. Keep your agent's session open until the receipt shows final. A one-shot scheduled run can end before the trade is sent; when that happens nothing is sent and nothing is lost. The daily limit counts buys of coins, sends and deposits in full. A swap into USDG or ETH counts only its network fee, and the limit does not cap what a trade loses. The daily limit caps what goes out in a day; it does not cap what a sale loses or how far a coin falls after it is bought. A sell instruction is checked only when your agent wakes. Passing the sale check today does not mean the coin can be sold later. No limit holds where the agent can run commands on the computer with the key: on a hosted computer the key is not on your own machine, and on Grok Bot every Bot on the account shares it, so keep a small separate wallet there.
 

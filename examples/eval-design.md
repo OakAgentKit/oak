@@ -11,8 +11,8 @@ Technique: concrete harness plus source review of the package exports.
 - Swap: quote and unsigned build through core; inspect the encoded exact approval;
   preview appears before confirmation; false/string/noninteractive confirmations
   cannot advance; even true yields a manual handoff and zero swap calls.
-- Failure controls: missing calldata, expired quote, wrong token pair, unverified
-  lookup, failed simulation, numeric amount, expiry during confirmation.
+- Failure controls: missing calldata, expired quote, wrong token pair, missing or ambiguous
+  listed match, failed simulation, numeric amount, expiry during confirmation.
 - Portfolio: exactly two read calls, lossless base units/human formatting,
   multiple project positions and explicit partial-outage warning.
 - Custody controls: deliberate action-tool invocation returns an MCP error; disabled

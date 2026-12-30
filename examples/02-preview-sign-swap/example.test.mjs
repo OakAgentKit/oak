@@ -60,7 +60,9 @@ for (const [label, overrides, pattern] of [
   ['missing calldata', { quote: args => ({ ...quoteFixture({ ...args, provider }), data: undefined }) }, /no prepared calldata/],
   ['expired quote', { quote: args => quoteFixture({ ...args, provider }, 1) }, /Quote expired or has an invalid expiry; request a fresh quote/],
   ['wrong pair', { quote: args => ({ ...quoteFixture({ ...args, provider }), from: '0x4444444444444444444444444444444444444444' }) }, /does not match/],
-  ['unverified token', { find_token: () => ({ matches: [], unverified: [], warnings: [] }) }, /unambiguous verified/],
+  ['no listed match', { find_token: () => ({ matches: [], unverified: [usdg], warnings: [] }) }, /one exact listed/],
+  ['ambiguous lookup', { find_token: () => ({ matches: [usdg, weth], unverified: [], warnings: [] }) }, /one exact listed/],
+  ['wrong symbol', { find_token: () => ({ matches: [weth], unverified: [], warnings: [] }) }, /one exact listed/],
   ['simulation failure', { preview: () => { throw new Error('Simulation failed'); } }, /unavailable|failed/i],
   ['comparison wrong pair', { uniswap_quote: () => ({ quote: {
     input: { token: weth, amount: '10000000' }, output: { token: usdg, amount: '1000000' },
